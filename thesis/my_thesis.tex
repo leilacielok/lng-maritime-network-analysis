@@ -7,6 +7,7 @@
 \documentclass[12pt,openright,a4paper,oneside]{book}
 \fi
 
+\usepackage[utf8]{inputenc}
 \usepackage{graphicx}
 \usepackage{url}
 \usepackage{xurl}
@@ -19,8 +20,16 @@
 \usepackage{float}
 \usepackage{setspace}
 \usepackage{thesis}
-\usepackage[round]{natbib}
 \usepackage{amssymb,amsmath,amsthm}
+\usepackage[
+    backend=biber,
+    style=authoryear,
+    natbib=true,
+    doi=true,
+    url=true,
+    isbn=false
+]{biblatex}
+\addbibresource{references.bib}
 \usepackage{bbm}
 \usepackage{afterpage}
 \usepackage{booktabs}
@@ -56,9 +65,7 @@
     \thispagestyle{empty}%
     \addtocounter{page}{-1}%
     \newpage}
-\bibliographystyle{apalike}
 
-\usepackage[utf8]{inputenc}
 %
 \newtheorem{myteor}{Teorema}[section]
 %
@@ -138,40 +145,46 @@ ABSTRACT.
 %			CHAPTER 1: Introduction
 \chapter{Introduction}
 \label{chap:introduction}
-Liquefied natural gas (LNG) has become an increasingly important component of the global energy landscape, offering flexibility in international energy transportation and contributing to the geographical diversification of natural gas supplies. Technological advancements in liquefaction, transportation, and regasification, together with the expansion of international trade, have progressively facilitated the development of a global LNG market connecting geographically dispersed production and consumption regions.
+Liquefied natural gas (LNG) has become an increasingly important component of the global energy landscape, offering flexibility in international energy transportation and contributing to the geographical diversification of natural gas supplies. 
+Technological advancements in liquefaction, transportation, and regasification, together with the expansion of international trade and with an increasing demand for low-carbon energy systems, have progressively facilitated the development of a global LNG market connecting geographically dispersed production and consumption regions.
 
-Nevertheless, the functioning of this market depends on an extensive system of physical infrastructure, international trade relationships, and maritime transportation routes. Consequently, the organisation and stability of LNG trade are closely linked to infrastructure availability, geopolitical developments, and the ability of market participants to respond to changing economic and logistical conditions.
-
+Nevertheless, the functioning of this market depends on an extensive system of physical infrastructure, international trade agreements, and maritime transportation routes. 
 The period from 2020 to 2024 provides a particularly interesting context for examining these interdependencies. During these years, global energy markets experienced substantial disruptions and adjustments associated with the COVID-19 pandemic, Russia's invasion of Ukraine, and changes in international energy supply patterns. Maritime transportation was also affected by events such as the blockage of the Suez Canal in 2021, restrictions on Panama Canal transits during the 2023–2024 drought, and disruptions to commercial shipping in the Red Sea beginning in late 2023.
 
-Taken together, these developments highlight the interconnected nature of international energy trade and motivate a broader examination of the structural organisation of the global LNG transportation system. Rather than considering individual market participants or maritime routes in isolation, a network-based perspective allows the relationships among different components of the trading system to be examined within a common framework.
-
-In particular, the importance of LNG terminals and maritime chokepoints cannot necessarily be described by a single characteristic. While trade volumes provide information about the quantity of LNG transported through individual infrastructures, other network properties capture different aspects of their structural roles, including their connectivity, position within the trading system, and dependence on specific trading relationships. Understanding how these characteristics relate to one another is therefore essential for developing a multidimensional representation of structural importance.
-
+Taken together, these developments highlight the interconnected nature of international energy trade and motivate a broader examination of the structural organisation of the global LNG transportation system. 
+Rather than considering individual market participants or maritime routes in isolation, a network-based perspective allows the relationships among different agents of the trading system to be examined within a common framework.
+In particular, the importance of LNG terminals and maritime chokepoints cannot necessarily be described by a single characteristic: while trade volumes provide information about the quantity of LNG transported through individual infrastructures, other network properties capture different aspects of their structural roles, including their connectivity, position within the trading system, and dependence on specific trading relationships. 
+Understanding how these characteristics relate to one another is therefore essential for developing a multidimensional representation of structural importance.
 Moreover, the relationships among different measures of network importance may reflect a smaller number of underlying dimensions. Investigating this possibility provides the motivation for adopting a latent-factor modelling approach, through which multiple network characteristics can be examined jointly rather than interpreted as entirely separate indicators.
 
-Against this background, this thesis develops a dynamic representation of the global maritime LNG trade network, incorporating both LNG terminals and strategically relevant maritime chokepoints. The analysis covers the period from January 2020 to December 2024, using monthly observations to examine the evolution of network structure and the relative importance of individual nodes. A Bayesian latent-factor modelling framework is employed to investigate the relationships among multiple indicators of centrality, connectivity, and trade concentration, while accounting for uncertainty in the estimated latent structure.
+Against this background, this thesis develops a dynamic representation of the global maritime LNG trade network, incorporating both LNG terminals and strategically relevant maritime chokepoints. 
+The analysis covers the period from January 2020 to December 2024, using monthly observations to examine the evolution of network structure and the relative importance of individual nodes over time.
+A Bayesian latent-factor modelling framework is employed to investigate the relationships among multiple indicators of centrality, connectivity, and trade concentration, while accounting for uncertainty in the estimated latent structure.
 
-The main objective is to identify and characterise the structural importance of individual nodes within the global maritime LNG network, considering both the multidimensional nature of their roles and the evolution of trade patterns over time. By combining network analysis with Bayesian statistical modelling, this thesis aims to provide a unified framework for examining the structural roles of LNG terminals and maritime chokepoints, contributing to a more comprehensive understanding of the organisation and dynamics of global maritime LNG trade.
+The main objective of this study is to identify and characterise the structural importance of LNG terminals and maritime chokepoints by combining network analysis with Bayesian statistical modelling, thereby providing a multidimensional perspective on their roles and how these evolve alongside changes in global maritime LNG trade patterns.
 
+The remainder of this thesis is organised as follows. Chapter~\ref{chap:literature_review} reviews the relevant literature on global LNG trade, maritime transportation networks, and network-based approaches to assessing structural importance. 
+Chapter~\ref{chap:data_network} describes the data sources and the construction of the dynamic maritime LNG network, while Chapter~\ref{chap:exploratory_analysis} presents the network measures and exploratory analysis. 
+Chapter~\ref{chap:criticality_modelling} introduces the Bayesian latent-factor modelling framework and the alternative model specifications. Chapter~\ref{chap:results} presents the empirical results, including posterior inference, model diagnostics, and the interpretation of the estimated latent structure. 
+Finally, Chapter~\ref{chap:conclusions} summarises the main findings, discusses the limitations of the analysis, and outlines possible directions for future research.
 % 
 %			CHAPTER 2: State of the Art
 % 
 \chapter{Literature review}
-\label{chap:soa}
+\label{chap:literature_review}
 
 \section{International LNG trade}
 \label{sec:literature_lng_trade}
 
-The expansion of international liquefied natural gas (LNG) trade has increased the importance of maritime transportation in connecting geographically dispersed production and consumption markets. Unlike pipeline transportation, which is constrained by the geographical distribution of fixed infrastructure, LNG shipping enables natural gas to be traded over long distances, thereby contributing to the international integration of natural gas markets (Zhang et al., 2018). As discussed by Wang and Wang (2021), global LNG trade patterns underwent substantial transformations between 2000 and 2018, reflecting changes in supply and demand, technological developments, and the evolving geographical distribution of market participants.
+The expansion of international liquefied natural gas (LNG) trade has increased the importance of maritime transportation in connecting geographically dispersed production and consumption markets. Unlike pipeline transportation, which is constrained by the geographical distribution of fixed infrastructure, LNG shipping enables natural gas to be traded over long distances, thereby contributing to the international integration of natural gas markets \parencite{ZHANG2018508}. As discussed by \textcite{wang2021exploring}, global LNG trade patterns underwent substantial transformations between 2000 and 2018, reflecting changes in supply and demand, technological developments, and the evolving geographical distribution of market participants.
 
-The expansion of LNG transportation has also contributed to discussions about the increasing integration of international natural gas markets. As discussed by Geng et al. (2014), geographical constraints and differences in resource endowments have historically contributed to the regional segmentation of natural gas trade. However, the development of LNG spot markets, the increasing number of producing and consuming countries, and the growing relevance of short-term contracts have been identified as factors potentially supporting greater international market integration. Nevertheless, the flexibility of LNG trade depends on a complex system of export and import terminals, maritime routes, and strategically located passages, whose geographical distribution influences the organisation of international energy flows.
+The expansion of LNG transportation has also contributed to discussions about the increasing integration of international natural gas markets. As discussed by \textcite{GENG201423}, geographical constraints and differences in resource endowments have historically contributed to the regional segmentation of natural gas trade. However, the development of LNG spot markets, the increasing number of producing and consuming countries, and the growing relevance of short-term contracts have been identified as factors potentially supporting greater international market integration. Nevertheless, the flexibility of LNG trade depends on a complex system of export and import terminals, maritime routes, and strategically located passages, whose geographical distribution influences the organisation of international energy flows.
 
-The economic relevance of maritime LNG transportation extends beyond the volumes traded. Shipping costs, geopolitical uncertainty, and the availability of alternative routes can affect the accessibility and reliability of energy supplies. Michail and Melas (2022), for instance, investigate the relationship between geopolitical risk and LNG and LPG (liquefied petroleum gas) shipping markets, finding that geopolitical shocks can significantly increase spot charter rates. Their results highlight the exposure of maritime energy transportation to geopolitical uncertainty and its potential economic consequences.
+The economic relevance of maritime LNG transportation extends beyond the volumes traded. Shipping costs, geopolitical uncertainty, and the availability of alternative routes can affect the accessibility and reliability of energy supplies. \textcite{michail2022}, for instance, investigate the relationship between geopolitical risk and LNG and LPG (liquefied petroleum gas) shipping markets, finding that geopolitical shocks can significantly increase spot charter rates. Their results highlight the exposure of maritime energy transportation to geopolitical uncertainty and its potential economic consequences.
 
-Particular attention must also be given to maritime chokepoints, which represent strategically important passages along major shipping routes. The U.S. Energy Information Administration (EIA) defines maritime chokepoints as narrow channels along heavily used global shipping routes, where physical constraints may restrict vessel size and navigation (as cited in Kosai and Unesaki, 2016). Their geographical characteristics can limit transit capacity and concentrate maritime traffic within restricted corridors. Moreover, alternative routes may be unavailable or considerably longer, potentially resulting in additional transportation costs and delays (Rodrigue, 2004).
+Particular attention must also be given to maritime chokepoints, which represent strategically important passages along major shipping routes. The U.S. Energy Information Administration (EIA) defines maritime chokepoints as narrow channels along heavily used global shipping routes, where physical constraints may restrict vessel size and navigation \parencite{eia2014chokepoints}. Their geographical characteristics can limit transit capacity and concentrate maritime traffic within restricted corridors. Moreover, alternative routes may be unavailable or considerably longer, potentially resulting in additional transportation costs and delays \parencite{rodrigue2004chokepoints}.
 
-The economic significance of these passages is illustrated by Yin and Lam (2022), who investigate China's dependence on LNG imports transported through the Straits of Malacca and Singapore. Using a vector error correction model, the authors find that increasing domestic natural gas production contributes to reducing maritime LNG imports through these passages, whereas expanding pipeline imports does not necessarily provide an effective substitute. Moreover, their results suggest that long-term contractual arrangements can limit the flexibility of LNG import volumes in response to increasing prices and transportation costs. These findings illustrate how dependence on specific maritime passages can reflect not only geographical constraints but also the economic and contractual characteristics of international LNG trade.
+The economic significance of these passages is illustrated by \textcite{yan2023ship}, who investigate China's dependence on LNG imports transported through the Straits of Malacca and Singapore. Using a vector error correction model, the authors find that increasing domestic natural gas production contributes to reducing maritime LNG imports through these passages, whereas expanding pipeline imports does not necessarily provide an effective substitute. Moreover, their results suggest that long-term contractual arrangements can limit the flexibility of LNG import volumes in response to increasing prices and transportation costs. These findings illustrate how dependence on specific maritime passages can reflect not only geographical constraints but also the economic and contractual characteristics of international LNG trade.
 
 While these studies provide valuable insights into the economic and geopolitical determinants of maritime LNG transportation, they primarily focus on trade volumes, transportation costs, and dependence on specific shipping routes. However, the organisation of global LNG trade also involves structural relationships among exporting and importing infrastructures, maritime transportation routes, and strategically important passages. These relationships may not be fully captured by examining individual trade flows or shipping corridors in isolation.
 
@@ -182,25 +195,27 @@ A network-based perspective offers a complementary approach by examining how dif
 
 Network analysis has been increasingly employed to investigate the structural organisation and evolution of international natural gas and LNG trade. By representing trading entities as nodes and commercial relationships as edges, this approach provides a framework for examining connectivity, the distribution of trading relationships, and the relative importance of individual participants within the broader trading system.
 
-Early applications primarily relied on country-level trade data. Geng et al. (2014), for instance, investigate the evolution of the global natural gas trade network between 2000 and 2011 using complex network analysis. Their study highlights differences between LNG and pipeline natural gas trade, identifying stronger connectivity among countries participating in LNG exchanges than among those involved in pipeline gas trade. However, country-level representations may conceal substantial differences in the maritime connectivity of individual ports, including those located within the same country (Peng et al., 2021). Port-level networks therefore offer a more disaggregated perspective on the geographical organisation of maritime LNG trade.
+Early applications primarily relied on country-level trade data. \textcite{GENG201423}, for instance, investigate the evolution of the global natural gas trade network between 2000 and 2011 using complex network analysis. Their study highlights differences between LNG and pipeline natural gas trade, identifying stronger connectivity among countries participating in LNG exchanges than among those involved in pipeline gas trade. 
+However, country-level representations may conceal substantial differences in the maritime connectivity of individual ports, including those located within the same country \parencite{peng2021mappinglng}. Port-level networks therefore offer a more disaggregated perspective on the geographical organisation of maritime LNG trade.
 
-The increasing availability of vessel trajectory data has facilitated the development of such representations. In particular, Automatic Identification System (AIS) records provide information on vessel movements and geographical positions, allowing researchers to investigate shipping patterns at finer spatial and temporal resolutions (Peng et al., 2021). However, these records do not necessarily identify the type or quantity of cargo transported, making the reconstruction of commodity-specific shipping flows a methodological challenge.
+The increasing availability of vessel trajectory data has facilitated the development of such representations. In particular, Automatic Identification System (AIS) records provide information on vessel movements and geographical positions, allowing researchers to investigate shipping patterns at finer spatial and temporal resolutions \parencite{peng2021mappinglng}. However, these records do not necessarily identify the type or quantity of cargo transported, making the reconstruction of commodity-specific shipping flows a methodological challenge.
 
-Shibasaki et al. (2020) address this limitation by developing a port-based approach to reconstruct global LNG shipping patterns using vessel movement records and information on export and import terminals. Their methodology distinguishes laden from ballast voyages, producing estimates consistent with observed annual LNG trade at both country and port levels. The reconstructed flows are subsequently used to examine different components of the LNG supply chain, including liquefaction, maritime transportation, regasification, and re-export. The authors also identify competition between alternative maritime routes, particularly those passing through the Suez and Panama Canals. 
-Peng et al. (2021) also examine the global LNG maritime trade network at the port-level, investigating its connectivity and community structure and illustrating how geographical patterns may remain hidden in aggregate trade statistics. Yan et al. (2023) subsequently propose a ship–port–country framework for analysing China's LNG trade using AIS records from 2017. At the port level, they construct a directed and weighted network comprising 79 ports and assess node importance through degree, strength, betweenness centrality, and eigenvector centrality. These measures are combined into a composite importance index, identifying Nantong as the most important port within the network considered.
-Extending the analysis to the global scale, Chen et al. (2024) investigate the evolution of the LNG seaborne trade network between 2011 and 2022. Their directed port-level representation is examined through measures of connectivity, clustering, average path length, and k-core structure. The authors document an expansion in the number of ports participating in LNG trade alongside relatively stable aggregate network characteristics. They also identify an increase in the number of cohesive subgroups and highlight the growing importance of ports involved in both LNG imports and exports, particularly in Europe and Asia.
+\textcite{shibasaki2020estimating} address this limitation by developing a port-based approach to reconstruct global LNG shipping patterns using vessel movement records and information on export and import terminals. Their methodology distinguishes laden from ballast voyages, producing estimates consistent with observed annual LNG trade at both country and port levels. The reconstructed flows are subsequently used to examine different components of the LNG supply chain, including liquefaction, maritime transportation, regasification, and re-export. The authors also identify competition between alternative maritime routes, particularly those passing through the Suez and Panama Canals. 
+\textcite{peng2021mappinglng} also examine the global LNG maritime trade network at the port-level, investigating its connectivity and community structure and illustrating how geographical patterns may remain hidden in aggregate trade statistics. \textcite{yan2023ship} subsequently propose a ship–port–country framework for analysing China's LNG trade using AIS records from 2017. At the port level, they construct a directed and weighted network comprising 79 ports and assess node importance through degree, strength, betweenness centrality, and eigenvector centrality. These measures are combined into a composite importance index, identifying Nantong as the most important port within the network considered.
+Extending the analysis to the global scale, \textcite{chen2024evolution} investigate the evolution of the LNG seaborne trade network between 2011 and 2022. Their directed port-level representation is examined through measures of connectivity, clustering, average path length, and k-core structure. The authors document an expansion in the number of ports participating in LNG trade alongside relatively stable aggregate network characteristics. They also identify an increase in the number of cohesive subgroups and highlight the growing importance of ports involved in both LNG imports and exports, particularly in Europe and Asia.
 
-A more recent contribution is represented by the introduction of the LNG-T3 by Zhou et al. (2026), a global dataset combining LNG tanker trajectories and trade information at the voyage, terminal and tank levels. This dataset provides the empirical foundation for the maritime LNG network reconstructed in this thesis.
+A more recent contribution is represented by the introduction of the LNG-T3 by \textcite{zhou2026}, a global dataset combining LNG tanker trajectories and trade information at the voyage, terminal and tank levels. This dataset provides the empirical foundation for the maritime LNG network reconstructed in this thesis.
 
 Beyond describing network organisation, these studies illustrate the relevance of identifying nodes that occupy significant structural positions. However, node importance is inherently multidimensional, as different indicators capture distinct characteristics of network structure. Degree-based measures describe direct connectivity, while PageRank accounts for a node's position within the broader pattern of network relationships. Betweenness centrality captures its role along shortest paths connecting other nodes, whereas articulation points and bridges provide information about network connectivity. Measures of trade concentration and dependence offer an additional perspective on the distribution of commercial relationships. Since these characteristics do not necessarily identify the same nodes as important, combining multiple indicators can provide a more comprehensive assessment of their structural roles.
 
-Recent studies have developed different approaches to this multidimensional assessment. Building on the use of composite measures illustrated by Yan et al. (2023), Xu et al. (2025) investigate the structure and robustness of the global LNG transportation network between 2013 and 2023, employing the Technique for Order Preference by Similarity to Ideal Solution (TOPSIS) to evaluate node importance and examining the effects of disruptions through robustness analysis. Similarly, Gu and Ge (2026) investigate the topology and resilience of the global LNG maritime network, proposing a node importance index based on principal component analysis (PCA). These contributions demonstrate that combining structural indicators is an established approach to evaluating the importance of maritime infrastructures. Nevertheless, composite indices and dimension-reduction techniques differ in how they integrate the available information: while the former provide criteria for ranking nodes, PCA identifies combinations of variables that explain variation in the observed indicators. Neither approach, in its conventional form, explicitly models the joint distribution of heterogeneous structural measures or provides posterior uncertainty estimates for latent dimensions of node importance.
+Recent studies have developed different approaches to this multidimensional assessment. Building on the use of composite measures illustrated by \textcite{yan2023ship}, \textcite{xu2025structural} investigate the structure and robustness of the global LNG transportation network between 2013 and 2023, employing the Technique for Order Preference by Similarity to Ideal Solution (TOPSIS) to evaluate node importance and examining the effects of disruptions through robustness analysis. 
+These contributions demonstrate that combining structural indicators is an established approach to evaluating the importance of maritime infrastructures. Nevertheless, composite indices and dimension-reduction techniques differ in how they integrate the available information: while the former provide criteria for ranking nodes, PCA identifies combinations of variables that explain variation in the observed indicators. Neither approach, in its conventional form, explicitly models the joint distribution of heterogeneous structural measures or provides posterior uncertainty estimates for latent dimensions of node importance.
 
-The identification of important nodes is also closely related to the study of maritime network vulnerability, particularly regarding maritime chokepoints. Their strategic significance depends not only on the traffic they accommodate but also on the availability of alternative routes and the consequences of potential disruptions. Pratson (2023) examines the effects of maritime chokepoint closures on shipping routes and travel distances, while Liang et al. (2025) investigate the impact of the Taiwan Strait on maritime transportation networks at different spatial scales. Focusing specifically on LNG transportation, Meza et al. (2026) examine the implications of interrupting traffic through the Strait of Hormuz. Together, these studies highlight the relevance of geographical constraints and the potential consequences of disruptions for maritime transportation systems.
+The identification of important nodes is also closely related to the study of maritime network vulnerability, particularly regarding maritime chokepoints. Their strategic significance depends not only on the traffic they accommodate but also on the availability of alternative routes and the consequences of potential disruptions. \textcite{pratson2023assessing} examines the effects of maritime chokepoint closures on shipping routes and travel distances, while \textcite{liang2025datadriven} investigate the impact of the Taiwan Strait on maritime transportation networks at different spatial scales. Focusing specifically on LNG transportation, \textcite{meza2026implications} examine the implications of interrupting traffic through the Strait of Hormuz. Together, these studies highlight the relevance of geographical constraints and the potential consequences of disruptions for maritime transportation systems.
 
 Importantly, structural importance and network vulnerability are related but distinct concepts. A highly central node does not necessarily produce the greatest disruption when removed, while a less central node may connect otherwise weakly connected parts of a network. Moreover, the consequences of closing a maritime passage depend on the possibility of rerouting traffic and the characteristics of alternative routes. Structural indicators can therefore help identify potentially important nodes, but they should not automatically be interpreted as direct measures of the economic consequences of disruptions.
 
-An additional consideration concerns the temporal evolution of maritime networks, whose structure may change in response to shifts in production and consumption patterns, infrastructure developments, and geopolitical conditions. Liu et al. (2025), for instance, investigate changes in the global LNG shipping network associated with the Russia–Ukraine conflict and disruptions in the Red Sea region, examining their implications for network topology, trading relationships, and structural robustness. Their contribution highlights the relevance of analysing maritime LNG networks over time rather than relying exclusively on aggregate representations.
+An additional consideration concerns the temporal evolution of maritime networks, whose structure may change in response to shifts in production and consumption patterns, infrastructure developments, and geopolitical conditions. \textcite{liu2025geopolitics}, for instance, investigate changes in the global LNG shipping network associated with the Russia–Ukraine conflict and disruptions in the Red Sea region, examining their implications for network topology, trading relationships, and structural robustness. Their contribution highlights the relevance of analysing maritime LNG networks over time rather than relying exclusively on aggregate representations.
 
 Overall, the literature has progressively developed more detailed representations of maritime LNG trade and increasingly sophisticated approaches to evaluating the structural importance of individual nodes. While centrality measures, composite indices, and robustness assessments provide valuable insights into the organisation and vulnerability of maritime transportation networks, the joint analysis of heterogeneous structural indicators raises further methodological considerations. In particular, modelling their relationships while accounting for their distinct statistical properties and the uncertainty associated with underlying dimensions of node importance motivates the consideration of latent-variable and Bayesian approaches.
 
@@ -605,7 +620,7 @@ PR^{\mathrm{imp}}_{j,t}
 \label{eq:import_pagerank}
 \end{equation}
 where \(N_t\) is the number of active terminals in month \(t\), and the damping factor was set to \(\alpha=0.85\), following the
-conventional value used by \citet{brin1998anatomy}. In this formulation, \(\alpha\) controls the contribution propagated through the
+conventional value used by \citet{BRIN1998107}. In this formulation, \(\alpha\) controls the contribution propagated through the
 network's directed flows, while \(1-\alpha\) determines the uniform redistribution component. 
 Export PageRank, \(PR^{\mathrm{exp}}_{i,t}\), was obtained by applying the same calculation to the reversed monthly network.
 
@@ -712,7 +727,7 @@ where \(\mathcal{R}^{\mathrm{in}}_{i,t}\) is the set of voyages arriving at term
 Chokepoint criticality was represented through weighted betweenness, PageRank, and the share of monthly network flow. Together, these measures capture complementary dimensions of a passage's importance, including its position along high-flow paths, its centrality in the direction of LNG movement, and the volume of LNG transported through it.
 
 \subsubsection{Weighted betweenness centrality}
-Betweenness centrality measures the extent to which a node lies on shortest paths between other nodes \citep{brandes2001}. 
+Betweenness centrality measures the extent to which a node lies on shortest paths between other nodes \citep{Brandes01062001}. 
 Since edge weights in the LNG network represent transported volumes rather than geographic or economic distances, they could not be used directly as path lengths.
 A distance measure was therefore assigned to each directed edge as the inverse of its positive LNG flow:
 
@@ -2935,23 +2950,35 @@ Lagged exporter indicator & 1.395 & $[1.303,1.489]$ \\
 \end{tabular}
 \end{table}
 
+From an economic perspective, these findings suggest that the structural position of LNG terminals is closely associated with their commercial function and infrastructure characteristics. 
+In particular, the strong positive association with exporter status is consistent with the asymmetric organisation of global LNG trade, in which supply is concentrated among a relatively limited number of exporting countries, while importing markets are more geographically dispersed \citep{ief2026lng}. 
+This asymmetry may contribute to the prominence of exporting facilities within the maritime network, consistent with previous research documenting the uneven distribution of connectivity and the importance of major trading hubs in global LNG transportation \citep{peng2021mappinglng}. 
+The positive association with terminal capacity further suggests that infrastructure scale is related to network importance, even after accounting for the terminal's commercial role. 
+Larger facilities may support more extensive shipping connections, although the estimated relationship does not establish a causal effect of capacity on network position.
+The weaker positive associations with lagged neighbour activity and voyage distance suggest that within this specification, the terminal's position is also related to the characteristics of its trading connections. 
+Greater activity among neighbouring nodes may reflect participation in more active trading relationships, while longer average voyages may be associated with connections across geographically distant markets. 
+
 The response loadings in Table~\ref{tab:simple_loadings}
 provide further insight into the interpretation of the
 terminal factor by describing associations with the
 interior means of bounded responses, the probabilities
 of binary outcomes, and the boundary probabilities.
 
-The clearest pattern combines increasing PageRank with
-decreasing counterparty concentration. In particular,
-higher factor values correspond to both a lower interior
-mean for HHI and a reduced probability that HHI equals one.
+The clearest pattern combines increasing PageRank with decreasing counterparty concentration. In particular, higher factor values correspond to both a lower interior
+mean for HHI and a reduced probability that HHI equals one. From an economic perspective, this suggests that terminals occupying more central positions in the LNG maritime network tend to maintain more diversified trading relationships,
+consistently with the uneven distribution of connectivity and the presence of major trading hubs in the global LNG network discussed by \textcite{peng2021mappinglng}. 
+Diversification has long been recognised as a relevant dimension of energy security, as it can reduce exposure to disruptions affecting individual sources or trading partners (Stirling, 1994). 
+The magnitude of the HHI relationship becomes clearer when expressed in the original response units. As the factor increases
+from 0 to 1, the posterior median of the expected HHI decreases from approximately 0.66 to 0.38, with
+a median difference of $-0.289$ (95\% equal-tailed credible interval: $[-0.311,-0.266]$), incorporating both the interior Beta component and the point mass at one.
+This substantial reduction in concentration reinforces the interpretation of the factor as being associated with more diversified trading relationships, although diversification alone does not establish resilience to disruptions.
 
-The structural indicators show contrasting relationships:
-the probability of being an articulation point increases
+The structural indicators show contrasting relationships:the probability of being an articulation point increases
 with the factor, while the probability of being incident to a global
-bridge decreases. For the indicator of adjency to an articulation point,
-the posterior interval includes zero, providing no clear
-evidence of a directional association.
+bridge decreases. These findings suggest that different dimensions of structural importance do not necessarily coincide. 
+In particular, terminals with higher factor values may occupy positions that are important for maintaining overall network connectivity, while terminals incident to global bridges may instead be associated with individual connections for which no alternative path exists in the observed network, 
+suggesting that centrality and topological vulnerability capture complementary aspects of the maritime trading system. 
+For the indicator of adjacency to an articulation point, the posterior interval includes zero, providing no clear evidence of a directional association.
 
 \begin{table}[htbp]
 \centering
@@ -2974,21 +3001,13 @@ Probability of dependence equal to one & $-0.545$ & $[-0.636,-0.451]$ \\
 \end{tabular}
 \end{table}
 
-The magnitude of the HHI relationship becomes clearer
-when expressed in the original response units. As the factor increases
-from 0 to 1, the posterior median of the
-expected HHI decreases from approximately 0.66 to 0.38, with
-a median difference of $-0.289$ (95\% equal-tailed
-credible interval: $[-0.311,-0.266]$), incorporating
-both the interior Beta component and the point mass at one.
-
 Dependence exhibits a more complex pattern. Its
 interior mean increases with the factor, whereas
 the probability of an exact value of one declines.
 Combining these components, as defined in
 Equation~\eqref{eq:inflated_mean}, yields a mildly
 U-shaped conditional expectation over the displayed
-factor range.
+factor range. This indicates that the relationship between the latent factor and dependence cannot be summarised by a single directional association, highlighting the importance of accounting for both the continuous and boundary components of the response.
 
 Figure~\ref{fig:simple_response_curves} displays the fitted response functions,
 allowing the individual response components and their
@@ -4002,1122 +4021,6 @@ Additional trace plots, autocorrelation functions, and detailed diagnostic resul
 \section{Rank-two model results}
 \label{sec:rank_two_model}
 
-The rank-two specifications were estimated to investigate whether introducing a second latent dimension could capture patterns of network criticality that were not adequately represented by the baseline rank-one and random-intercept models. The posterior results, however, provide limited evidence of a clearly identifiable additional dimension, particularly in light of the substantial sampling difficulties discussed below.
-
-For terminals, the factor-regression coefficients exhibit considerable uncertainty, with most 94\% highest-density intervals including zero. In contrast to the baseline rank-one specification, the previously strong positive associations with terminal capacity and lagged exporter status are not clearly recovered. The response loadings are similarly uncertain, with many intervals spanning zero, making it difficult to identify distinct interpretations for the two factors. The posterior predictive checks also indicate that several discrepancies identified under the simpler specifications persist. In particular, the positive association between articulation-point and incident-global-bridge indicators remains underestimated, with an observed Spearman correlation of 0.290 compared with a replicated median of 0.166. The association between PageRank and dependence is likewise underestimated (0.314 versus 0.196).
-
-For chokepoints, the factor-regression coefficients are generally small and uncertain, with no clear evidence of systematic associations between the available covariates and either latent dimension. The response loadings suggest a stronger relationship between the first factor and PageRank, betweenness, and monthly flow share, whereas the second-factor loadings are considerably less stable. Descriptive correlations between posterior mean factor coordinates and observed responses are consistent with this distinction, although they should not be interpreted as independent evidence of model adequacy. Compared with the baseline rank-one model, the joint posterior predictive checks show closer agreement for several response pairs. For example, the observed betweenness–flow-share correlation of 0.800 is reproduced with a median of 0.785, while the PageRank–flow-share correlation of 0.672 has a replicated median of 0.646. Nevertheless, some discrepancies remain, including the association between PageRank and articulation-point status.
-
-The sampling diagnostics raise substantial concerns for both specifications. The terminal model exhibits 8,096 post-warm-up divergences, a maximum $\widehat{R}$ of 1.642, and a minimum bulk ESS of 6.8. The corresponding chokepoint model exhibits 2,630 divergences, a maximum $\widehat{R}$ of 1.372, and a minimum bulk ESS of 9.1. In both cases, the poorest mixing is associated with latent-factor coordinates and response loadings, indicating difficulties in adequately exploring the posterior distribution. These findings are also reflected in the Geweke and Heidelberger--Welch diagnostics, particularly for terminals.
-
-Overall, although the rank-two specification appears to improve the reproduction of some joint response relationships, especially for chokepoints, the severe convergence and mixing difficulties prevent a reliable assessment of whether the additional latent dimension provides a meaningful improvement over the baseline and random-intercept specifications.
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-\caption{Terminal rank-two model: factor-regression coefficients.}\label{tab:terminal_rank2_3}\\
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endfirsthead
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endhead
-Regression [Lagged neighbour activity, F1] & -0.063 & [-0.184, 0.159] & 1.577 \\
-
-Regression [Lagged neighbour activity, F2] & -0.108 & [-0.197, -0.033] & 1.231 \\
-
-Regression [Log lagged voyage distance, F1] & -0.068 & [-0.171, 0.109] & 1.522 \\
-
-Regression [Log lagged voyage distance, F2] & -0.069 & [-0.149, 0.006] & 1.199 \\
-
-Regression [Month sine, F1] & -0.026 & [-0.072, 0.020] & 1.067 \\
-
-Regression [Month sine, F2] & 0.023 & [-0.049, 0.076] & 1.360 \\
-
-Regression [Month cosine, F1] & -0.038 & [-0.093, 0.032] & 1.281 \\
-
-Regression [Month cosine, F2] & -0.012 & [-0.070, 0.041] & 1.268 \\
-
-Regression [Log terminal capacity, F1] & 0.028 & [-0.238, 0.415] & 1.554 \\
-
-Regression [Log terminal capacity, F2] & -0.315 & [-0.468, 0.105] & 1.388 \\
-
-Regression [Terminal age, F1] & -0.106 & [-0.193, 0.059] & 1.388 \\
-
-Regression [Terminal age, F2] & -0.024 & [-0.154, 0.078] & 1.457 \\
-
-Regression [Lagged exporter, F1] & 0.645 & [0.008, 1.412] & 1.326 \\
-
-Regression [Lagged exporter, F2] & -0.823 & [-1.497, 1.018] & 1.609 \\
-
-\bottomrule\end{longtable}
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-\caption{Terminal rank-two model: continuous response loadings.}\label{tab:terminal_rank2_26}\\
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endfirsthead
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endhead
-Continuous loading[PageRank, F1] & 0.174 & [0.010, 0.374] & 1.320 \\
-Continuous loading[PageRank, F2] & -0.220 & [-0.385, 0.273] & 1.642 \\
-Continuous loading[HHI, F1] & -0.118 & [-0.551, 0.202] & 1.491 \\
-Continuous loading[HHI, F2] & 0.404 & [-0.236, 0.600] & 1.524 \\
-Continuous loading[Dependence, F1] & 0.193 & [-0.007, 0.436] & 1.340 \\
-Continuous loading[Dependence, F2] & -0.261 & [-0.463, 0.305] & 1.619 \\
-\bottomrule\end{longtable}
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-\caption{Terminal rank-two model: binary response loadings.}\label{tab:terminal_rank2_41}\\
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endfirsthead
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endhead
-Binary loading[Articulation point, F1] & 1.516 & [-0.385, 2.346] & 1.342 \\
-Binary loading[Articulation point, F2] & 0.026 & [-1.249, 1.975] & 1.576 \\
-Binary loading[Incident global bridge, F1] & 3.174 & [-5.439, 7.035] & 1.606 \\
-Binary loading[Incident global bridge, F2] & 3.555 & [1.023, 6.684] & 1.249 \\
-Binary loading[Connected to articulation point, F1] & 0.005 & [-0.176, 0.180] & 1.131 \\
-Binary loading[Connected to articulation point, F2] & -0.074 & [-0.222, 0.086] & 1.097 \\
-\bottomrule\end{longtable}
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-\caption{Terminal rank-two model: boundary-component loadings.}\label{tab:terminal_rank2_56}\\
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endfirsthead
-\toprule
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-\midrule\endhead
-One-inflation loading[HHI, F1] & 0.291 & [-6.419, 4.535] & 1.597 \\
-One-inflation loading[HHI, F2] & 4.931 & [-0.807, 7.582] & 1.326 \\
-One-inflation loading[Dependence, F1] & -0.023 & [-0.495, 0.317] & 1.537 \\
-One-inflation loading[Dependence, F2] & 0.368 & [-0.118, 0.588] & 1.347 \\
-\bottomrule\end{longtable}
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Terminal rank-two model: response intercepts and precisions.}\label{tab:terminal_rank2_69}\\
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endhead
-
-Continuous intercept[PageRank] & -4.265 & [-4.282, -4.248] & 1.001 \\
-
-Continuous intercept[HHI] & 0.009 & [-0.034, 0.052] & 1.001 \\
-
-Continuous intercept[Dependence] & -0.833 & [-0.870, -0.797] & 1.001 \\
-
-Binary intercept[Articulation point] & -4.138 & [-4.579, -3.715] & 1.001 \\
-
-Binary intercept[Incident global bridge] & 2.010 & [1.577, 2.458] & 1.002 \\
-
-Binary intercept[Connected to articulation point] & 2.830 & [2.680, 2.977] & 1.000 \\
-
-One-inflation intercept[HHI] & -1.658 & [-2.056, -1.265] & 1.002 \\
-
-One-inflation intercept[Dependence] & -1.258 & [-1.346, -1.171] & 1.000 \\
-
-Beta precision[PageRank] & 1587.156 & [1332.244, 1859.695] & 1.002 \\
-
-Beta precision[HHI] & 18.174 & [16.747, 19.676] & 1.000 \\
-
-Beta precision[Dependence] & 6.818 & [6.459, 7.181] & 1.002 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}r@{}}
-
-\caption{Terminal rank-two model: overall MCMC diagnostics.}\label{tab:terminal_rank2_diagnostics}\\
-
-\toprule
-
-Diagnostic & Value \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Diagnostic & Value \\
-
-\midrule\endhead
-
-Divergences & 8096 \\
-
-Maximum $\widehat R$ & 1.642 \\
-
-Minimum bulk ESS & 6.8 \\
-
-Minimum tail ESS & 12.9 \\
-
-Geweke passed & 84/188 \\
-
-Maximum $|Z|$ (Geweke) & 17.63 \\
-
-Heidelberger--Welch stationarity passed & 156/188 \\
-
-Heidelberger--Welch half-width passed & 72/188 \\
-
-Heidelberger--Welch half-width not evaluated & 32 \\
-
-Basic sampling checks passed & False \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Terminal rank-two model: twelve parameters with the lowest bulk ESS (including observation-level parameters).}\label{tab:terminal_rank2_lowess}\\
-
-\toprule
-
-Parameter & $\widehat R$ & Bulk ESS & Tail ESS \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Parameter & $\widehat R$ & Bulk ESS & Tail ESS \\
-
-\midrule\endhead
-
-PageRank\_second\_loading & 1.642 & 6.8 & 16.4 \\
-
-Continuous loading[PageRank, F2] & 1.642 & 6.8 & 16.4 \\
-
-factor[1676, F2] & 1.615 & 6.9 & 14.9 \\
-
-factor[293, F2] & 1.619 & 6.9 & 15.4 \\
-
-factor[125, F2] & 1.618 & 6.9 & 14.9 \\
-
-factor[674, F2] & 1.616 & 6.9 & 14.7 \\
-
-factor[953, F2] & 1.617 & 6.9 & 15.2 \\
-
-factor[209, F2] & 1.620 & 6.9 & 15.4 \\
-
-factor[568, F2] & 1.616 & 6.9 & 15.2 \\
-
-other\_loadings[Dependence, F2] & 1.619 & 6.9 & 15.7 \\
-
-Continuous loading[Dependence, F2] & 1.619 & 6.9 & 15.7 \\
-
-factor[342, F2] & 1.614 & 6.9 & 15.3 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Terminal rank-two model: divergences by chain.}\label{tab:terminal_rank2_divergences}\\
-
-\toprule
-
-chain & draws & divergences & divergence\_rate \\
-
-\midrule\endfirsthead
-
-\toprule
-
-chain & draws & divergences & divergence\_rate \\
-
-\midrule\endhead
-
-0 & 30000 & 1290 & 0.043 \\
-
-1 & 30000 & 3349 & 0.1116333333333333 \\
-
-2 & 30000 & 98 & 0.0032666666666666 \\
-
-3 & 30000 & 3359 & 0.1119666666666666 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrrr@{}}
-
-\caption{Terminal rank-two model: univariate posterior predictive checks (95\% replicated intervals).}\label{tab:terminal_rank2_ppc_univariate}\\
-
-\toprule
-
-Group / response & Stat. & Observed & Replicated 95\% & Outside \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Group / response & Stat. & Observed & Replicated 95\% & Outside \\
-
-\midrule\endhead
-
-All / PageRank & mean & 0.0185 & [0.0184, 0.0187] & No \\
-
-All / PageRank & sd & 0.0133 & [0.0124, 0.0130] & Yes \\
-
-All / PageRank & q05 & 0.0089 & [0.0073, 0.0079] & Yes \\
-
-All / PageRank & q50 & 0.0147 & [0.0150, 0.0154] & Yes \\
-
-All / PageRank & q95 & 0.0391 & [0.0384, 0.0405] & No \\
-
-All / HHI & mean & 0.5887 & [0.5838, 0.5958] & No \\
-
-All / HHI & sd & 0.3254 & [0.3188, 0.3267] & No \\
-
-All / HHI & one\_share & 0.3409 & [0.3301, 0.3510] & No \\
-
-All / HHI & q05 & 0.1268 & [0.1238, 0.1430] & No \\
-
-All / HHI & q50 & 0.5045 & [0.4896, 0.5113] & No \\
-
-All / HHI & q95 & 1.0000 & [1.0000, 1.0000] & No \\
-
-All / Dependence & mean & 0.4948 & [0.4821, 0.5098] & No \\
-
-All / Dependence & sd & 0.3219 & [0.3120, 0.3247] & No \\
-
-All / Dependence & one\_share & 0.2076 & [0.1917, 0.2251] & No \\
-
-All / Dependence & q05 & 0.0716 & [0.0723, 0.0892] & Yes \\
-
-All / Dependence & q50 & 0.4283 & [0.3983, 0.4342] & No \\
-
-All / Dependence & q95 & 1.0000 & [1.0000, 1.0000] & No \\
-
-Importer / PageRank & mean & 0.0145 & [0.0141, 0.0144] & Yes \\
-
-Importer / PageRank & sd & 0.0045 & [0.0051, 0.0054] & Yes \\
-
-Importer / PageRank & q05 & 0.0089 & [0.0069, 0.0074] & Yes \\
-
-Importer / PageRank & q50 & 0.0136 & [0.0133, 0.0138] & No \\
-
-Importer / PageRank & q95 & 0.0233 & [0.0234, 0.0246] & Yes \\
-
-Importer / HHI & mean & 0.6745 & [0.6597, 0.6755] & No \\
-
-Importer / HHI & sd & 0.2966 & [0.2949, 0.3027] & No \\
-
-Importer / HHI & one\_share & 0.4189 & [0.4000, 0.4271] & No \\
-
-Importer / HHI & q05 & 0.2446 & [0.2267, 0.2499] & No \\
-
-Importer / HHI & q50 & 0.5701 & [0.5721, 0.6016] & Yes \\
-
-Importer / HHI & q95 & 1.0000 & [1.0000, 1.0000] & No \\
-
-Importer / Dependence & mean & 0.4812 & [0.4530, 0.4880] & No \\
-
-Importer / Dependence & sd & 0.3574 & [0.3234, 0.3379] & Yes \\
-
-Importer / Dependence & one\_share & 0.2645 & [0.2129, 0.2538] & Yes \\
-
-Importer / Dependence & q05 & 0.0614 & [0.0594, 0.0787] & No \\
-
-Importer / Dependence & q50 & 0.3472 & [0.3504, 0.3874] & Yes \\
-
-Importer / Dependence & q95 & 1.0000 & [1.0000, 1.0000] & No \\
-
-Exporter / PageRank & mean & 0.0269 & [0.0270, 0.0276] & Yes \\
-
-Exporter / PageRank & sd & 0.0198 & [0.0174, 0.0187] & Yes \\
-
-Exporter / PageRank & q05 & 0.0088 & [0.0090, 0.0100] & Yes \\
-
-Exporter / PageRank & q50 & 0.0210 & [0.0221, 0.0232] & Yes \\
-
-Exporter / PageRank & q95 & 0.0714 & [0.0624, 0.0683] & Yes \\
-
-Exporter / HHI & mean & 0.4119 & [0.4180, 0.4380] & Yes \\
-
-Exporter / HHI & sd & 0.3103 & [0.3026, 0.3181] & No \\
-
-Exporter / HHI & one\_share & 0.1800 & [0.1746, 0.2013] & No \\
-
-Exporter / HHI & q05 & 0.0877 & [0.0532, 0.0745] & Yes \\
-
-Exporter / HHI & q50 & 0.3333 & [0.3252, 0.3504] & No \\
-
-Exporter / HHI & q95 & 1.0000 & [1.0000, 1.0000] & No \\
-
-Exporter / Dependence & mean & 0.5228 & [0.5258, 0.5666] & Yes \\
-
-Exporter / Dependence & sd & 0.2296 & [0.2756, 0.2933] & Yes \\
-
-Exporter / Dependence & one\_share & 0.0904 & [0.1321, 0.1871] & Yes \\
-
-Exporter / Dependence & q05 & 0.1852 & [0.1083, 0.1446] & Yes \\
-
-Exporter / Dependence & q50 & 0.4972 & [0.4840, 0.5400] & No \\
-
-Exporter / Dependence & q95 & 1.0000 & [1.0000, 1.0000] & No \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrrr@{}}
-
-\caption{Terminal rank-two model: joint posterior predictive Spearman correlations (200 replicates).}\label{tab:terminal_rank2_ppc_joint}\\
-
-\toprule
-
-Group / pair & Observed & Rep. median & Rep. 95\% & Outside \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Group / pair & Observed & Rep. median & Rep. 95\% & Outside \\
-
-\midrule\endhead
-
-All / PageRank--HHI & -0.639 & -0.661 & [-0.681, -0.640] & Yes \\
-
-All / PageRank--Dependence & 0.314 & 0.196 & [0.153, 0.236] & Yes \\
-
-All / PageRank--Articulation point & 0.372 & 0.307 & [0.270, 0.338] & Yes \\
-
-All / PageRank--Incident global bridge & -0.238 & -0.201 & [-0.228, -0.171] & Yes \\
-
-All / PageRank--Connected to articulation point & -0.015 & 0.022 & [-0.023, 0.063] & No \\
-
-All / HHI--Dependence & -0.171 & -0.138 & [-0.184, -0.100] & No \\
-
-All / HHI--Articulation point & -0.290 & -0.159 & [-0.195, -0.117] & Yes \\
-
-All / HHI--Incident global bridge & 0.533 & 0.502 & [0.475, 0.526] & Yes \\
-
-All / HHI--Connected to articulation point & -0.038 & -0.023 & [-0.062, 0.022] & No \\
-
-All / Dependence--Articulation point & 0.157 & 0.121 & [0.087, 0.154] & Yes \\
-
-All / Dependence--Incident global bridge & -0.066 & 0.009 & [-0.031, 0.051] & Yes \\
-
-All / Dependence--Connected to articulation point & -0.082 & 0.005 & [-0.034, 0.033] & Yes \\
-
-All / Articulation point--Incident global bridge & 0.290 & 0.166 & [0.132, 0.192] & Yes \\
-
-All / Articulation point--Connected to articulation point & -0.063 & 0.007 & [-0.033, 0.034] & Yes \\
-
-All / Incident global bridge--Connected to articulation point & 0.060 & -0.017 & [-0.056, 0.026] & Yes \\
-
-Importer / PageRank--HHI & -0.416 & -0.503 & [-0.531, -0.471] & Yes \\
-
-Importer / PageRank--Dependence & 0.209 & 0.103 & [0.060, 0.145] & Yes \\
-
-Importer / PageRank--Articulation point & 0.232 & 0.116 & [0.076, 0.154] & Yes \\
-
-Importer / PageRank--Incident global bridge & -0.258 & -0.193 & [-0.229, -0.155] & Yes \\
-
-Importer / PageRank--Connected to articulation point & -0.043 & 0.013 & [-0.033, 0.050] & Yes \\
-
-Importer / HHI--Dependence & -0.163 & -0.046 & [-0.092, 0.007] & Yes \\
-
-Importer / HHI--Articulation point & -0.137 & 0.053 & [0.012, 0.096] & Yes \\
-
-Importer / HHI--Incident global bridge & 0.644 & 0.577 & [0.546, 0.603] & Yes \\
-
-Importer / HHI--Connected to articulation point & 0.014 & -0.017 & [-0.058, 0.038] & No \\
-
-Importer / Dependence--Articulation point & 0.033 & 0.044 & [0.008, 0.083] & No \\
-
-Importer / Dependence--Incident global bridge & -0.154 & 0.024 & [-0.021, 0.073] & Yes \\
-
-Importer / Dependence--Connected to articulation point & -0.045 & 0.000 & [-0.051, 0.038] & No \\
-
-Importer / Articulation point--Incident global bridge & 0.137 & 0.150 & [0.120, 0.175] & No \\
-
-Importer / Articulation point--Connected to articulation point & 0.019 & 0.002 & [-0.050, 0.039] & No \\
-
-Importer / Incident global bridge--Connected to articulation point & 0.131 & -0.013 & [-0.060, 0.030] & Yes \\
-
-Exporter / PageRank--HHI & -0.818 & -0.763 & [-0.783, -0.740] & Yes \\
-
-Exporter / PageRank--Dependence & 0.516 & 0.300 & [0.238, 0.360] & Yes \\
-
-Exporter / PageRank--Articulation point & 0.276 & 0.389 & [0.337, 0.449] & Yes \\
-
-Exporter / PageRank--Incident global bridge & -0.198 & -0.213 & [-0.249, -0.173] & No \\
-
-Exporter / PageRank--Connected to articulation point & 0.166 & 0.033 & [-0.029, 0.091] & Yes \\
-
-Exporter / HHI--Dependence & -0.102 & -0.232 & [-0.295, -0.182] & Yes \\
-
-Exporter / HHI--Articulation point & -0.159 & -0.214 & [-0.280, -0.145] & No \\
-
-Exporter / HHI--Incident global bridge & 0.398 & 0.417 & [0.368, 0.458] & No \\
-
-Exporter / HHI--Connected to articulation point & -0.230 & -0.031 & [-0.098, 0.038] & Yes \\
-
-Exporter / Dependence--Articulation point & 0.307 & 0.170 & [0.111, 0.223] & Yes \\
-
-Exporter / Dependence--Incident global bridge & 0.195 & -0.015 & [-0.076, 0.050] & Yes \\
-
-Exporter / Dependence--Connected to articulation point & -0.106 & 0.012 & [-0.044, 0.061] & Yes \\
-
-Exporter / Articulation point--Incident global bridge & 0.546 & 0.239 & [0.179, 0.296] & Yes \\
-
-Exporter / Articulation point--Connected to articulation point & -0.049 & 0.011 & [-0.054, 0.065] & No \\
-
-Exporter / Incident global bridge--Connected to articulation point & -0.047 & -0.021 & [-0.084, 0.049] & No \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Terminal rank-two model: descriptive associations with posterior mean latent coordinates (orientation-dependent).}\label{tab:terminal_rank2_associations}\\
-
-\toprule
-
-Group & Factor & Response & Spearman $\rho$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Group & Factor & Response & Spearman $\rho$ \\
-
-\midrule\endhead
-
-All & F1 & PageRank & 0.568 \\
-
-All & F1 & HHI & -0.085 \\
-
-All & F1 & Dependence & 0.280 \\
-
-All & F1 & Articulation point & 0.508 \\
-
-All & F1 & Incident global bridge & 0.572 \\
-
-All & F1 & Connected to articulation point & 0.012 \\
-
-All & F2 & PageRank & -0.752 \\
-
-All & F2 & HHI & 0.917 \\
-
-All & F2 & Dependence & -0.202 \\
-
-All & F2 & Articulation point & -0.190 \\
-
-All & F2 & Incident global bridge & 0.688 \\
-
-All & F2 & Connected to articulation point & -0.007 \\
-
-Importer & F1 & PageRank & 0.352 \\
-
-Importer & F1 & HHI & 0.375 \\
-
-Importer & F1 & Dependence & 0.115 \\
-
-Importer & F1 & Articulation point & 0.276 \\
-
-Importer & F1 & Incident global bridge & 0.760 \\
-
-Importer & F1 & Connected to articulation point & 0.094 \\
-
-Importer & F2 & PageRank & -0.623 \\
-
-Importer & F2 & HHI & 0.886 \\
-
-Importer & F2 & Dependence & -0.178 \\
-
-Importer & F2 & Articulation point & -0.076 \\
-
-Importer & F2 & Incident global bridge & 0.797 \\
-
-Importer & F2 & Connected to articulation point & 0.061 \\
-
-Exporter & F1 & PageRank & 0.678 \\
-
-Exporter & F1 & HHI & -0.349 \\
-
-Exporter & F1 & Dependence & 0.653 \\
-
-Exporter & F1 & Articulation point & 0.675 \\
-
-Exporter & F1 & Incident global bridge & 0.533 \\
-
-Exporter & F1 & Connected to articulation point & 0.035 \\
-
-Exporter & F2 & PageRank & -0.868 \\
-
-Exporter & F2 & HHI & 0.913 \\
-
-Exporter & F2 & Dependence & -0.227 \\
-
-Exporter & F2 & Articulation point & 0.031 \\
-
-Exporter & F2 & Incident global bridge & 0.590 \\
-
-Exporter & F2 & Connected to articulation point & -0.216 \\
-
-\bottomrule\end{longtable}
-
-
-% ============================================================
-% RANK-TWO MODEL — TERMINALS
-% ============================================================
-
-% Posterior response curves
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/response_curves_factor_1.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/response_curves_factor_2.png}
-
-
-% Autocorrelation functions
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_02.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_03.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_04.png}
-
-
-% Trace plots
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_01.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_02.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_03.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_04.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_05.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_06.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_07.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_08.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_09.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_10.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_11.png}
-
-
-% Divergence diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/divergences_by_chain.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/divergences_parallel.png}
-
-
-% Geweke diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/geweke_zscores_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/geweke_zscores_02.png}
-
-
-% Heidelberger-Welch diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/heidelberger_welch_results_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/heidelberger_welch_results_02.png}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Chokepoint rank-two model: factor-regression coefficients.}\label{tab:chokepoint_rank2_374}\\
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endhead
-
-Regression [Lagged neighbour activity, F1] & 0.057 & [-0.026, 0.135] & 1.039 \\
-
-Regression [Lagged neighbour activity, F2] & 0.005 & [-0.114, 0.121] & 1.229 \\
-
-Regression [Log lagged voyage distance, F1] & 0.047 & [-0.207, 0.270] & 1.350 \\
-
-Regression [Log lagged voyage distance, F2] & 0.137 & [-0.045, 0.273] & 1.066 \\
-
-Regression [Month sine, F1] & -0.024 & [-0.099, 0.060] & 1.082 \\
-
-Regression [Month sine, F2] & 0.024 & [-0.057, 0.100] & 1.125 \\
-
-Regression [Month cosine, F1] & -0.039 & [-0.144, 0.079] & 1.265 \\
-
-Regression [Month cosine, F2] & -0.049 & [-0.144, 0.062] & 1.116 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Chokepoint rank-two model: continuous response loadings.}\label{tab:chokepoint_rank2_391}\\
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endhead
-
-Continuous loading[PageRank, F1] & 0.174 & [0.021, 0.277] & 1.067 \\
-
-Continuous loading[PageRank, F2] & -0.011 & [-0.270, 0.258] & 1.359 \\
-
-Continuous loading[Betweenness, F1] & 0.667 & [0.089, 1.073] & 1.159 \\
-
-Continuous loading[Betweenness, F2] & 0.095 & [-0.977, 1.033] & 1.356 \\
-
-Continuous loading[Monthly flow share, F1] & 0.546 & [-0.196, 0.947] & 1.103 \\
-
-Continuous loading[Monthly flow share, F2] & -0.246 & [-0.947, 0.723] & 1.372 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Chokepoint rank-two model: binary response loadings.}\label{tab:chokepoint_rank2_406}\\
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endhead
-
-Binary loading[Articulation point, F1] & 0.476 & [-0.082, 0.866] & 1.058 \\
-
-Binary loading[Articulation point, F2] & -0.133 & [-0.836, 0.706] & 1.353 \\
-
-Binary loading[Connected to articulation point, F1] & 1.057 & [-1.123, 2.506] & 1.344 \\
-
-Binary loading[Connected to articulation point, F2] & 0.901 & [-1.416, 2.473] & 1.219 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Chokepoint rank-two model: boundary-component loadings.}\label{tab:chokepoint_rank2_419}\\
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endhead
-
-Zero-inflation loading[Betweenness, F1] & -0.872 & [-2.547, 1.363] & 1.170 \\
-
-Zero-inflation loading[Betweenness, F2] & 0.875 & [-1.309, 2.501] & 1.268 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Chokepoint rank-two model: response intercepts and precisions.}\label{tab:chokepoint_rank2_430}\\
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Parameter & Mean & 94\% HDI & $\widehat R$ \\
-
-\midrule\endhead
-
-Continuous intercept[PageRank] & -4.053 & [-4.074, -4.032] & 1.000 \\
-
-Continuous intercept[Betweenness] & -4.788 & [-4.853, -4.727] & 1.001 \\
-
-Continuous intercept[Monthly flow share] & -4.096 & [-4.148, -4.045] & 1.000 \\
-
-Binary intercept[Articulation point] & 1.149 & [1.007, 1.296] & 1.000 \\
-
-Binary intercept[Connected to articulation point] & 3.503 & [2.880, 4.167] & 1.000 \\
-
-Zero-inflation intercept[Betweenness] & -7.031 & [-8.480, -5.591] & 1.000 \\
-
-Beta precision[PageRank] & 792.046 & [726.953, 856.703] & 1.000 \\
-
-Beta precision[Betweenness] & 1019.967 & [764.417, 1288.509] & 1.000 \\
-
-Beta precision[Monthly flow share] & 2509.068 & [1449.260, 3709.450] & 1.004 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}r@{}}
-
-\caption{Chokepoint rank-two model: overall MCMC diagnostics.}\label{tab:chokepoint_rank2_diagnostics}\\
-
-\toprule
-
-Diagnostic & Value \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Diagnostic & Value \\
-
-\midrule\endhead
-
-Divergences & 2630 \\
-
-Maximum $\widehat R$ & 1.372 \\
-
-Minimum bulk ESS & 9.1 \\
-
-Minimum tail ESS & 41.5 \\
-
-Geweke passed & 113/140 \\
-
-Maximum $|Z|$ (Geweke) & 4.52 \\
-
-Heidelberger--Welch stationarity passed & 137/140 \\
-
-Heidelberger--Welch half-width passed & 43/140 \\
-
-Heidelberger--Welch half-width not evaluated & 3 \\
-
-Basic sampling checks passed & False \\
-
-\bottomrule\end{longtable}
-
-\begin{table}[H]
-\centering
-\caption{Chokepoint rank-two model: twelve parameters
-with the lowest bulk ESS (including observation-level
-parameters).}
-\label{tab:chokepoint_rank2_lowest_ess}
-\small
-\begin{tabular}{lccc}
-\hline
-Parameter & $\widehat{R}$ & Bulk ESS & Tail ESS \\
-\hline
-factor[1129, F1] & 1.364 & 9.1 & 49.9 \\
-factor[1131, F1] & 1.364 & 9.2 & 49.9 \\
-Continuous loading[Flow share, F2] & 1.372 & 9.2 & 51.1 \\
-factor[979, F1] & 1.360 & 9.2 & 48.0 \\
-factor[521, F2] & 1.360 & 9.2 & 48.3 \\
-factor[1135, F1] & 1.359 & 9.2 & 52.1 \\
-factor[860, F1] & 1.361 & 9.2 & 49.3 \\
-factor[998, F1] & 1.361 & 9.2 & 51.9 \\
-factor[1000, F1] & 1.360 & 9.2 & 45.7 \\
-factor[1004, F1] & 1.355 & 9.2 & 45.4 \\
-factor[862, F1] & 1.359 & 9.3 & 49.6 \\
-factor[962, F1] & 1.357 & 9.3 & 48.0 \\
-\hline
-\end{tabular}
-\end{table}
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Chokepoint rank-two model: divergences by chain.}\label{tab:chokepoint_rank2_divergences}\\
-
-\toprule
-
-chain & draws & divergences & divergence\_rate \\
-
-\midrule\endfirsthead
-
-\toprule
-
-chain & draws & divergences & divergence\_rate \\
-
-\midrule\endhead
-
-0 & 30000 & 0 & 0.0 \\
-
-1 & 30000 & 2157 & 0.0719 \\
-
-2 & 30000 & 0 & 0.0 \\
-
-3 & 30000 & 473 & 0.0157666666666666 \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrrr@{}}
-
-\caption{Chokepoint rank-two model: univariate posterior predictive checks (95\% replicated intervals).}\label{tab:chokepoint_rank2_ppc_univariate}\\
-
-\toprule
-
-Group / response & Stat. & Observed & Replicated 95\% & Outside \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Group / response & Stat. & Observed & Replicated 95\% & Outside \\
-
-\midrule\endhead
-
-All / PageRank & mean & 0.0176 & [0.0172, 0.0180] & No \\
-
-All / PageRank & sd & 0.0069 & [0.0061, 0.0068] & Yes \\
-
-All / PageRank & q05 & 0.0084 & [0.0078, 0.0088] & No \\
-
-All / PageRank & q50 & 0.0166 & [0.0165, 0.0174] & No \\
-
-All / PageRank & q95 & 0.0302 & [0.0281, 0.0302] & No \\
-
-All / Betweenness & mean & 0.0132 & [0.0130, 0.0135] & No \\
-
-All / Betweenness & sd & 0.0135 & [0.0130, 0.0140] & No \\
-
-All / Betweenness & zero\_share & 0.0052 & [0.0017, 0.0121] & No \\
-
-All / Betweenness & q05 & 0.0006 & [0.0006, 0.0010] & Yes \\
-
-All / Betweenness & q50 & 0.0077 & [0.0076, 0.0085] & No \\
-
-All / Betweenness & q95 & 0.0413 & [0.0397, 0.0434] & No \\
-
-All / Monthly flow share & mean & 0.0234 & [0.0231, 0.0236] & No \\
-
-All / Monthly flow share & sd & 0.0201 & [0.0196, 0.0205] & No \\
-
-All / Monthly flow share & q05 & 0.0030 & [0.0029, 0.0035] & No \\
-
-All / Monthly flow share & q50 & 0.0159 & [0.0154, 0.0165] & No \\
-
-All / Monthly flow share & q95 & 0.0643 & [0.0620, 0.0668] & No \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrrr@{}}
-
-\caption{Chokepoint rank-two model: joint posterior predictive Spearman correlations (200 replicates).}\label{tab:chokepoint_rank2_ppc_joint}\\
-
-\toprule
-
-Group / pair & Observed & Rep. median & Rep. 95\% & Outside \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Group / pair & Observed & Rep. median & Rep. 95\% & Outside \\
-
-\midrule\endhead
-
-All / PageRank--Betweenness & 0.685 & 0.646 & [0.606, 0.681] & Yes \\
-
-All / PageRank--Monthly flow share & 0.672 & 0.646 & [0.599, 0.682] & No \\
-
-All / PageRank--Articulation point & 0.287 & 0.210 & [0.144, 0.267] & Yes \\
-
-All / PageRank--Connected to articulation point & 0.216 & 0.204 & [0.136, 0.260] & No \\
-
-All / Betweenness--Monthly flow share & 0.800 & 0.785 & [0.766, 0.802] & No \\
-
-All / Betweenness--Articulation point & 0.252 & 0.259 & [0.195, 0.329] & No \\
-
-All / Betweenness--Connected to articulation point & 0.320 & 0.320 & [0.259, 0.368] & No \\
-
-All / Monthly flow share--Articulation point & 0.291 & 0.292 & [0.213, 0.359] & No \\
-
-All / Monthly flow share--Connected to articulation point & 0.182 & 0.173 & [0.116, 0.238] & No \\
-
-All / Articulation point--Connected to articulation point & 0.166 & 0.079 & [0.017, 0.145] & Yes \\
-
-\bottomrule\end{longtable}
-
-
-\begin{longtable}{@{}p{0.30\textwidth}rrr@{}}
-
-\caption{Chokepoint rank-two model: descriptive associations with posterior mean latent coordinates (orientation-dependent).}\label{tab:chokepoint_rank2_associations}\\
-
-\toprule
-
-Group & Factor & Response & Spearman $\rho$ \\
-
-\midrule\endfirsthead
-
-\toprule
-
-Group & Factor & Response & Spearman $\rho$ \\
-
-\midrule\endhead
-
-All & F1 & PageRank & 0.742 \\
-
-All & F1 & Betweenness & 0.961 \\
-
-All & F1 & Monthly flow share & 0.915 \\
-
-All & F1 & Articulation point & 0.298 \\
-
-All & F1 & Connected to articulation point & 0.346 \\
-
-All & F2 & PageRank & -0.050 \\
-
-All & F2 & Betweenness & 0.152 \\
-
-All & F2 & Monthly flow share & -0.412 \\
-
-All & F2 & Articulation point & -0.065 \\
-
-All & F2 & Connected to articulation point & 0.366 \\
-
-\bottomrule\end{longtable}
-
-
-% ============================================================
-% RANK-TWO MODEL — TERMINALS
-% ============================================================
-
-% Posterior response curves
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/response_curves_factor_1.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/response_curves_factor_2.png}
-
-
-% Autocorrelation functions
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_02.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_03.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/acf_04.png}
-
-
-% Trace plots
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_01.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_02.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_03.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_04.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_05.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_06.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_07.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_08.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_09.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_10.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/terminal_trace_11.png}
-
-
-% Divergence diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/divergences_parallel.png}
-
-
-% Geweke diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/geweke_zscores_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/geweke_zscores_02.png}
-
-
-% Heidelberger-Welch diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/heidelberger_welch_results_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/terminal/terminal_rank2_20000_30000/terminal/review_20261111T094445201311Z/heidelberger_welch_results_02.png}
-
-
-
-% ============================================================
-% RANK-TWO MODEL — CHOKEPOINTS
-% ============================================================
-
-% Posterior response curves
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/response_curves_factor_1.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/response_curves_factor_2.png}
-
-
-% Autocorrelation functions
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/acf_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/acf_02.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/acf_03.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/acf_04.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/acf_05.png}
-
-
-% Trace plots
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_01.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_02.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_03.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_04.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_05.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_06.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_07.png}
-
-\includegraphics[width=0.80\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/chokepoint_trace_08.png}
-
-
-% Divergence diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/divergences_parallel.png}
-
-
-% Geweke diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/geweke_zscores_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/geweke_zscores_02.png}
-
-
-% Heidelberger-Welch diagnostics
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/heidelberger_welch_results_01.png}
-
-\includegraphics[width=0.85\textwidth]{../outputs/model/rank_two/chokepoint/chokepoint_rank2_lowram_20000_30000/chokepoint/review_20261110T171022349015Z/heidelberger_welch_results_02.png}
 
 \section{Prior sensitivity results}
 \label{sec:prior_sensitivity}
@@ -8905,8 +7808,7 @@ CP027 & 1.036 & 124 & 253 \\
 %
 %           BIBLIOGRAPHY
 %
-\bibliography{references}
-%
+\printbibliography
 
 \end{document}
 
