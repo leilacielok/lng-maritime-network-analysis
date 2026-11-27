@@ -25,6 +25,7 @@ data/processed/*
 # big files
 *.nc
 outputs/model/simple_criticality/**/*.zip
+outputs/cross_validation/**/*.nc
 archive/
 
 # drafts
