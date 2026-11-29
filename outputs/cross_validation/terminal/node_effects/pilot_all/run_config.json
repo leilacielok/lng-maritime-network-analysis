@@ -1,0 +1,36 @@
+{
+  "kind": "terminal",
+  "model": "node_effects",
+  "nodes": [
+    "LNGN0025",
+    "LNGN0314"
+  ],
+  "input_sha256": "acec367148833cef806de7c6b4cdbeacd468510440caeef51d674bd8be66f59a",
+  "source": "C:\\Users\\Leila\\thesis_code\\outputs\\model\\node_effects\\terminal\\terminal_lowram_corrected_20000_30000\\terminal\\posterior.nc",
+  "settings": {
+    "chains": 4,
+    "cores": 1,
+    "tune": 500,
+    "draws": 1000,
+    "seed": 123,
+    "target_accept": 0.9,
+    "prior_profile": "original",
+    "precision_prior_sd": 0.7,
+    "node_sd_prior": 1.0,
+    "warm_start": true,
+    "save_posterior": true,
+    "quadrature_orders": [
+      20,
+      40
+    ]
+  },
+  "code": {
+    "cross_validation.py": "9f696f09d95d92a169b0cea48c6ac72a3379b2e87e21c56aa5003207e2b348a9",
+    "cv_predictive.py": "51597b940845c7685d13c1fd86ec6e5685dbf899d3c041773d022142de220480",
+    "common.py": "022e4575c2734d9056b01588de97534dabbab1653201da9851bfb176284b9802",
+    "baseline.py": "f6b758b16541dab8cc28b4f03dbd2ed9832c406a66cc4262b2713d6736492eb7",
+    "node_effects.py": "a41834e26b334a64e1033ac8a14c938c8c62dabf72a6a5bd6346efaee5003eec"
+  },
+  "source_size": 3571882725,
+  "source_mtime_ns": 1794013380336488800
+}

@@ -152,26 +152,41 @@ def build_model(
     rank=1,
     residual_process="iid",
     rank_two_structure="unconstrained"
-):    
+):
     if rank == 2:
         if residual_process != "iid":
             raise ValueError(
                 "AR(1) is currently implemented only for rank-one models"
             )
         if factor_builder is not None:
-            raise ValueError("rank=2 with node effects is not implemented")
-        return build_rank_two_model(data, structure=rank_two_structure)
+            raise ValueError(
+                "rank=2 with node effects is not implemented"
+            )
+        return build_rank_two_model(
+            data,
+            structure=rank_two_structure
+        )
+
     if rank_two_structure != "unconstrained":
         raise ValueError(
-            "rank_two_structure is supported only with rank=2")
+            "rank_two_structure is supported only with rank=2"
+        )
+
     if rank != 1:
         raise ValueError("rank must be 1 or 2")
-    
+
     if "exporter_lag1" in data["audit"]["predictors"]:
-        return build_terminal_model(data, factor_builder, residual_process)
-    
-    return build_rank_two_model(
-        data, structure=rank_two_structure)
+        return build_terminal_model(
+            data,
+            factor_builder,
+            residual_process
+        )
+
+    return build_chokepoint_model(
+        data,
+        factor_builder,
+        residual_process
+    )
 
 def chokepoint_initial_values(data, chains, seed):
     rng = np.random.default_rng(seed)

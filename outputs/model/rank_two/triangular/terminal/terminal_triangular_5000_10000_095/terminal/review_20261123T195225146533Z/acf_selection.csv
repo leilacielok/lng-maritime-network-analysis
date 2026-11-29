@@ -1,0 +1,5 @@
+,mcse_mean,mcse_sd,ess_bulk,ess_tail,r_hat,selection_reason
+"beta[exporter_lag1, factor_1]",0.000933,0.000362,3157.581349,9737.248212,1.000978,Lowest bulk ESS among regression coefficients
+"loading_cont[role_specific_pagerank, factor_1]",0.000113,4.7e-05,2775.546758,7780.673142,1.000717,Lowest bulk ESS among response loadings; PageRank anchor loading
+precision_cont[role_specific_pagerank],3.332039,1.9311,1933.174151,4813.170077,1.001064,Lowest bulk ESS among global parameters; Lowest tail ESS among global parameters
+"loading_cont[role_specific_pagerank, factor_2]",0.0,,40000.0,40000.0,,PageRank anchor loading

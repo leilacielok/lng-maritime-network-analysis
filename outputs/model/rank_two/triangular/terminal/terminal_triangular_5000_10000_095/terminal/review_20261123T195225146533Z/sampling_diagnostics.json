@@ -1,0 +1,8 @@
+{
+  "divergences": 93,
+  "max_rhat": 1.001064,
+  "min_ess_bulk": 1933.174151,
+  "min_ess_tail": 4813.170077,
+  "nonfinite_diagnostic_entries": 1,
+  "passes_basic_checks": false
+}
