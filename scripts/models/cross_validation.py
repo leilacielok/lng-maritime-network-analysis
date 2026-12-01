@@ -383,12 +383,12 @@ def run_one(args, kind, model_name, cfg):
     from copy import copy
     args = copy(args)
     args.model = model_name
-    for k in ('prior_profile','precision_prior_sd','node_sd_prior','chains','tune','draws','target_accept','quadrature_orders'):
+    for k in ('prior_profile','precision_prior_sd','node_sd_prior','chains','tune','draws','target_accept','quadrature_orders','predictive_draws_per_chain','quadrature_tolerance'):
         if k in cfg: setattr(args,k,cfg[k])
     data = prepare_panel(PANEL_DIR / f'{kind}_criticality_model_panel.csv',kind)
     folds = make_folds(data,kind,args)
     selected_folds = folds[:args.max_folds] if args.max_folds is not None else folds
-    if not 2 <= args.quadrature_orders[0] < args.quadrature_orders[1] <= 150:
+    if len(args.quadrature_orders)<2 or min(args.quadrature_orders)<2 or max(args.quadrature_orders)>150 or any(a>=b for a,b in zip(args.quadrature_orders,args.quadrature_orders[1:])):
         raise ValueError("Invalid quadrature orders")
     dest = BASE_DIR/'outputs'/'cross_validation'/kind/model_name/args.run_name
     dest.mkdir(parents=True,exist_ok=args.resume)
@@ -396,8 +396,16 @@ def run_one(args, kind, model_name, cfg):
     if not source.is_absolute(): source = BASE_DIR/source
     manifest = dict(kind=kind,model=model_name,cv_method=args.cv_method,folds=folds,max_folds=args.max_folds,input_sha256=data['audit']['input_sha256'],
                     source=str(source) if args.warm_start else None,
-                    settings={k:getattr(args,k) for k in ('chains','cores','tune','draws','seed','target_accept','prior_profile','precision_prior_sd','node_sd_prior','warm_start','save_posterior','quadrature_orders')},
+                    settings={k:getattr(args,k) for k in ('chains','cores','tune','draws','seed','target_accept','prior_profile','precision_prior_sd','node_sd_prior','warm_start','save_posterior','quadrature_orders','predictive_draws_per_chain','quadrature_tolerance','predict_only','source_run')},
                     code={n:hashlib.sha256(Path(__file__).with_name(n).read_bytes()).hexdigest() for n in ('cross_validation.py','cv_predictive.py','common.py','baseline.py','node_effects.py')})
+    old_dest = BASE_DIR/'outputs'/'cross_validation'/kind/model_name/(args.source_run or args.run_name)
+    if args.predict_only:
+        old = json.loads((old_dest/'run_config.json').read_text())
+        for key in ('kind','model','cv_method','folds','input_sha256'):
+            if old[key]!=manifest[key]: raise ValueError(f'Source mismatch: {key}')
+        for key in ('prior_profile','precision_prior_sd','node_sd_prior'):
+            if old['settings'][key]!=manifest['settings'][key]: raise ValueError(f'Source prior mismatch: {key}')
+        manifest['source_manifest']=old
     if args.warm_start:
         st=source.stat(); manifest['source_size']=st.st_size; manifest['source_mtime_ns']=st.st_mtime_ns
     manifest=json.loads(json.dumps(manifest))
@@ -416,29 +424,47 @@ def run_one(args, kind, model_name, cfg):
                 results.extend(json.loads(checkpoint.read_text())); continue
             print(f'\n{kind} / {model_name}: fold {fold}/{len(selected_folds)} — {len(group)} held-out nodes',flush=True)
             train,test=prepare_cv_fold(data,kind,group)
-            model=build_cv_model(train,kind,model_name,args.node_sd_prior,args.prior_profile,args.precision_prior_sd)
-            if full is not None:
-                expected_rank=2 if model_name=='rank_two' else 1
-                if ('factor_dim' in full['beta'].dims) != (expected_rank==2) or ('sigma_mu' in full) != (model_name=='node_effects') or (expected_rank==2 and 'second_diagonal_loading' not in full) or 'rho' in full:
-                    raise ValueError(f'Incompatible warm-start posterior: {source}')
-                starts=prepare_warm_start(model,full,args.chains,args.seed+fold)
-            else: starts=prepare_cold_start(train,kind,model_name,args.chains,args.seed+fold)
-            idata,elapsed=fit_cv_model(model,args,starts)
-            diag=detailed_diagnostics(idata)
-            if args.save_posterior:
-                tmp=dest/f'fold_{fold:03d}.tmp.nc'; idata.to_netcdf(tmp); tmp.replace(dest/f'fold_{fold:03d}.nc')
+            saved=dest/f'fold_{fold:03d}.nc'
+            meta=dest/f'fold_{fold:03d}_sampling.json'
+            model=starts=None
+            if args.predict_only:
+                idata=az.from_netcdf(old_dest/f'fold_{fold:03d}.nc')
+                elapsed=0.
+                diag=detailed_diagnostics(idata)
+            elif saved.exists() and meta.exists():
+                idata=az.from_netcdf(saved)
+                info=json.loads(meta.read_text()); elapsed=info['elapsed']; diag=info['diag']
+            else:
+                model=build_cv_model(train,kind,model_name,args.node_sd_prior,args.prior_profile,args.precision_prior_sd)
+                if full is not None:
+                    expected_rank=2 if model_name=='rank_two' else 1
+                    if ('factor_dim' in full['beta'].dims) != (expected_rank==2) or ('sigma_mu' in full) != (model_name=='node_effects') or (expected_rank==2 and 'second_diagonal_loading' not in full) or 'rho' in full:
+                        raise ValueError(f'Incompatible warm-start posterior: {source}')
+                    starts=prepare_warm_start(model,full,args.chains,args.seed+fold)
+                else: starts=prepare_cold_start(train,kind,model_name,args.chains,args.seed+fold)
+                idata,elapsed=fit_cv_model(model,args,starts)
+                diag=detailed_diagnostics(idata)
+                if args.save_posterior:
+                    tmp=dest/f'fold_{fold:03d}.tmp.nc'; idata.to_netcdf(tmp); tmp.replace(dest/f'fold_{fold:03d}.nc')
+                if args.save_posterior: atomic_json(meta,dict(elapsed=elapsed,diag=diag))
             fold_rows=[]
             for j,node in enumerate(group):
+                node_checkpoint=dest/f'fold_{fold:03d}_node_{j:03d}.json'
+                if node_checkpoint.exists():
+                    fold_rows.append(json.loads(node_checkpoint.read_text())); continue
                 node_test=subset_test(test,kind,node)
                 t=time.perf_counter()
-                scores=evaluate_predictive(idata.posterior,node_test,kind,model_name,args.quadrature_orders)
+                scores=evaluate_predictive(idata.posterior,node_test,kind,model_name,args.quadrature_orders,args.predictive_draws_per_chain,args.quadrature_tolerance,args.seed+fold)
                 row=dict(fold=fold,node_id=node,node_name=str(node_test['frame']['node_name'].iloc[0]),model=model_name,node_type=kind,train_rows=len(train['frame']),test_rows=len(node_test['frame']),elapsed_seconds=elapsed if j==0 else 0.,predictive_seconds=time.perf_counter()-t,**diag,**scores)
+                atomic_json(node_checkpoint,row)
                 fold_rows.append(row)
+                pd.DataFrame(results+fold_rows).to_csv(dest/'fold_scores.csv',index=False)
                 print(row,flush=True)
             atomic_json(checkpoint,fold_rows)
             results.extend(fold_rows)
             pd.DataFrame(results).to_csv(dest/'fold_scores.csv',index=False)
-            del idata,model,train,test,starts,node_test
+            idata.close()
+            del idata,model,train,test,starts
             gc.collect()
     finally:
         if full is not None: full.close()
@@ -469,12 +495,16 @@ def main():
     parser.add_argument('--prior-profile',choices=['original','regularized','response_precision'],default='original')
     parser.add_argument('--precision-prior-sd',type=float,default=.7)
     parser.add_argument('--node-sd-prior',type=float,default=1.)
-    parser.add_argument('--quadrature-orders',type=int,nargs=2,default=[20,40])
+    parser.add_argument('--quadrature-orders',type=int,nargs='+',default=[20,40])
+    parser.add_argument('--predict-only',action='store_true')
+    parser.add_argument('--source-run')
+    parser.add_argument('--predictive-draws-per-chain',type=int)
+    parser.add_argument('--quadrature-tolerance',type=float)
     parser.add_argument('--run-name',required=True)
     args=parser.parse_args()
     if args.cv_method == "kfold" and args.max_nodes is not None: parser.error("Use --max-folds for grouped K-fold")
     if args.max_folds is not None and args.max_folds < 1: parser.error("--max-folds must be positive")
-    if not 2 <= args.quadrature_orders[0] < args.quadrature_orders[1] <= 150: parser.error('Require increasing quadrature orders between 2 and 150')
+    if len(args.quadrature_orders)<2 or min(args.quadrature_orders)<2 or max(args.quadrature_orders)>150 or any(a>=b for a,b in zip(args.quadrature_orders,args.quadrature_orders[1:])): parser.error('Require increasing quadrature orders between 2 and 150')
     kinds=['chokepoint','terminal'] if args.node_type=='all' else [args.node_type]
     models=MODELS if args.model=='all' else [args.model]
     config=json.loads(args.config.read_text()) if args.config else {}

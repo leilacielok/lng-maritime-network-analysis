@@ -1,0 +1,70 @@
+{
+  "kind": "chokepoint",
+  "model": "rank_two",
+  "cv_method": "kfold",
+  "folds": [
+    [
+      "CP004",
+      "CP006",
+      "CP012",
+      "CP022",
+      "CP027"
+    ],
+    [
+      "CP002",
+      "CP008",
+      "CP009",
+      "CP013",
+      "CP024"
+    ],
+    [
+      "CP001",
+      "CP010",
+      "CP017",
+      "CP020",
+      "CP023"
+    ],
+    [
+      "CP011",
+      "CP014",
+      "CP018",
+      "CP019",
+      "CP021"
+    ],
+    [
+      "CP005",
+      "CP007",
+      "CP015",
+      "CP016"
+    ]
+  ],
+  "max_folds": 1,
+  "input_sha256": "a46965c889a8892eb1b8a5c9f9453931effd00a98a364e4496ca28b30d6bcd21",
+  "source": "C:\\Users\\Leila\\thesis_code\\outputs\\model\\rank_two\\triangular\\chokepoint_triangular_5000_10000\\chokepoint\\posterior.nc",
+  "settings": {
+    "chains": 4,
+    "cores": 1,
+    "tune": 5000,
+    "draws": 10000,
+    "seed": 123,
+    "target_accept": 0.9,
+    "prior_profile": "original",
+    "precision_prior_sd": 0.7,
+    "node_sd_prior": 1.0,
+    "warm_start": true,
+    "save_posterior": true,
+    "quadrature_orders": [
+      40,
+      80
+    ]
+  },
+  "code": {
+    "cross_validation.py": "df394ae260949634f13a3cc519aa5a2a9bd2010f13f75b1b5b60d1144945cc4a",
+    "cv_predictive.py": "51597b940845c7685d13c1fd86ec6e5685dbf899d3c041773d022142de220480",
+    "common.py": "af1ecedea206846bd7dd67204e65d9839d8572eff6bd601685dd1794d01fa0df",
+    "baseline.py": "f6b758b16541dab8cc28b4f03dbd2ed9832c406a66cc4262b2713d6736492eb7",
+    "node_effects.py": "a41834e26b334a64e1033ac8a14c938c8c62dabf72a6a5bd6346efaee5003eec"
+  },
+  "source_size": 748318371,
+  "source_mtime_ns": 1794917662179915600
+}
