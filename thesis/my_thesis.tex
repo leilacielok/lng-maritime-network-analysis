@@ -173,7 +173,7 @@ Taken together, these developments highlight the interconnected nature of intern
 Rather than considering individual market participants or maritime routes in isolation, a network-based perspective allows the relationships among different components of the trading system to be examined within a common framework.
 In particular, the importance of LNG terminals and maritime chokepoints cannot necessarily be described by a single characteristic: while trade volumes provide information about the quantities of LNG transported through individual infrastructure components, other network properties capture different aspects of their structural roles, including their connectivity, position within the trading system, and dependence on specific trading relationships.
 Understanding how these characteristics relate to one another is therefore essential for developing a multidimensional representation of structural importance.
-Moreover, the relationships among different measures of network importance may reflect a smaller number of underlying dimensions, potentially associated with structural centrality or network vulnerability. 
+Moreover, different measures of network importance may be statistically related, reflecting common underlying characteristics of nodes that are not directly observable. Investigating these relationships can help determine whether structural importance can be adequately represented by a single underlying dimension or whether multiple dimensions are needed to capture distinct aspects of node behaviour.
 This motivates the use of a latent-factor modelling approach, which allows multiple network characteristics to be examined jointly.
 
 Against this background, this thesis develops a dynamic representation of the global maritime LNG trade network, incorporating both LNG terminals and strategically relevant maritime chokepoints.
@@ -183,14 +183,15 @@ The main objective of this thesis is therefore to identify and characterise the 
 
 A first contribution of this study lies in the construction of an integrated dataset representing the maritime transportation of LNG at the global level. Since the information required to describe both LNG trading relationships and the maritime routes connecting them is distributed across different sources, the network cannot be directly obtained from a single dataset. Instead, information on LNG shipments and terminal locations is combined with geographical data on maritime routes and chokepoints. Individual voyages are associated with reconstructed maritime paths, allowing the identification of strategically relevant passages along the routes connecting exporting and importing terminals. This procedure makes it possible to represent terminals and chokepoints as nodes within the same directed network, with connections reflecting the reconstructed movement of LNG between them. By aggregating these relationships at a monthly frequency, the resulting dataset provides a consistent basis for examining changes in global LNG maritime connectivity throughout the study period.
 
-Building on this dataset, the empirical analysis combines network analysis with Bayesian statistical modelling. First, a set of network indicators is computed to characterise different aspects of node importance, including centrality, connectivity, trade concentration, and structural vulnerability. These measures provide complementary information on the positions occupied by terminals and chokepoints within the transportation network. Descriptive and exploratory analyses are then used to examine their distributions, temporal evolution, and relationships.
+Building on this dataset, the empirical analysis combines network science with Bayesian statistical modelling. First, a set of network indicators is computed to characterise different aspects of node importance, including centrality, connectivity, trade concentration, and structural vulnerability. These measures provide complementary information on the positions occupied by terminals and chokepoints within the transportation network. Descriptive and exploratory analyses are then used to examine their distributions, temporal evolution, and relationships.
 
-The methodological component consists of a Bayesian latent-factor modelling framework in which the network-derived measures are treated as response variables whose dependence is represented through a lower-dimensional latent structure. 
-Rather than relying on a single centrality measure or constructing an aggregate index with predetermined weights, the proposed approach investigates the relationships among different indicators through underlying latent factors.
-The modelling framework accommodates the different statistical properties of the observed indicators, including bounded continuous variables and binary measures, while allowing node characteristics and temporal covariates to be associated with the latent structure. 
-Alternative specifications examine the role of node-specific heterogeneity and whether multiple latent dimensions are needed to describe the structural importance of individual nodes. 
-Bayesian inference is conducted using Markov chain Monte Carlo (MCMC) methods, specifically the No-U-Turn Sampler (NUTS), an adaptive variant of Hamiltonian Monte Carlo. 
-This approach allows posterior distributions of model parameters and latent factors to be estimated, providing a probabilistic characterisation of the relationships among network indicators while explicitly quantifying the uncertainty associated with the estimated latent structure.
+The methodological component consists of a Bayesian latent-factor modelling framework in which network-derived measures are treated as response variables whose dependence is represented through a lower-dimensional latent structure. The motivation for this approach lies in the multidimensional nature of structural importance: individual network indicators capture different, potentially correlated aspects of a node's role, and relying on a single measure may therefore provide only a partial assessment. Although composite indices allow multiple indicators to be combined into a single measure, their construction generally requires choices regarding the relative contribution of each indicator and does not necessarily account for the statistical dependence among them.
+
+The proposed latent-factor approach instead represents the relationships among network indicators through shared, unobserved dimensions, allowing their underlying dependence structure to be investigated within a unified statistical framework. This makes it possible to examine whether different measures reflect a common dimension of structural importance or whether additional latent factors are needed to capture distinct aspects of node behaviour. Furthermore, the model accommodates the heterogeneous distributional characteristics of the observed indicators, including bounded continuous and binary responses, through likelihood specifications appropriate to each variable. The latent structure is also related to observed node characteristics and temporal covariates, allowing associations between structural importance and geographical, operational, and network-related factors to be investigated.
+
+The Bayesian formulation additionally allows uncertainty in model parameters and latent node characteristics to be explicitly quantified through their posterior distributions, rather than relying exclusively on point estimates or deterministic rankings. Alternative specifications are considered to investigate the relevance of persistent node-specific heterogeneity and the potential need for multiple latent dimensions. Bayesian inference is conducted using Markov chain Monte Carlo (MCMC) methods, specifically the No-U-Turn Sampler (NUTS), an adaptive variant of Hamiltonian Monte Carlo.
+
+The empirical findings reveal several aspects of structural importance in the global LNG maritime network. For terminals, higher latent factor values are associated with greater centrality and more diversified trading relationships, while export activity and terminal capacity emerge as important positive predictors. For chokepoints, the estimated factor captures a common dimension of centrality, flow exposure, and structural importance, with higher values associated with greater PageRank, betweenness, and shares of LNG flows. Neighbouring node activity is also positively associated with the chokepoint factor. Across both types of infrastructure, the results reveal substantial persistent heterogeneity between nodes, suggesting that observed covariates alone do not fully explain differences in structural importance. Furthermore, posterior predictive assessments highlight limitations of the rank-one specification in reproducing certain relationships among network indicators, particularly for terminals. The introduction of a second latent factor improves the representation of some of these associations, although discrepancies remain. Overall, these findings highlight the relevance of combining multiple network indicators within a probabilistic framework that accounts for their dependence and the heterogeneity of individual infrastructures.
 
 The remainder of this thesis is organised as follows. Chapter~\ref{chap:literature_review} reviews the relevant literature on global LNG trade, network-based approaches to assessing structural importance, and Bayesian approaches to network science.
 Chapter~\ref{chap:data_network} describes the data sources and the construction of the dynamic maritime LNG network, including the derivation of chokepoints geometries and their intersection with reconstructed maritime routes, while Chapter~\ref{chap:exploratory_analysis} presents the network derived measures and exploratory analysis.
@@ -4157,7 +4158,220 @@ credible intervals and posterior predictive results may be affected by incomplet
 Additional trace plots, autocorrelation functions, and detailed diagnostic results are provided in Appendix~\ref{app:node_intercept_mcmc_diagnostics}.
 
 \section{Rank-two model results}
-\label{sec:rank_two_model}
+\label{sec:rank_two_results}
+
+This section presents the posterior results of the rank-two latent-factor specification with a lower-triangular loading structure. The extension is motivated by the limitations identified in the rank-one models, particularly their inability to reproduce some of the observed associations among network indicators. Introducing a second latent factor allows the dependence structure to be represented through two shared dimensions, potentially capturing aspects of node importance that cannot be adequately described by a single factor.
+
+As discussed in Chapter~\ref{chap:criticality_modelling}, the lower-triangular restriction is imposed to address rotational indeterminacy. In particular, the PageRank loading on the first factor is constrained to be positive, while its loading on the second factor is fixed at zero. Consequently, the first factor retains a direct positive association with PageRank, whereas the second factor captures additional relationships among the remaining indicators.
+
+The results are presented separately for LNG terminals and maritime chokepoints. Particular attention is devoted to the interpretation of the two latent dimensions and to whether the additional flexibility improves the reproduction of observed response associations relative to the rank-one specification.
+
+\subsection{Terminal posterior analysis}
+\label{subsec:rank_two_terminal_results}
+
+The factor-regression coefficients for the terminal model are reported in Table~\ref{tab:rank_two_terminal_beta}. The results indicate that the two latent dimensions are associated with different combinations of terminal characteristics.
+
+For the first factor, lagged exporter status and terminal capacity exhibit the strongest positive associations, with posterior means of approximately 1.384 and 0.351, respectively. Neighbour activity also has a positive association, although considerably smaller in magnitude. These findings are broadly consistent with the baseline rank-one model, suggesting that the first factor retains a dimension related to the commercial role, infrastructure scale, and network position of LNG terminals.
+
+The second factor exhibits a different pattern. Terminal capacity, neighbouring activity, average voyage distance, and terminal age all have negative coefficients, with their reported highest-density intervals excluding zero. By contrast, the posterior interval for exporter status includes zero. This suggests that the second dimension captures variation that is not primarily associated with the distinction between exporting and importing terminals.
+
+\begin{table}[htbp]
+\centering
+\caption{Factor-regression coefficients for the rank-two terminal model. Numeric predictors are standardised; exporter status is a zero--one indicator. Intervals are 94\% highest-density intervals (HDIs).}
+\label{tab:rank_two_terminal_beta}
+\small
+\begin{tabular}{lrrrr}
+\hline
+& \multicolumn{2}{c}{Factor 1} & \multicolumn{2}{c}{Factor 2} \\
+Predictor & Mean & 94\% HDI & Mean & 94\% HDI \\
+\hline
+Lagged neighbour activity
+& 0.061 & $[0.023,0.098]$
+& $-0.155$ & $[-0.198,-0.110]$ \\
+$\log(1+\text{lagged voyage distance})$
+& 0.017 & $[-0.023,0.057]$
+& $-0.127$ & $[-0.173,-0.080]$ \\
+Month sine
+& $-0.046$ & $[-0.081,-0.011]$
+& $-0.008$ & $[-0.049,0.033]$ \\
+Month cosine
+& $-0.019$ & $[-0.055,0.017]$
+& $-0.048$ & $[-0.089,-0.008]$ \\
+$\log(1+\text{capacity})$
+& 0.351 & $[0.308,0.392]$
+& $-0.229$ & $[-0.279,-0.181]$ \\
+Terminal age
+& $-0.062$ & $[-0.100,-0.025]$
+& $-0.130$ & $[-0.174,-0.086]$ \\
+Lagged exporter indicator
+& 1.384 & $[1.288,1.485]$
+& $-0.006$ & $[-0.130,0.123]$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The response loadings provide further insight into the interpretation of the latent dimensions. As shown in Table~\ref{tab:rank_two_terminal_loadings}, the first factor retains the principal relationships observed under the rank-one specification. Higher values are associated with increasing PageRank, decreasing counterparty concentration, and a greater probability of being an articulation point. The probability of having an incident global bridge instead decreases as the first factor increases.
+
+The second factor exhibits a markedly different pattern. Its strongest positive loading is associated with incident-global-bridge status, while the articulation-point loading is also positive. This contrasts with the first factor, where these two structural indicators have loadings of opposite signs. The second factor therefore provides an additional dimension along which articulation-point and incident-global-bridge probabilities can increase together.
+
+This distinction is particularly relevant given the positive association between the two indicators observed in the terminal data, which the rank-one model was unable to reproduce. Rather than representing structural importance exclusively through a dimension combining centrality and diversification, the rank-two specification allows additional variation associated with the coexistence of different topological properties.
+
+The second factor is also positively associated with the interior mean of counterparty HHI, while its loading on the interior mean of dependence has an interval including zero. These relationships suggest that the second dimension cannot be interpreted simply as another measure of centrality. Instead, it captures a different combination of trading concentration and structural connectivity characteristics.
+
+\begin{table}[htbp]
+\centering
+\caption{Posterior estimates of selected response loadings for the rank-two terminal model. Bounded interior means and binary probabilities use logit links. Intervals are 94\% HDIs.}
+\label{tab:rank_two_terminal_loadings}
+\small
+\begin{tabular}{lrrrr}
+\hline
+& \multicolumn{2}{c}{Factor 1} & \multicolumn{2}{c}{Factor 2} \\
+Response component & Mean & 94\% HDI & Mean & 94\% HDI \\
+\hline
+PageRank interior mean
+& 0.371 & $[0.360,0.382]$
+& 0.000 & Fixed \\
+HHI interior mean
+& $-0.516$ & $[-0.546,-0.486]$
+& 0.208 & $[0.177,0.238]$ \\
+Dependence interior mean
+& 0.429 & $[0.405,0.456]$
+& $-0.013$ & $[-0.048,0.022]$ \\
+Articulation-point probability
+& 1.216 & $[1.067,1.375]$
+& 1.600 & $[1.320,1.890]$ \\
+Incident-global-bridge probability
+& $-1.100$ & $[-1.429,-0.761]$
+& 6.205 & $[5.274,7.167]$ \\
+Connected-to-articulation probability
+& 0.081 & $[-0.043,0.208]$
+& $-0.056$ & $[-0.216,0.103]$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The boundary components of the one-inflated responses introduce further complexity. For HHI, the first factor is negatively associated with the probability of an exact value of one, whereas the second factor has a positive loading. A similar contrast, although smaller in magnitude, is observed for the boundary component of dependence. Consequently, the relationships between the factors and the overall conditional expectations of these responses must account for both their interior and boundary components.
+
+Overall, the terminal results suggest that the first factor largely preserves the interpretation of the baseline latent dimension, while the second factor captures additional relationships among structural indicators, particularly articulation-point and incident-global-bridge status. The two-factor specification therefore provides a more flexible representation of the heterogeneous structural roles occupied by LNG terminals.
+
+\subsubsection{Terminal posterior predictive assessment}
+
+Posterior predictive checks were conducted using 200 conditional in-sample replications, following the same procedure adopted for the preceding specifications. Particular attention is devoted to the associations that were poorly reproduced by the rank-one and random-intercept models.
+
+The most relevant improvement concerns the association between articulation-point and incident-global-bridge status. In the full terminal sample, the observed Spearman correlation is approximately 0.290. The baseline rank-one model produces a negative replicated median correlation of approximately $-0.124$, while the random-intercept model yields a similarly negative value of $-0.108$. Under the rank-two specification, the replicated median becomes positive, reaching approximately 0.164.
+
+This represents a substantial improvement in the direction of the association, although the replicated correlation remains below the observed value. The discrepancy is particularly pronounced among exporting terminals, for which the observed correlation is approximately 0.546, compared with a replicated median of 0.241 under the rank-two model. Among importers, by contrast, the replicated median of approximately 0.148 is close to the observed correlation of 0.137.
+
+The association between counterparty HHI and incident-global-bridge status is also reproduced more closely. For the full sample, the observed correlation is approximately 0.533, while the rank-two model produces a replicated median of approximately 0.502. This is substantially closer to the observed value than the corresponding medians under the baseline and random-intercept specifications, approximately 0.295 and 0.242, respectively.
+
+These findings indicate that introducing a second latent dimension improves the representation of several relationships among terminal indicators, particularly those involving structural connectivity and trading concentration. Nevertheless, some discrepancies remain, and the rank-two specification does not fully reproduce all observed associations. The results therefore support the usefulness of additional latent flexibility without establishing that two factors provide a complete representation of the dependence structure.
+
+\subsection{Chokepoint posterior analysis}
+\label{subsec:rank_two_chokepoint_results}
+
+For maritime chokepoints, the rank-two specification also reveals differences between the two latent dimensions, although their interpretation is not identical to that obtained for LNG terminals.
+
+The factor-regression coefficients are reported in Table~\ref{tab:rank_two_chokepoint_beta}. For the first factor, lagged neighbouring activity has a positive posterior mean of approximately 0.085, with an HDI excluding zero. The coefficient associated with average voyage distance is also positive, but its interval includes zero.
+
+The second factor exhibits a stronger positive association with average voyage distance, with a posterior mean of approximately 0.213 and an HDI of $[0.139,0.288]$. The coefficient for neighbouring activity, by contrast, is close to zero and its interval includes zero. This suggests that the two latent dimensions capture different associations with the geographical and network-related characteristics of maritime passages.
+
+\begin{table}[htbp]
+\centering
+\caption{Factor-regression coefficients for the rank-two chokepoint model. Numeric predictors are standardised. Intervals are 94\% HDIs.}
+\label{tab:rank_two_chokepoint_beta}
+\small
+\begin{tabular}{lrrrr}
+\hline
+& \multicolumn{2}{c}{Factor 1} & \multicolumn{2}{c}{Factor 2} \\
+Predictor & Mean & 94\% HDI & Mean & 94\% HDI \\
+\hline
+Lagged neighbour activity
+& 0.085 & $[0.025,0.142]$
+& 0.014 & $[-0.055,0.084]$ \\
+$\log(1+\text{lagged voyage distance})$
+& 0.058 & $[-0.002,0.117]$
+& 0.213 & $[0.139,0.288]$ \\
+Month sine
+& $-0.039$ & $[-0.097,0.017]$
+& 0.033 & $[-0.032,0.099]$ \\
+Month cosine
+& $-0.055$ & $[-0.112,0.001]$
+& $-0.078$ & $[-0.145,-0.012]$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The response loadings indicate that the first factor retains a broad dimension of chokepoint importance. Higher factor values are associated with increasing PageRank, betweenness, and shares of monthly LNG flows, as well as higher probabilities of being an articulation point and being connected to an articulation point.
+
+This pattern is broadly consistent with the rank-one specification, in which the estimated latent factor combined centrality, flow exposure, and structural connectivity.
+
+The second factor exhibits a more differentiated structure. Its loading on the interior mean of betweenness is positive, whereas its loading on flow share is negative. The loading on the probability of being connected to an articulation point is also strongly positive, while the interval for the articulation-point loading includes zero.
+
+Consequently, the second factor appears to capture variation that distinguishes certain aspects of topological position from the proportion of LNG flows passing through a chokepoint. In particular, higher values of this factor are associated with greater betweenness and a higher probability of connection to an articulation point, but lower flow share, conditional on the first factor.
+
+This suggests that the structural role of a maritime passage is not necessarily determined exclusively by the volume of LNG traffic passing through it. Different chokepoints may occupy important positions within the network's connectivity structure even when their relative shares of observed flows differ.
+
+\begin{table}[htbp]
+\centering
+\caption{Posterior estimates of selected response loadings for the rank-two chokepoint model. Bounded interior means and binary probabilities use logit links. Intervals are 94\% HDIs.}
+\label{tab:rank_two_chokepoint_loadings}
+\small
+\begin{tabular}{lrrrr}
+\hline
+& \multicolumn{2}{c}{Factor 1} & \multicolumn{2}{c}{Factor 2} \\
+Response component & Mean & 94\% HDI & Mean & 94\% HDI \\
+\hline
+PageRank interior mean
+& 0.264 & $[0.246,0.283]$
+& 0.000 & Fixed \\
+Betweenness interior mean
+& 0.999 & $[0.945,1.053]$
+& 0.208 & $[0.144,0.270]$ \\
+Flow-share interior mean
+& 0.851 & $[0.806,0.896]$
+& $-0.319$ & $[-0.372,-0.268]$ \\
+Articulation-point probability
+& 0.734 & $[0.587,0.882]$
+& $-0.152$ & $[-0.323,0.019]$ \\
+Connected-to-articulation probability
+& 1.518 & $[1.095,1.952]$
+& 1.475 & $[0.990,1.971]$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The zero-inflated component of betweenness further contributes to the interpretation of the two factors. The probability of zero betweenness decreases with the first factor, while its loading on the second factor is positive. As a result, the overall relationship between the second factor and expected betweenness depends on the combined contributions of the continuous and boundary components.
+
+Taken together, the chokepoint results suggest that the first factor captures a general dimension of network centrality and flow exposure, whereas the second factor introduces a distinction between different aspects of structural connectivity and traffic concentration. However, the interpretation of this additional dimension should remain cautious, particularly in view of the sampling diagnostics discussed below.
+
+\subsubsection{Chokepoint posterior predictive assessment}
+
+The posterior predictive assessment indicates that the rank-two specification reproduces several observed associations among chokepoint indicators more closely than the rank-one models.
+
+In particular, the observed Spearman correlation between PageRank and flow share is approximately 0.672. The rank-two model produces a replicated median of approximately 0.646, compared with 0.531 under the baseline specification. The observed value also falls within the corresponding 95\% replicated interval under the rank-two model.
+
+A similar improvement is observed for the association between betweenness and flow share. The observed correlation is approximately 0.800, while the replicated median increases from 0.718 under the baseline model to 0.786 under the rank-two specification. The latter is considerably closer to the observed association.
+
+The model also reproduces the relationships between betweenness and the binary structural indicators reasonably closely. Nevertheless, discrepancies remain for some response pairs. In particular, the observed PageRank--articulation correlation of approximately 0.287 exceeds the upper endpoint of the rank-two replicated interval, indicating that the model continues to underestimate this positive association.
+
+Similarly, the observed correlation between articulation-point status and connection to an articulation point is approximately 0.166, compared with a replicated median of 0.076. This indicates that the additional latent dimension does not fully account for the observed dependence between these binary structural indicators.
+
+Overall, the posterior predictive results suggest that the rank-two specification provides a more flexible representation of certain associations among chokepoint responses, especially those involving continuous measures of centrality and flow exposure. However, improvements are not uniform across all response pairs, and some aspects of structural dependence remain imperfectly represented.
+
+\subsection{Sampling diagnostics}
+\label{subsec:rank_two_sampling_diagnostics}
+
+Both rank-two models were estimated using four MCMC chains, each with 5,000 warm-up iterations and 10,000 retained draws. The target acceptance probability was set to 0.95 for terminals and 0.80 for chokepoints.
+
+The rank-normalised convergence diagnostics are generally satisfactory, with maximum $\widehat{R}$ values of approximately 1.001 for terminals and 1.005 for chokepoints. The minimum bulk effective sample sizes are approximately 1,933 and 622, respectively, while the minimum tail effective sample sizes are approximately 4,813 and 909.
+
+However, both models exhibit post-warm-up divergences. The terminal specification records 93 divergences across the four chains, while the chokepoint specification records 43. Although these represent relatively small proportions of the retained draws, their presence indicates that the Hamiltonian Monte Carlo sampler encountered difficulties exploring some regions of the posterior distribution.
+
+Consequently, the convergence diagnostics do not provide sufficient evidence to conclude that posterior exploration is fully reliable. In particular, divergences may affect the accuracy of posterior summaries even when $\widehat{R}$ values are close to one and effective sample sizes are relatively large.
+
+The results of the rank-two models should therefore be interpreted with appropriate caution. Further investigation of the divergent transitions, potentially accompanied by additional sampling adjustments or reparameterisation, would be necessary to establish greater confidence in the posterior estimates.
+
+Despite these limitations, the posterior predictive comparisons provide preliminary evidence that introducing a second latent dimension can improve the representation of selected associations among network indicators, particularly those that are poorly captured by the rank-one specification.
 
 
 \section{Prior sensitivity results}
