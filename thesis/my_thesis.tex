@@ -191,7 +191,12 @@ The proposed latent-factor approach instead represents the relationships among n
 
 The Bayesian formulation additionally allows uncertainty in model parameters and latent node characteristics to be explicitly quantified through their posterior distributions, rather than relying exclusively on point estimates or deterministic rankings. Alternative specifications are considered to investigate the relevance of persistent node-specific heterogeneity and the potential need for multiple latent dimensions. Bayesian inference is conducted using Markov chain Monte Carlo (MCMC) methods, specifically the No-U-Turn Sampler (NUTS), an adaptive variant of Hamiltonian Monte Carlo.
 
-The empirical findings reveal several aspects of structural importance in the global LNG maritime network. For terminals, higher latent factor values are associated with greater centrality and more diversified trading relationships, while export activity and terminal capacity emerge as important positive predictors. For chokepoints, the estimated factor captures a common dimension of centrality, flow exposure, and structural importance, with higher values associated with greater PageRank, betweenness, and shares of LNG flows. Neighbouring node activity is also positively associated with the chokepoint factor. Across both types of infrastructure, the results reveal substantial persistent heterogeneity between nodes, suggesting that observed covariates alone do not fully explain differences in structural importance. Furthermore, posterior predictive assessments highlight limitations of the rank-one specification in reproducing certain relationships among network indicators, particularly for terminals. The introduction of a second latent factor improves the representation of some of these associations, although discrepancies remain. Overall, these findings highlight the relevance of combining multiple network indicators within a probabilistic framework that accounts for their dependence and the heterogeneity of individual infrastructures.
+The empirical findings reveal several aspects of structural importance in the global LNG maritime network. 
+For terminals, higher latent factor values are associated with greater centrality and more diversified trading relationships, while export activity and terminal capacity emerge as important positive predictors. 
+For chokepoints, the estimated factor captures a common dimension of centrality, flow exposure, and structural importance, with higher values associated with greater PageRank, betweenness, and shares of LNG flows. 
+Neighbouring node activity is also positively associated with the chokepoint factor. Across both types of infrastructure, the results reveal substantial persistent heterogeneity between nodes, suggesting that observed covariates alone do not fully explain differences in structural importance. 
+Furthermore, posterior predictive assessments highlight limitations of the rank-one specification in reproducing certain relationships among network indicators, particularly for terminals. 
+The introduction of a second latent factor improves the representation of some of these associations, although discrepancies remain. 
 
 The remainder of this thesis is organised as follows. Chapter~\ref{chap:literature_review} reviews the relevant literature on global LNG trade, network-based approaches to assessing structural importance, and Bayesian approaches to network science.
 Chapter~\ref{chap:data_network} describes the data sources and the construction of the dynamic maritime LNG network, including the derivation of chokepoints geometries and their intersection with reconstructed maritime routes, while Chapter~\ref{chap:exploratory_analysis} presents the network derived measures and exploratory analysis.
@@ -213,9 +218,10 @@ Building on these contributions, the chapter identifies the research gaps addres
 \section{Factors shaping international LNG trade}
 \label{sec:literature_lng_trade}
 
-The expansion of international LNG trade has increased the importance of maritime transportation in connecting geographically dispersed production and consumption markets. Understanding the economic and geographical factors shaping these flows is therefore essential to examining the organisation of global LNG transportation.
+The expansion of international LNG trade has increased the importance of maritime transportation in connecting geographically dispersed production and consumption markets. 
+Understanding the economic and geographical factors shaping these flows is therefore essential for examining the organisation of global LNG transportation.
 In this context, \textcite{ZHANG2018508} investigate the determinants of international LNG trade flows over the period 2004–2015 using a gravity model, considering both the global market and the Asian region.
-Their findings indicate that LNG trade is primarily driven by demand-side economic conditions, with importers' GDP having a significant positive association with trade volumes, while geographical distance and import prices are negatively associated with bilateral flows. 
+Their findings suggest that LNG trade is primarily driven by demand-side economic conditions, with importers' GDP positively and significantly associated with trade volumes, while geographical distance and import prices are negatively associated with bilateral flows. 
 Furthermore, the authors identify a substitution effect between pipeline gas imports and LNG trade at the global level, although this relationship is not statistically significant in the Asian market, where geographical constraints limit the availability of pipeline connections.
 
 While these findings provide insights into the determinants of LNG trade, the geographical distribution of international trade flows has also undergone substantial transformations over time.
@@ -229,7 +235,7 @@ Their findings indicate that increases in geopolitical risk are associated with 
 In particular, the estimated effects on LNG freight rates range from approximately 0.20\% to 0.35\% following a 1\% increase in geopolitical risk, with the strongest response observed along the Gladstone–Tokyo route, connecting the Australian LNG export hub of Gladstone to the Japanese market. 
 The authors also find that the impact of geopolitical shocks on freight rates is not immediate, reaching its maximum approximately three months after the initial shock.
 
-The exposure of maritime energy transportation to geopolitical uncertainty also draws attention to the geographical characteristics of shipping routes, particularly the presence of strategically important maritime chokepoints. 
+Geopolitical uncertainty also highlights the importance of the geographical characteristics of maritime energy transportation routes, particularly the presence of strategically important maritime chokepoints. 
 These narrow passages, often located along heavily used international shipping routes, can impose physical constraints on vessel size and navigation, while concentrating maritime traffic within geographically restricted corridors \parencite{eia2014chokepoints}.
 \textcite{rodrigue2004chokepoints} examines the strategic importance of maritime chokepoints in international petroleum transportation, identifying three main dimensions: physical characteristics, intensity of use, and conditions of access. 
 The author argues that, although their geographical characteristics remain relatively stable, their strategic significance can vary depending on traffic volumes and the availability of alternative routes. 
@@ -242,15 +248,15 @@ The following section therefore reviews the application of network science to LN
 \section{Network analysis of LNG trade}
 \label{sec:literature_network_analysis}
 
-Network-based approaches have been increasingly employed to investigate the organisation of international LNG trade, representing countries, ports, or other maritime infrastructures as nodes connected through trading relationships or shipping routes. 
+Network-based approaches are increasingly used to investigate the organisation of international LNG trade, representing countries, ports, or other maritime infrastructures as nodes connected through trading relationships or shipping routes. 
 Depending on the geographical scale and the available data, these representations allow researchers to examine different aspects of network connectivity, organisation, and evolution.
 
-One of the earlier applications of this approach is provided by \textcite{GENG201423}, who examine the evolution of international natural gas trade networks between 2000 and 2011, distinguishing between LNG and pipeline gas transportation. 
+An early application of this approach is provided by \textcite{GENG201423}, who examine the evolution of international natural gas trade networks between 2000 and 2011, distinguishing between LNG and pipeline gas transportation. 
 By representing countries as nodes and international trade relationships as connections, the authors investigate the structural characteristics of the two networks and their evolution over time. 
 Their findings indicate that both networks exhibit scale-free characteristics, while the LNG trade network displays higher density and lower clustering than the pipeline network, suggesting that the expansion of LNG trade has contributed to the development of a more interconnected network of international natural gas trading relationships. 
 Furthermore, the density of the LNG network increased over the period considered, whereas that of the pipeline network declined, suggesting greater flexibility in LNG trading relationships. 
 The authors also highlight the persistent regional segmentation of natural gas markets, reflecting geographical constraints and differences in resource endowments. 
-Nevertheless, they discuss the prospect of greater international market integration, referring to the increasing number of natural gas-producing and consuming countries, the development of LNG spot markets, and the growing relevance of short-term contracts as factors that could facilitate this process.
+Nevertheless, they discuss the prospect of greater international market integration, referring to the increasing number of natural gas-producing and consuming countries, the development of LNG spot markets, and the growing importance of short-term contracts as factors that could facilitate this process.
 
 While country-level networks provide insights into the overall structure of international trading relationships, a more detailed geographical representation allows researchers to investigate how these relationships are organised through individual maritime infrastructures. 
 Adopting this perspective, \textcite{peng2021mappinglng} analyse the evolution of the global LNG maritime trade network between 2013 and 2017 using vessel trajectory data. 
@@ -263,7 +269,7 @@ Consistent with the regional segmentation highlighted by \textcite{GENG201423}, 
 Studies such as this illustrate how vessel movement data can support more detailed representations of maritime trade networks. 
 In particular, Automatic Identification System (AIS) records provide information on vessel positions and movements, allowing researchers to investigate shipping patterns at finer spatial and temporal resolutions. 
 Using AIS data, \textcite{yan2023ship} propose a multidimensional framework for analysing China's LNG trade, combining ship trajectories, port-level networks, and country-level trade flows. 
-Based on AIS records from 2017, the authors identify major maritime corridors connecting China with its LNG suppliers, particularly routes passing through the Strait of Malacca and those connecting Oceania to China across the western Pacific. 
+The authors identify major maritime corridors connecting China with its LNG suppliers, particularly routes passing through the Strait of Malacca and those connecting Oceania to China across the western Pacific. 
 At the port level, they construct a directed and weighted network comprising 79 ports and assess their structural importance using degree, strength, betweenness centrality, and eigenvector centrality. 
 These measures are subsequently combined into a composite importance index, identifying Nantong as the most important port according to the proposed indicator. 
 The study also highlights limitations associated with incomplete AIS coverage, which can introduce inaccuracies in reconstructed LNG trade volumes.
@@ -279,8 +285,7 @@ The study also highlights the increasing importance of ports involved in both LN
 These findings illustrate how the roles of individual maritime infrastructures can evolve alongside changes in global LNG supply and demand, even when aggregate network characteristics remain relatively stable.
 
 While AIS data provide detailed information on vessel movements, reconstructing LNG trade flows requires linking these movements to information on individual voyages, cargoes, and the infrastructures involved. 
-In this context, \textcite{zhou2026} introduce LNG-T3, a global dataset integrating information on LNG tanker movements, voyages, terminals, and storage tanks. 
-By combining voyage-level information with data on LNG transportation infrastructures, the dataset provides new opportunities for investigating global LNG trade patterns and reconstructing maritime transportation networks at finer resolutions.
+In this context, \textcite{zhou2026} introduce LNG-T3, a global dataset integrating information on LNG tanker movements, voyages, terminals, and storage tanks, which provides new opportunities for investigating global LNG trade patterns and reconstructing maritime transportation networks at finer resolutions.
 
 The studies discussed above highlight the relevance of identifying structurally important nodes in LNG maritime transportation networks. 
 However, the importance of a node cannot necessarily be captured by a single network measure, as different indicators reflect distinct aspects of its position and function within the network. 
@@ -292,16 +297,21 @@ Their findings reveal substantial changes in the geographical distribution of im
 The authors also show that port rankings differ across centrality measures, highlighting how different structural characteristics can lead to different assessments of node importance. 
 Furthermore, through simulated targeted attacks, they demonstrate that the consequences of node removal depend on the criteria used to identify important ports, with attacks based on TOPSIS and degree centrality generally producing more pronounced network fragmentation than those based on betweenness centrality. 
 
-The multidimensional nature of node importance has also been investigated in the broader network analysis literature. 
-\textcite{vignery2020} develop a methodological framework for comparing and classifying centrality measures, combining a theoretical taxonomy with principal component analysis to investigate the relationships among different indicators. 
-Applying their approach to a student friendship network, the authors examine eighteen centrality measures and identify six underlying dimensions, illustrating the limitations of relying on a single centrality measure to characterise node importance and the potential value of examining the relationships among multiple indicators.
-
 The identification of structurally important nodes is also closely related to the study of maritime network vulnerability, particularly regarding the consequences of disruptions to major shipping routes and chokepoints.
-In this context, \textcite{pratson2023assessing} investigates the potential consequences of maritime chokepoint closures by combining geographical information on international shipping routes with bilateral trade data for 2019. Simulating the closure of eleven major chokepoints, the author identifies substantial interdependencies between maritime passages, as disruptions to one route can redirect traffic towards others. For example, a closure of the Malacca Strait would increase traffic through the Lombok-Makassar and Ombai Straits, while disruptions to the Suez Canal or Bab el Mandeb Strait could place additional pressure on the Panama Canal. The analysis also highlights the importance of geographical accessibility and alternative routes: while some chokepoints can be bypassed at the cost of longer journeys, the closure of the Strait of Hormuz could severely restrict maritime access to the Persian Gulf.
+In this context, \textcite{pratson2023assessing} investigates the potential consequences of maritime chokepoint closures by combining geographical information on international shipping routes with bilateral trade data for 2019. 
+By simulating the closure of eleven major chokepoints, the author identifies substantial interdependencies between maritime passages, as disruptions to one route can redirect traffic towards others. 
+For example, a closure of the Malacca Strait would increase traffic through the Lombok-Makassar and Ombai Straits, while disruptions to the Suez Canal or Bab el Mandeb Strait could place additional pressure on the Panama Canal. 
+The analysis also highlights the importance of geographical accessibility and alternative routes: while some chokepoints can be bypassed at the cost of longer journeys, the closure of the Strait of Hormuz could severely restrict maritime access to the Persian Gulf.
 
-A more detailed network-based perspective is provided by \textcite{liang2025datadriven}, who investigate the importance of the Taiwan Strait using global AIS data. The authors construct maritime transportation networks at five geographical and organisational scales, employing multiple network indicators to assess the dependence of ports and economies on traffic passing through the Strait. Their findings reveal strong connections with major Asian economies and demonstrate that the structural importance of individual ports varies depending on the scale and representation of the network. The authors also examine alternative shipping routes in the event of a disruption, showing that rerouting would increase transportation distances and potentially generate additional operating costs.
+A more detailed network-based perspective is provided by \textcite{liang2025datadriven}, who investigate the importance of the Taiwan Strait using global AIS data. 
+The authors construct maritime transportation networks at five geographical and organisational scales, employing multiple network indicators to assess the dependence of ports and economies on traffic passing through the Strait. 
+Their findings reveal strong connections with major Asian economies and demonstrate that the structural importance of individual ports varies depending on the scale and representation of the network. 
+The authors also examine alternative shipping routes in the event of a disruption, showing that rerouting would increase transportation distances and potentially generate additional operating costs.
 
-Focusing specifically on LNG transportation, \textcite{meza2026implications} examine the implications of disruptions to maritime traffic through the Strait of Hormuz using an agent-based model of the global LNG market. By simulating interruptions of different durations, the authors investigate how exporters and importers might adjust their trading relationships in response to reduced LNG shipments from the Persian Gulf. Their results suggest that a one-month disruption could be partially accommodated through increased supplies from alternative exporters, particularly Australia and the United States, while a six-month interruption would require more substantial adjustments in global trade patterns. Under a prolonged disruption lasting one year, however, alternative suppliers would struggle to compensate for the loss of Middle Eastern exports, leading to a reduction in global LNG trade. These findings highlight the strategic importance of the Strait of Hormuz in connecting major LNG exporting facilities with international consumption markets.
+Focusing specifically on LNG transportation, \textcite{meza2026implications} examine the implications of disruptions to maritime traffic through the Strait of Hormuz using an agent-based model of the global LNG market. 
+By simulating interruptions of different durations, the authors investigate how exporters and importers might adjust their trading relationships in response to reduced LNG shipments from the Persian Gulf. 
+Their results suggest that a one-month disruption could be partially accommodated through increased supplies from alternative exporters, particularly Australia and the United States, while a six-month interruption would require more substantial adjustments in global trade patterns. 
+Under a disruption lasting one year, however, alternative suppliers would struggle to compensate for the loss of Middle Eastern exports, leading to a reduction in global LNG trade. These findings highlight the strategic importance of the Strait of Hormuz in connecting major LNG exporting facilities with international consumption markets.
 
 Taken together, these studies demonstrate how network-based approaches and disruption simulations can provide complementary insights into the vulnerability of maritime transportation systems. 
 In particular, they highlight how the consequences of disruptions depend on the geographical organisation of trade, the availability of alternative routes and suppliers, and the interdependencies between different components of the transportation network. 
@@ -320,21 +330,27 @@ Overall, network-based studies have provided insights into the organisation, evo
 \section{Bayesian latent variable models for network analysis}
 \label{sec:literature_bayesian_network}
 
-While the studies discussed in the previous section primarily rely on network measures to characterise structural patterns, probabilistic models offer a complementary approach to investigating relationships among observed network characteristics and accounting for uncertainty. In particular, latent variable models allow researchers to investigate whether the dependence among these observed characteristics can be explained by a smaller number of underlying, unobserved dimensions.
+While the studies discussed in the previous section primarily rely on network measures to characterise structural patterns, probabilistic models offer a complementary approach for investigating relationships among observed network characteristics while accounting for uncertainty. 
+In particular, latent variable models allow researchers to investigate whether the dependence among these observed characteristics can be explained by a smaller number of underlying, unobserved dimensions.
 
-An influential contribution to the application of latent variable models in network analysis is provided by \textcite{hoff2002}, who introduce a latent space approach to social network analysis in which the probability of a relationship between two nodes depends on their positions within an unobserved social space. In their distance-based formulation, nodes occupying nearby positions are more likely to be connected, allowing the model to capture patterns of clustering and transitivity commonly observed in social networks. The authors develop both maximum likelihood and Bayesian estimation procedures, with the latter relying on Markov chain Monte Carlo methods to estimate the unobserved node positions and quantify the associated uncertainty. Through applications to social network data, they illustrate how the proposed approach can reveal underlying patterns of social organisation that help explain the observed network structure.
+\textcite{hoff2002} introduce a latent space approach to social network analysis in which the probability of a relationship between two nodes depends on their positions within an unobserved social space. 
+In their distance-based formulation, nodes occupying nearby positions are more likely to be connected, allowing the model to capture patterns of clustering and transitivity commonly observed in social networks. 
+The authors develop both maximum likelihood and Bayesian estimation procedures, with the latter relying on MCMC methods to estimate the unobserved node positions and quantify the associated uncertainty. 
 
 While latent space models explain the formation of relationships between nodes through their unobserved positions, latent factor models offer a different approach, representing the dependence among multiple observed variables through a smaller number of common latent dimensions. Within the Bayesian factor analysis literature, \textcite{lopes2004} investigate the specification, estimation, and assessment of factor models, focusing particularly on uncertainty regarding the number of latent factors. 
 Their framework represents the covariance structure of multiple observed variables through common factors and their associated loadings, while allowing for variable-specific residual variation.
-A central contribution of their study concerns the assessment of factor dimensionality. The authors develop and compare Bayesian approaches based on reversible-jump Markov chain Monte Carlo and bridge sampling, alongside alternative model selection methods. Their simulation studies show that these Bayesian approaches can reliably identify the underlying number of factors, while some alternative methods tend to favour unnecessarily complex specifications. In an empirical application to monthly exchange rate changes, their analysis favours a two-factor specification, identifying distinct components associated primarily with North American and European currencies. This application illustrates how multiple latent factors can capture different sources of dependence among observed variables, while highlighting the importance of appropriately specifying the number of latent dimensions.
+A central contribution of their study concerns the assessment of factor dimensionality. 
+The authors develop and compare Bayesian approaches based on reversible-jump MCMC and bridge sampling, alongside alternative model selection methods. Their simulation studies show that these Bayesian approaches can reliably identify the underlying number of factors, while some alternative methods tend to favour unnecessarily complex specifications. In an empirical application to monthly exchange rate changes, their analysis favours a two-factor specification, identifying distinct components associated primarily with North American and European currencies. This application illustrates how multiple latent factors can capture different sources of dependence among observed variables, while highlighting the importance of appropriately specifying the number of latent dimensions.
 
-Beyond questions of factor dimensionality, another important consideration concerns the distributional characteristics of the observed variables. Conventional factor analysis typically assumes continuous, normally distributed observations, whereas many applications involve variables of different types that cannot be adequately represented within a purely Gaussian framework. This motivates the extension of latent factor models to settings involving heterogeneous response distributions. In this context, \textcite{moustaki2000} develop a generalized latent trait modelling framework that allows observed variables with different distributions from the exponential family to be analysed jointly through a common set of latent factors.
+Beyond questions of factor dimensionality, another important consideration concerns the distributional characteristics of the observed variables. 
+Conventional factor analysis typically assumes continuous, normally distributed observations, whereas many applications involve variables of different types that cannot be adequately represented within a purely Gaussian framework. 
+This motivates the extension of latent factor models to settings involving heterogeneous response distributions. 
+In this context, \textcite{moustaki2000} develop a generalized latent trait modelling framework that allows observed variables following different distributions from the exponential family to be analysed jointly through a common set of latent factors.
 A central assumption of their framework is that the observed variables are conditionally independent given the latent factors. Under this assumption, the dependence among the responses is explained by their relationships with the common latent dimensions, so that no additional dependence remains once these factors are taken into account. 
 The authors also extend the formulation from a single latent variable to multiple factors, allowing more complex patterns of dependence among heterogeneous responses to be represented.
 
 While \textcite{moustaki2000} develop their framework using maximum likelihood estimation, subsequent research has extended the joint modelling of heterogeneous responses through latent factors to a Bayesian setting. 
 In particular, \textcite{samartsidis2024} propose a Bayesian multivariate factor analysis model for longitudinal data comprising continuous, binomial, and count outcomes, using shared latent factors to capture dependence among multiple responses, while allowing each outcome to be modelled according to its distributional characteristics. 
-The Bayesian formulation enables posterior inference on the latent structure and associated model parameters, with uncertainty quantified through an MCMC-based estimation procedure. Although developed in the context of causal inference on intervention effects, their framework provides an example of how Bayesian factor models can accommodate heterogeneous longitudinal outcomes within a common probabilistic structure.
 
 Beyond latent factor models, an alternative approach to dimensionality reduction in Bayesian multivariate modelling is provided by reduced-rank regression, which represents the relationships between multiple responses and their predictors through a lower-dimensional coefficient structure. In this context, \textcite{pintado2024} propose a Bayesian reduced-rank sparse regression framework that jointly addresses rank estimation, covariate selection, and uncertainty quantification. Their approach allows the rank of the regression coefficient matrix to be estimated within a Bayesian framework, while accounting for uncertainty in model complexity and covariate selection.
 Reduced-rank structures have also been investigated in models for multivariate data observed on networks. In this context, \textcite{ZHU2026106247} propose a reduced-rank multivariate spatial autoregressive model for large-scale networks, in which dependencies between interconnected units are explicitly incorporated into the model. Their approach imposes a low-rank structure on the matrix governing spatial interactions among response variables, providing a parsimonious representation of multivariate network dependence.
@@ -343,7 +359,9 @@ The contributions of \textcite{pintado2024} and \textcite{ZHU2026106247} illustr
 
 An important consideration when extending latent factor models from a single latent dimension to multiple factors concerns model identification. In particular, multifactor models are subject to rotational indeterminacy, since different combinations of latent factors and their associated loadings can produce equivalent representations of the observed data. A conventional approach to addressing this issue involves imposing restrictions on the factor loading matrix, such as a lower-triangular structure with positive diagonal elements, as discussed in the Bayesian factor modelling literature by \textcite{gewekezhou1996}.
 
-Building on this literature, \textcite{fruehwirthschnatter2018} provide a more detailed examination of identification issues in sparse Bayesian factor models, distinguishing between rotational identification and the uniqueness of the variance decomposition. The authors highlight that conventional triangular restrictions may introduce dependence on the ordering of the observed variables and do not necessarily guarantee complete model identification. To address these limitations within their framework, they develop generalized lower-triangular representations and establish additional conditions for identifying sparse factor models. Their contribution illustrates the importance of carefully specifying identification constraints when estimating and interpreting models involving multiple latent dimensions.
+Building on this literature, \textcite{fruehwirthschnatter2018} provide a more detailed examination of identification issues in sparse Bayesian factor models, distinguishing between rotational identification and the uniqueness of the variance decomposition. 
+The authors highlight that conventional triangular restrictions may introduce dependence on the ordering of the observed variables and do not necessarily guarantee complete model identification. 
+To address these limitations, they develop generalized lower-triangular representations and establish additional conditions for identifying sparse factor models. Their contribution illustrates the importance of carefully specifying identification constraints when estimating and interpreting models involving multiple latent dimensions.
 
 Taken together, these contributions demonstrate how latent variable and reduced-rank approaches provide different ways of representing complex dependence structures through lower-dimensional models. In particular, developments in Bayesian factor analysis and generalized latent trait modelling provide a methodological foundation for jointly analysing heterogeneous responses, while highlighting the importance of uncertainty quantification, factor dimensionality, and identification. These considerations are relevant to the analysis of multiple network-derived indicators, whose relationships may reflect different underlying aspects of node importance.
 
@@ -351,18 +369,28 @@ Taken together, these contributions demonstrate how latent variable and reduced-
 \label{sec:literature_research_gap}
 
 The literature reviewed in the preceding sections has contributed to understanding the determinants of LNG trade flows, highlighting the influence of economic conditions, geographical distance, and geopolitical factors on the organisation and evolution of international LNG transportation. 
-Alongside these contributions, network-based studies have examined trading relationships, identified important countries and infrastructures, and investigated the vulnerability of maritime transportation to disruptions. 
+Alongside these contributions, network-based studies have examined trading relationships, identified important countries and infrastructures, and investigated vulnerability of maritime transportation to disruptions. 
 More recent research has also exploited vessel movement data to reconstruct maritime networks at increasingly detailed geographical scales. 
 
-One area for further investigation concerns the representation of LNG maritime transportation networks. Existing studies have examined trade networks at different geographical scales, often focusing on countries, ports, or shipping routes. However, LNG terminals and maritime chokepoints have not always been considered jointly as nodes within a common network representation. Integrating these two types of infrastructure can provide a more comprehensive perspective on the organisation of LNG transportation, as terminals represent the origins and destinations of shipments, while chokepoints connect maritime regions and influence the accessibility of shipping routes. Moreover, although previous research has documented changes in LNG trade networks over time, reconstructing a consistent sequence of monthly observations makes it possible to examine shorter-term variations in network structure and node importance.
+One area for further investigation concerns the representation of LNG maritime transportation networks. 
+Existing studies have examined trade networks at different geographical scales, often focusing on countries, ports, or shipping routes. 
+However, LNG terminals and maritime chokepoints have not always been considered jointly as nodes within a common network representation. Integrating these two types of infrastructure can provide a more comprehensive perspective on the organisation of LNG transportation, as terminals represent the origins and destinations of shipments, while chokepoints connect maritime regions and influence the accessibility of shipping routes. Moreover, although previous research has documented changes in LNG trade networks over time, reconstructing a consistent sequence of monthly observations makes it possible to examine shorter-term variations in network structure and node importance.
 
-A second area for further investigation concerns the assessment of structural importance. Different network measures capture distinct aspects of a node's position and function, and previous studies have sometimes combined these measures into composite indices to obtain broader assessments of importance. While such approaches facilitate comparisons across nodes, they do not necessarily account for the statistical dependence among the underlying indicators or quantify uncertainty in their combined assessment. In parallel, methodological developments in latent variable modelling and Bayesian multivariate analysis have established frameworks for representing dependence through shared latent dimensions, accommodating heterogeneous response distributions, and quantifying uncertainty in the underlying structure. These approaches also highlight the importance of factor dimensionality and identification when multiple latent dimensions are considered. However, their potential for jointly analysing heterogeneous indicators of structural importance in LNG maritime transportation networks remains to be explored. Bringing together these methodological developments and network analysis therefore offers an opportunity to investigate node importance through a multidimensional, probabilistic framework.
+A second area for further investigation concerns the assessment of structural importance. 
+Different network measures capture distinct aspects of a node's position and function, and previous studies have sometimes combined these measures into composite indices to obtain broader assessments of importance. 
+While such approaches facilitate comparisons across nodes, they do not necessarily account for the statistical dependence among the underlying indicators or quantify uncertainty in their combined assessment. 
+In parallel, methodological developments in latent variable modelling and Bayesian multivariate analysis have established frameworks for representing dependence through shared latent dimensions, accommodating heterogeneous response distributions, and quantifying uncertainty in the underlying structure. 
+These approaches also highlight the importance of factor dimensionality and identification when multiple latent dimensions are considered. However, their potential for jointly analysing heterogeneous indicators of structural importance in LNG maritime transportation networks remains to be explored. Bringing together these methodological developments and network analysis therefore offers an opportunity to investigate node importance through a multidimensional, probabilistic framework.
 
-Against this background, this thesis contributes to the literature in two main ways. First, it develops a harmonised representation of the global LNG maritime transportation network covering the period from January 2020 to December 2024. The network is reconstructed by integrating information on LNG shipments, terminal locations, maritime routes, and major maritime chokepoints, allowing LNG terminals and chokepoints to be represented within the same directed network. Particular attention is devoted to the harmonisation of geographical information and the reconstruction of shipping routes, which are necessary to obtain a consistent network representation across the observation period. The resulting monthly networks provide a basis for examining the geographical organisation of LNG transportation and how the structural roles of individual nodes evolve over time.
+Against this background, this thesis contributes to the literature in two directions. 
+First, it develops a harmonised representation of the global LNG maritime transportation network covering the period from January 2020 to December 2024. The network is reconstructed by integrating information on LNG shipments, terminal locations, maritime routes, and major maritime chokepoints, allowing LNG terminals and chokepoints to be represented within the same directed network. Particular attention is devoted to the harmonisation of geographical information and the reconstruction of shipping routes, which are necessary to obtain a consistent network representation across the observation period. The resulting monthly networks provide a basis for examining the geographical organisation of LNG transportation and how the structural roles of individual nodes evolve over time.
 
-Second, the thesis develops a Bayesian latent factor approach to the assessment of node importance. Rather than relying exclusively on individual centrality measures or deterministic composite indices, the proposed framework jointly models multiple network-derived indicators through shared latent factors. Continuous and binary indicators are accommodated through likelihood specifications appropriate to their distributional characteristics, allowing different aspects of structural importance to be investigated within a unified probabilistic framework. The latent factors are also related to observed node characteristics, making it possible to examine associations between structural importance and geographical, operational, and network-related covariates. Separate models are estimated for LNG terminals and maritime chokepoints to account for differences in their roles and available characteristics.
+Second, the thesis develops a Bayesian latent factor approach to the assessment of node importance. 
+Rather than relying exclusively on individual centrality measures or deterministic composite indices, the proposed framework jointly models multiple network-derived indicators through shared latent factors. 
+Continuous and binary indicators are accommodated through likelihood specifications appropriate to their distributional characteristics, allowing different aspects of structural importance to be investigated within a unified probabilistic framework. The latent factors are also related to observed node characteristics, making it possible to examine associations between structural importance and geographical, operational, and network-related covariates. Separate models are estimated for LNG terminals and maritime chokepoints to account for differences in their roles and available characteristics.
 
-The Bayesian formulation additionally provides a framework for quantifying uncertainty in model parameters and latent node characteristics. Alternative specifications are considered to assess the relevance of persistent node-specific heterogeneity and the potential need for more than one latent dimension, allowing the analysis to investigate whether a single underlying factor is sufficient to represent the dependence among the observed indicators. By combining a detailed reconstruction of monthly maritime networks with the joint probabilistic modelling of heterogeneous structural measures, the thesis aims to provide a multidimensional assessment of the importance of LNG terminals and maritime chokepoints and contribute to understanding how their structural roles differ across the global LNG transportation network and evolve over time.
+Bayesian formulation additionally provides a framework for quantifying uncertainty in model parameters and latent node characteristics. 
+Alternative specifications are considered to assess the relevance of persistent node-specific heterogeneity and the potential need for more than one latent dimension, allowing the analysis to investigate whether a single underlying factor is sufficient to represent the dependence among the observed indicators. By combining a detailed reconstruction of monthly maritime networks with the joint probabilistic modelling of heterogeneous structural measures, the thesis aims to provide a multidimensional assessment of the importance of LNG terminals and maritime chokepoints and contribute to understanding how their structural roles differ across the global LNG transportation network and evolve over time.
 %
 %			CHAPTER 3: Data and network construction
 %
@@ -2709,6 +2737,7 @@ to improve computational efficiency \citep{papaspiliopoulos2007general}.
 
 \subsection{Rank-two specification}
 \label{subsec_rank_two_model}
+
 The rank-two specification extends the baseline model by introducing a second latent factor, allowing the dependence structure among the observed responses to be represented in a two-dimensional latent space. This extension is motivated by the limitations of the rank-one specification, particularly its restricted ability to reproduce certain patterns of association among network criticality indicators.
 
 For each node \(i\) and month \(t\), the scalar latent factor is replaced by a two-dimensional vector
@@ -2733,16 +2762,13 @@ The conditional distribution of the latent factors is specified as
 \mathbf I_2
 \right),
 \end{equation}
-where \(\mathbf B\in\mathbb R^{q\times 2}\) is the matrix of factor-regression coefficients and \(\mathbf I_2\) denotes the two-dimensional identity matrix. Each element of \(\mathbf B\) is assigned the same Gaussian prior used for the regression coefficients in the baseline model,
-$
-B_{kh}\sim\mathcal N(0,0.5^2), h=1,2.
-$
-The two latent dimensions therefore have independent unit-variance Gaussian residuals, conditional on the observed covariates.
+where \(\mathbf B\in\mathbb R^{q\times 2}\) is the matrix of factor-regression coefficients and \(\mathbf I_2\) denotes the two-dimensional identity matrix. 
+Each element of \(\mathbf B\) is assigned the same Gaussian prior used for the regression coefficients in the baseline model
+$B_{kh}\sim\mathcal N(0,0.5^2)$, with $h=1,2$.
 
-The observation models retain the likelihood families introduced in Section~\ref{subsec:simple_factor_specification}. 
-The main modification concerns the linear predictors, in which the scalar product between a response-specific loading 
-and the latent factor is replaced by the inner product between two-dimensional vectors.
+The two latent dimensions therefore have independent unit-variance Gaussian residuals, conditional on the observed covariates and regression coefficients.
 
+The observation models retain the likelihood families introduced in Section~\ref{subsec:simple_factor_specification}. The main modification concerns the linear predictors, in which the scalar product between a response-specific loading and the latent factor is replaced by the inner product between two-dimensional vectors.
 For each continuous response \(j\), the conditional mean of the interior Beta component is given by
 
 \[
@@ -2751,8 +2777,7 @@ For each continuous response \(j\), the conditional mean of the interior Beta co
 \alpha_j+
 \boldsymbol\lambda_j^\top\mathbf f_{i,t},
 \]
-where \(\boldsymbol\lambda_j\in\mathbb R^2\) contains the two factor loadings associated with response \(j\).
-Similarly, for each binary response \(k\),
+where \(\boldsymbol\lambda_j\in\mathbb R^2\) contains the two factor loadings associated with response \(j\). Similarly, for each binary response \(k\),
 
 \[
 \operatorname{logit}(p_{i,t,k})
@@ -2761,20 +2786,29 @@ a_k+
 \boldsymbol\ell_k^\top\mathbf f_{i,t},
 \]
 where \(\boldsymbol\ell_k\in\mathbb R^2\) denotes the corresponding loading vector.
+The probabilities associated with the boundary components of the inflated Beta distributions are extended analogously, with a separate two-dimensional loading vector for each boundary response.
 
-The probabilities associated with the boundary components of the inflated Beta distributions are extended analogously, 
-with a separate two-dimensional loading vector for each boundary response.
+To address the rotational indeterminacy associated with multiple latent factors, a lower-triangular structure with positive diagonal elements is imposed on the loading matrix of the continuous responses, following the identification approach discussed by \textcite{gewekezhou1996}. Specifically, the loading matrix is defined as
 
-The prior distributions of the intercepts and precision parameters remain unchanged, while the loading priors 
-are extended independently to the two latent dimensions. As in the baseline model, the first PageRank loading is 
-constrained to be positive through a half-normal prior, $\lambda_{\mathrm{PR},1}\sim\operatorname{halfNormal}(1)$,
-whereas the second PageRank loading follows an unconstrained Gaussian prior $\lambda_{\mathrm{PR},2}\sim\mathcal N(0,1)$.
-All remaining loadings follow the corresponding Gaussian priors specified for the rank-one model.
+\begin{equation}
+\boldsymbol\Lambda_c=
+\begin{pmatrix}
+\lambda_{11} & 0\\
+\lambda_{21} & \lambda_{22}\\
+\lambda_{31} & \lambda_{32}
+\end{pmatrix},
+\qquad
+\lambda_{11}>0,\quad\lambda_{22}>0.
+\end{equation}
+Under this parameterisation, PageRank, which is the first continuous response for both terminals and chokepoints, loads only on the first latent factor. The second continuous response, corresponding to HHI for terminals and betweenness for chokepoints, is allowed to load on both factors, with a positive loading on the second dimension. The third continuous response is allowed to load freely on both factors.
 
-The joint distribution of the rank-two model retains the conditional-independence structure of the baseline rank-one specification. 
-Let \(\mathbf F=\{\mathbf f_n\}_{n=1}^{N}\) denote the collection of two-dimensional latent factors, 
-and let \(\boldsymbol\theta\) contain the factor-regression coefficients, response-specific loadings, intercepts, and precision parameters. 
-The joint distribution can be expressed as
+The positive diagonal elements are assigned half-normal priors, $\lambda_{11},\lambda_{22}
+\sim\operatorname{HalfNormal}(1)$, while the remaining unrestricted continuous-response loadings follow independent Gaussian priors,
+$\lambda_{21},\lambda_{31},\lambda_{32}\sim\mathcal N(0,1)$.
+
+The triangular restrictions apply only to the loading matrix of the continuous responses; the loadings associated with binary responses and the boundary components of the inflated Beta distributions remain unrestricted and follow the corresponding independent Gaussian priors specified for the rank-one model.
+
+The joint distribution of the rank-two model retains the conditional-independence structure of the baseline rank-one specification. Let \(\mathbf F=\{\mathbf f_n\}_{n=1}^{N}\) denote the collection of two-dimensional latent factors, and let \(\boldsymbol\theta\) contain the factor-regression coefficients, response-specific loadings, intercepts, and precision parameters. The joint distribution can be expressed as
 
 \begin{equation}
 p(\mathbf Y,\mathbf F,\boldsymbol\theta\mid\mathbf X)=
@@ -2789,12 +2823,12 @@ p(\boldsymbol\theta)
 \right)
 \prod_{j=1}^{J}
 p(Y_{nj}\mid\mathbf f_n,\boldsymbol\theta)
-\right].
+\right],
 \end{equation}
-Here, \(p(\boldsymbol\theta)\) represents the joint prior distribution of the model parameters, while the response likelihoods retain the distributions defined for the corresponding terminal and chokepoint models in Section~\ref{subsec:simple_factor_specification}.
+where \(J\) denotes the total number of observed responses and \(p(\boldsymbol\theta)\) represents the joint prior distribution of the model parameters, incorporating the restrictions imposed on the continuous-response loading matrix. The response likelihoods retain the distributions defined for the corresponding terminal and chokepoint models in Section~\ref{subsec:simple_factor_specification}.
+The full conditional posterior distributions of the factor-regression coefficients, latent factors, and response-specific loadings under the triangular identification constraints are derived in Appendix~\ref{app:rank_two_conditionals}.
 
-The rank-two specification is estimated separately for terminals and chokepoints, using the same response variables, covariates, and estimation samples as the corresponding rank-one models. 
-No node-specific random intercepts are included in this extension, allowing the effect of increasing the latent rank to be examined separately from the introduction of persistent node heterogeneity.
+The rank-two specification is estimated separately for terminals and chokepoints, using the same response variables, covariates, and estimation samples as the corresponding rank-one models. No node-specific random intercepts are included in this extension, allowing the effect of increasing the latent rank to be examined separately from the introduction of persistent node heterogeneity.
 
 \section{Posterior computation}
 \label{sec:posterior_computation}
@@ -6497,7 +6531,7 @@ f_n-\mathbf{x}_n^{\mathsf T}
 
 Let $\boldsymbol{\mu}_{\mathcal{O}}$ denote
 the $N_{\mathrm{obs}}$-dimensional vector
-whose $n^{nt}$ element is $\mu_{i(n)}$.
+whose $n$-th element is $\mu_{i(n)}$.
 Combining the exponential terms gives
 
 \begin{equation*}
@@ -6534,6 +6568,7 @@ The resulting kernel is
 
 \begin{equation*}
 p(\boldsymbol{\beta}\mid\mathrm{rest})
+\propto
 \exp\Bigg\{-\frac12\Big[
 \boldsymbol{\beta}^{\mathsf T}
 (\mathbf{X}^{\mathsf T}\mathbf{X}
@@ -6907,6 +6942,488 @@ $u_i\sim\mathcal{N}(0,1)$.
 This changes the sampling coordinates,
 but not the posterior distribution of
 the model quantities of interest.
+
+\section{Rank-two specification}
+\label{app:rank_two_conditionals}
+
+This section derives the full conditional posterior
+distributions associated with the rank-two extension
+introduced in Section~\ref{subsec_rank_two_model}.
+The extension replaces the scalar latent factor with
+a two-dimensional vector and imposes a lower-triangular
+structure with positive diagonal elements on the
+loading matrix of the continuous responses.
+
+The response likelihood families, intercept priors,
+and precision priors remain unchanged from the
+baseline specification. Consequently, the corresponding
+full conditional kernels retain the forms derived
+in the preceding sections, with the scalar factor
+contribution replaced by the inner product between
+two-dimensional loading and factor vectors.
+
+The derivations below focus on the factor-regression
+coefficients, latent factors, and response-specific
+loadings under the triangular identification
+constraints.
+
+Let $N_{\mathrm{obs}}=|\mathcal{O}|$ denote the number
+of node--month observations. For each observation
+$n\in\mathcal{O}$, the latent factor vector is
+
+\begin{equation*}
+\mathbf{f}_n=
+\begin{pmatrix}
+f_{n1}\\
+f_{n2}
+\end{pmatrix},
+\end{equation*}
+with conditional distribution
+
+\begin{equation*}
+\mathbf{f}_n\mid\mathbf{B},\mathbf{x}_n
+\sim
+\mathcal{N}_2
+\left(
+\mathbf{B}^{\mathsf T}\mathbf{x}_n,
+\mathbf{I}_2
+\right),
+\end{equation*}
+where $\mathbf{B}\in\mathbb{R}^{q\times 2}$
+contains the factor-regression coefficients.
+The elements of $\mathbf{B}$ have independent
+Gaussian priors,
+
+\begin{equation*}
+B_{rh}\overset{\mathrm{ind}}{\sim}
+\mathcal{N}(0,0.5^2),
+\qquad
+r=1,\ldots,q,\quad h=1,2.
+\end{equation*}
+
+
+\subsection{Factor-regression coefficients}
+\label{app:rank_two_beta_conditional}
+
+Conditional on the latent factors, the response
+likelihood does not depend directly on the
+factor-regression coefficients. Therefore,
+
+\begin{equation*}
+p(\mathbf{B}\mid\mathrm{rest})
+\propto
+p(\mathbf{F}\mid\mathbf{B},\mathbf{X})
+p(\mathbf{B}),
+\end{equation*}
+where
+
+\begin{equation*}
+\mathbf{F}=
+\begin{pmatrix}
+\mathbf{f}_1^{\mathsf T}\\
+\vdots\\
+\mathbf{f}_{N_{\mathrm{obs}}}^{\mathsf T}
+\end{pmatrix}
+\in\mathbb{R}^{N_{\mathrm{obs}}\times 2},
+\end{equation*}
+and $\mathbf{X}\in
+\mathbb{R}^{N_{\mathrm{obs}}\times q}$
+is the matrix of observed covariates.
+
+Combining the Gaussian factor-regression
+densities with the independent coefficient
+priors gives
+
+\begin{equation*}
+p(\mathbf{B}\mid\mathrm{rest})
+\propto
+\prod_{n\in\mathcal{O}}
+\exp\left[
+-\frac12
+\left(
+\mathbf{f}_n-
+\mathbf{B}^{\mathsf T}\mathbf{x}_n
+\right)^{\mathsf T}
+\left(
+\mathbf{f}_n-
+\mathbf{B}^{\mathsf T}\mathbf{x}_n
+\right)
+\right]
+\prod_{r=1}^{q}
+\prod_{h=1}^{2}
+\exp\left(
+-\frac{B_{rh}^2}{2(0.5)^2}
+\right).
+\end{equation*}
+Collecting the terms in matrix notation,
+
+\begin{equation*}
+p(\mathbf{B}\mid\mathrm{rest})
+\propto
+\exp\Bigg\{
+-\frac12
+\Big[
+\operatorname{tr}
+\left(
+(\mathbf{F}-\mathbf{X}\mathbf{B})^{\mathsf T}
+(\mathbf{F}-\mathbf{X}\mathbf{B})
+\right)
++
+4\operatorname{tr}
+(\mathbf{B}^{\mathsf T}\mathbf{B})
+\Big]
+\Bigg\}.
+\end{equation*}
+Here, $\operatorname{tr}(\cdot)$ denotes the matrix
+trace, defined as the sum of the diagonal elements
+of a square matrix.
+
+Expanding the quadratic term,
+
+\begin{equation*}
+\operatorname{tr}
+\left(
+(\mathbf{F}-\mathbf{X}\mathbf{B})^{\mathsf T}
+(\mathbf{F}-\mathbf{X}\mathbf{B})
+\right)=
+\operatorname{tr}(\mathbf{F}^{\mathsf T}\mathbf{F})-
+2\operatorname{tr}
+(\mathbf{B}^{\mathsf T}\mathbf{X}^{\mathsf T}\mathbf{F})
++
+\operatorname{tr}
+(\mathbf{B}^{\mathsf T}
+\mathbf{X}^{\mathsf T}\mathbf{X}\mathbf{B}).
+\end{equation*}
+
+The first term does not depend on $\mathbf{B}$
+and can be absorbed into the normalising
+constant. The resulting kernel is
+
+\begin{equation*}
+p(\mathbf{B}\mid\mathrm{rest})
+\propto
+\exp\Bigg\{
+-\frac12
+\Big[
+\operatorname{tr}
+\left(
+\mathbf{B}^{\mathsf T}
+(\mathbf{X}^{\mathsf T}\mathbf{X}
++4\mathbf{I}_q)
+\mathbf{B}
+\right)
+-
+2\operatorname{tr}
+(\mathbf{B}^{\mathsf T}\mathbf{X}^{\mathsf T}\mathbf{F})
+\Big]
+\Bigg\}.
+\end{equation*}
+
+Define
+\begin{equation*}
+\mathbf{V}_{B}
+=
+(\mathbf{X}^{\mathsf T}\mathbf{X}
++4\mathbf{I}_q)^{-1},
+\qquad
+\mathbf{M}_{B}
+=
+\mathbf{V}_{B}
+\mathbf{X}^{\mathsf T}\mathbf{F}.
+\end{equation*}
+Since $\mathbf{V}_{B}^{-1}\mathbf{M}_{B}=
+\mathbf{X}^{\mathsf T}\mathbf{F}$, completing the square gives
+
+\begin{equation*}
+\operatorname{tr}
+\mathbf{B}^{\mathsf T}
+\mathbf{V}_{B}^{-1}\mathbf{B}
+-
+2\operatorname{tr}
+\mathbf{B}^{\mathsf T}
+\mathbf{V}_{B}^{-1}\mathbf{M}_{B}=
+\operatorname{tr}
+(\mathbf{B}-\mathbf{M}_{B})^{\mathsf T}
+\mathbf{V}_{B}^{-1}
+(\mathbf{B}-\mathbf{M}_{B})-
+\operatorname{tr}
+\mathbf{M}_{B}^{\mathsf T}
+\mathbf{V}_{B}^{-1}\mathbf{M}_{B}.
+\end{equation*}
+
+The final term is constant with respect to
+$\mathbf{B}$. Therefore,
+
+\begin{equation*}
+p(\mathbf{B}\mid\mathrm{rest})
+\propto
+\exp\left\{
+-\frac12
+\operatorname{tr}
+\left[
+(\mathbf{B}-\mathbf{M}_{B})^{\mathsf T}
+\mathbf{V}_{B}^{-1}
+(\mathbf{B}-\mathbf{M}_{B})
+\right]
+\right\},
+\end{equation*}
+which yields the matrix-normal full conditional
+
+\begin{equation}
+\mathbf{B}\mid\mathrm{rest}
+\sim
+\mathcal{MN}_{q,2}
+\left(
+\mathbf{M}_{B},
+\mathbf{V}_{B},
+\mathbf{I}_2
+\right).
+\end{equation}
+Equivalently, writing
+$\mathbf{B}=(\boldsymbol{\beta}_1,
+\boldsymbol{\beta}_2)$ and
+$\mathbf{F}=(\mathbf{f}_{\cdot 1},
+\mathbf{f}_{\cdot 2})$,
+the two columns have conditionally
+independent Gaussian distributions,
+
+\begin{equation*}
+\boldsymbol{\beta}_h\mid\mathrm{rest}
+\sim
+\mathcal{N}_q
+\left(
+\mathbf{V}_{B}
+\mathbf{X}^{\mathsf T}\mathbf{f}_{\cdot h},
+\mathbf{V}_{B}
+\right),
+\qquad h=1,2.
+\end{equation*}
+Thus, the conjugate Gaussian result
+obtained for the rank-one model extends
+directly to the two-dimensional
+factor-regression specification.
+
+
+\subsection{Latent factors}
+\label{app:rank_two_factor_conditional}
+
+For each observation $n$, the full conditional
+distribution of the two-dimensional latent
+factor combines the observation-specific
+response likelihood with the Gaussian
+factor-regression density:
+
+\begin{equation*}
+p(\mathbf{f}_n\mid\mathrm{rest})
+\propto
+L_n(\mathbf{f}_n)
+p(\mathbf{f}_n\mid\mathbf{B},\mathbf{x}_n),
+\end{equation*}
+where
+
+\begin{equation*}
+L_n(\mathbf{f}_n)
+=
+\prod_{j=1}^{J}
+p(Y_{nj}\mid\mathbf{f}_n,\boldsymbol{\theta})
+\end{equation*}
+denotes the joint conditional likelihood
+contribution of the observed responses.
+
+Substituting the Gaussian density gives
+
+\begin{equation*}
+p(\mathbf{f}_n\mid\mathrm{rest})
+\propto
+L_n(\mathbf{f}_n)
+\exp\left[
+-\frac12
+\left(
+\mathbf{f}_n-
+\mathbf{B}^{\mathsf T}\mathbf{x}_n
+\right)^{\mathsf T}
+\left(
+\mathbf{f}_n-
+\mathbf{B}^{\mathsf T}\mathbf{x}_n
+\right)
+\right].
+\end{equation*}
+
+The response likelihood retains the Beta,
+inflated Beta, and Bernoulli components
+specified for the corresponding terminal
+and chokepoint models. Their linear predictors
+now depend on the inner product between
+two-dimensional loading and factor vectors.
+Because the response likelihood contains
+non-Gaussian components linked to the
+latent factors through logistic transformations,
+the resulting conditional distribution
+is not generally conjugate.
+
+\subsection{Factor loadings under triangular identification}
+\label{app:rank_two_loading_conditional}
+
+The rank-two model imposes a lower-triangular
+structure with positive diagonal elements
+on the loading matrix of the three
+continuous responses:
+
+\begin{equation*}
+\boldsymbol{\Lambda}_c
+=
+\begin{pmatrix}
+\lambda_{11} & 0\\
+\lambda_{21} & \lambda_{22}\\
+\lambda_{31} & \lambda_{32}
+\end{pmatrix},
+\qquad
+\lambda_{11}>0,\quad\lambda_{22}>0.
+\end{equation*}
+
+The first continuous response is PageRank
+for both terminals and chokepoints.
+The second is HHI for terminals and
+betweenness for chokepoints, while the
+third is dependence for terminals and
+monthly network flow share for chokepoints.
+
+For each continuous response $j$, let
+$L_{c,j}(\boldsymbol{\lambda}_j)$ denote
+its conditional likelihood contribution
+across all observations, holding the
+latent factors and remaining parameters fixed:
+
+\begin{equation*}
+L_{c,j}(\boldsymbol{\lambda}_j)
+=
+\prod_{n\in\mathcal{O}}
+p(Y_{nj}\mid
+\mathbf{f}_n,\boldsymbol{\lambda}_j,
+\mathrm{rest}).
+\end{equation*}
+
+The likelihood contribution includes the
+interior Beta component and, where applicable,
+the corresponding boundary probability.
+The latter has a separate loading vector,
+which is not subject to the triangular
+restrictions.
+
+\subsubsection*{First continuous response: PageRank}
+
+The loading vector for PageRank is
+
+\begin{equation*}
+\boldsymbol{\lambda}_1
+=
+\begin{pmatrix}
+\lambda_{11}\\
+0
+\end{pmatrix},
+\qquad
+\lambda_{11}\sim\operatorname{HalfNormal}(1).
+\end{equation*}
+
+The second loading is fixed at zero
+and is therefore not a free parameter.
+The full conditional kernel of the
+positive loading is
+
+\begin{equation*}
+p(\lambda_{11}\mid\mathrm{rest})
+\propto
+L_{c,1}(\lambda_{11},0)
+\exp\left(
+-\frac{\lambda_{11}^2}{2}
+\right)
+\mathbb{I}(\lambda_{11}>0).
+\end{equation*}
+
+Under this restriction, the PageRank
+linear predictor depends directly
+only on the first latent factor.
+
+\subsubsection*{Second continuous response: Dependence}
+
+For the second continuous response,
+the loading vector is
+
+\begin{equation*}
+\boldsymbol{\lambda}_2
+=
+\begin{pmatrix}
+\lambda_{21}\\
+\lambda_{22}
+\end{pmatrix},
+\end{equation*}
+with independent priors
+
+\begin{equation*}
+\lambda_{21}\sim\mathcal{N}(0,1),
+\qquad
+\lambda_{22}\sim\operatorname{HalfNormal}(1).
+\end{equation*}
+
+Combining the likelihood contribution
+with the loading priors gives
+
+\begin{equation*}
+p(\lambda_{21},\lambda_{22}\mid\mathrm{rest})
+\propto
+L_{c,2}(\lambda_{21},\lambda_{22})
+\exp\left[
+-\frac12
+(\lambda_{21}^2+\lambda_{22}^2)
+\right]
+\mathbb{I}(\lambda_{22}>0).
+\end{equation*}
+
+The positive constraint on
+$\lambda_{22}$ fixes the orientation
+of the second latent dimension.
+
+\subsubsection*{Third continuous response: HHI}
+
+For the third continuous response,
+both factor loadings remain unrestricted:
+
+\begin{equation*}
+\boldsymbol{\lambda}_3
+=
+\begin{pmatrix}
+\lambda_{31}\\
+\lambda_{32}
+\end{pmatrix},
+\qquad
+\boldsymbol{\lambda}_3
+\sim
+\mathcal{N}_2(\mathbf{0},\mathbf{I}_2).
+\end{equation*}
+
+The corresponding full conditional kernel is
+
+\begin{equation*}
+p(\boldsymbol{\lambda}_3\mid\mathrm{rest})
+\propto
+L_{c,3}(\boldsymbol{\lambda}_3)
+\exp\left[
+-\frac12
+\boldsymbol{\lambda}_3^{\mathsf T}
+\boldsymbol{\lambda}_3
+\right].
+\end{equation*}
+
+The loadings associated with binary
+responses and the boundary components
+of the inflated Beta distributions
+remain unrestricted. Their full conditional
+kernels retain the structure of the
+corresponding rank-one expressions,
+replacing scalar factor contributions
+with two-dimensional inner products
+and using independent Gaussian priors
+for the loading components.
 
 \chapter{Additional posterior results}
 \label{app:additional_posterior_results}
