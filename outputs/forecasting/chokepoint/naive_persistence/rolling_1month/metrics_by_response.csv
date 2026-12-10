@@ -1,0 +1,6 @@
+node_type,model,response,n,mae,rmse,brier,crps
+chokepoint,naive_persistence,betweenness,223,0.008045865945443865,0.014309610506713736,,
+chokepoint,naive_persistence,connected_to_articulation_point,223,0.09417040358744394,0.3068719661152578,0.09417040358744393,0.09417040358744393
+chokepoint,naive_persistence,is_articulation_point,223,0.2914798206278027,0.539888711335774,0.2914798206278027,0.2914798206278027
+chokepoint,naive_persistence,pagerank,223,0.00436600521504444,0.0057806438770466664,,
+chokepoint,naive_persistence,share_monthly_network_flow,223,0.005769322570697982,0.007788501956234881,,

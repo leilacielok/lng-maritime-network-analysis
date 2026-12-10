@@ -1,0 +1,7 @@
+node_type,model,response,n,mae,rmse,brier,crps
+terminal,naive_persistence,connected_to_articulation_point,733,0.06002728512960437,0.24500466348542096,0.06002728512960437,0.06002728512960437
+terminal,naive_persistence,counterparty_hhi_terminal,733,0.2072676420840412,0.3062895466068833,,
+terminal,naive_persistence,has_incident_global_bridge,733,0.30286493860845837,0.5503316623713908,0.3028649386084584,0.3028649386084584
+terminal,naive_persistence,is_articulation_point,733,0.12141882673942701,0.34845204367233523,0.12141882673942701,0.12141882673942701
+terminal,naive_persistence,role_specific_dependence,733,0.15994991281328524,0.24359880642914086,,
+terminal,naive_persistence,role_specific_pagerank,733,0.004705782795743643,0.006801752543438451,,
