@@ -1,2 +1,0 @@
-fold,node_id,node_name,model,prior_profile,precision_prior_sd,node_sd_prior,warm_start,train_rows,test_rows,chains,tune,draws,elapsed_seconds,divergences,max_rhat,min_ess_bulk,min_ess_tail
-1,CP001,Suez Canal,baseline,original,0.7,1.0,False,1104,59,2,1000,500,261.7566037999932,0,1.05,89.0,187.0

@@ -1,0 +1,1441 @@
+node_id,node_name,period_month,horizon,response,prediction
+CP024,Mona Passage,2024-01-01,1,pagerank,0.00634064831491
+CP018,Torres Strait,2024-01-01,1,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-01-01,1,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-01-01,1,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-01-01,1,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-01-01,1,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-01-01,1,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-01-01,1,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-01-01,1,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-01-01,1,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-01-01,1,pagerank,0.0151203491432
+CP012,Korea Strait,2024-01-01,1,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-01-01,1,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-01-01,1,pagerank,0.0131349758215
+CP009,Dover Strait,2024-01-01,1,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-01-01,1,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-01-01,1,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-01-01,1,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-01-01,1,pagerank,0.0182687703682
+CP002,Panama Canal,2024-01-01,1,pagerank,0.0176750641374
+CP001,Suez Canal,2024-01-01,1,pagerank,0.0202973815584
+CP023,Windward Passage,2024-01-01,1,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-01-01,1,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-01-01,1,pagerank,0.0180868163321
+CP024,Mona Passage,2024-02-01,2,pagerank,0.00634064831491
+CP018,Torres Strait,2024-02-01,2,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-02-01,2,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-02-01,2,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-02-01,2,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-02-01,2,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-02-01,2,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-02-01,2,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-02-01,2,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-02-01,2,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-02-01,2,pagerank,0.0151203491432
+CP012,Korea Strait,2024-02-01,2,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-02-01,2,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-02-01,2,pagerank,0.0131349758215
+CP009,Dover Strait,2024-02-01,2,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-02-01,2,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-02-01,2,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-02-01,2,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-02-01,2,pagerank,0.0182687703682
+CP002,Panama Canal,2024-02-01,2,pagerank,0.0176750641374
+CP001,Suez Canal,2024-02-01,2,pagerank,0.0202973815584
+CP023,Windward Passage,2024-02-01,2,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-02-01,2,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-02-01,2,pagerank,0.0180868163321
+CP024,Mona Passage,2024-03-01,3,pagerank,0.00634064831491
+CP018,Torres Strait,2024-03-01,3,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-03-01,3,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-03-01,3,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-03-01,3,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-03-01,3,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-03-01,3,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-03-01,3,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-03-01,3,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-03-01,3,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-03-01,3,pagerank,0.0151203491432
+CP012,Korea Strait,2024-03-01,3,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-03-01,3,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-03-01,3,pagerank,0.0131349758215
+CP009,Dover Strait,2024-03-01,3,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-03-01,3,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-03-01,3,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-03-01,3,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-03-01,3,pagerank,0.0182687703682
+CP002,Panama Canal,2024-03-01,3,pagerank,0.0176750641374
+CP001,Suez Canal,2024-03-01,3,pagerank,0.0202973815584
+CP023,Windward Passage,2024-03-01,3,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-03-01,3,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-03-01,3,pagerank,0.0180868163321
+CP024,Mona Passage,2024-04-01,4,pagerank,0.00634064831491
+CP018,Torres Strait,2024-04-01,4,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-04-01,4,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-04-01,4,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-04-01,4,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-04-01,4,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-04-01,4,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-04-01,4,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-04-01,4,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-04-01,4,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-04-01,4,pagerank,0.0151203491432
+CP012,Korea Strait,2024-04-01,4,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-04-01,4,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-04-01,4,pagerank,0.0131349758215
+CP009,Dover Strait,2024-04-01,4,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-04-01,4,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-04-01,4,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-04-01,4,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-04-01,4,pagerank,0.0182687703682
+CP002,Panama Canal,2024-04-01,4,pagerank,0.0176750641374
+CP001,Suez Canal,2024-04-01,4,pagerank,0.0202973815584
+CP023,Windward Passage,2024-04-01,4,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-04-01,4,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-04-01,4,pagerank,0.0180868163321
+CP024,Mona Passage,2024-05-01,5,pagerank,0.00634064831491
+CP018,Torres Strait,2024-05-01,5,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-05-01,5,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-05-01,5,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-05-01,5,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-05-01,5,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-05-01,5,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-05-01,5,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-05-01,5,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-05-01,5,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-05-01,5,pagerank,0.0151203491432
+CP012,Korea Strait,2024-05-01,5,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-05-01,5,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-05-01,5,pagerank,0.0131349758215
+CP009,Dover Strait,2024-05-01,5,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-05-01,5,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-05-01,5,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-05-01,5,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-05-01,5,pagerank,0.0182687703682
+CP002,Panama Canal,2024-05-01,5,pagerank,0.0176750641374
+CP001,Suez Canal,2024-05-01,5,pagerank,0.0202973815584
+CP023,Windward Passage,2024-05-01,5,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-05-01,5,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-05-01,5,pagerank,0.0180868163321
+CP024,Mona Passage,2024-06-01,6,pagerank,0.00634064831491
+CP018,Torres Strait,2024-06-01,6,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-06-01,6,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-06-01,6,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-06-01,6,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-06-01,6,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-06-01,6,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-06-01,6,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-06-01,6,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-06-01,6,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-06-01,6,pagerank,0.0151203491432
+CP012,Korea Strait,2024-06-01,6,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-06-01,6,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-06-01,6,pagerank,0.0131349758215
+CP009,Dover Strait,2024-06-01,6,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-06-01,6,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-06-01,6,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-06-01,6,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-06-01,6,pagerank,0.0182687703682
+CP002,Panama Canal,2024-06-01,6,pagerank,0.0176750641374
+CP001,Suez Canal,2024-06-01,6,pagerank,0.0202973815584
+CP023,Windward Passage,2024-06-01,6,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-06-01,6,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-06-01,6,pagerank,0.0180868163321
+CP024,Mona Passage,2024-07-01,7,pagerank,0.00634064831491
+CP018,Torres Strait,2024-07-01,7,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-07-01,7,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-07-01,7,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-07-01,7,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-07-01,7,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-07-01,7,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-07-01,7,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-07-01,7,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-07-01,7,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-07-01,7,pagerank,0.0151203491432
+CP012,Korea Strait,2024-07-01,7,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-07-01,7,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-07-01,7,pagerank,0.0131349758215
+CP009,Dover Strait,2024-07-01,7,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-07-01,7,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-07-01,7,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-07-01,7,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-07-01,7,pagerank,0.0182687703682
+CP002,Panama Canal,2024-07-01,7,pagerank,0.0176750641374
+CP001,Suez Canal,2024-07-01,7,pagerank,0.0202973815584
+CP023,Windward Passage,2024-07-01,7,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-07-01,7,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-07-01,7,pagerank,0.0180868163321
+CP024,Mona Passage,2024-08-01,8,pagerank,0.00634064831491
+CP018,Torres Strait,2024-08-01,8,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-08-01,8,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-08-01,8,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-08-01,8,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-08-01,8,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-08-01,8,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-08-01,8,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-08-01,8,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-08-01,8,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-08-01,8,pagerank,0.0151203491432
+CP012,Korea Strait,2024-08-01,8,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-08-01,8,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-08-01,8,pagerank,0.0131349758215
+CP009,Dover Strait,2024-08-01,8,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-08-01,8,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-08-01,8,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-08-01,8,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-08-01,8,pagerank,0.0182687703682
+CP002,Panama Canal,2024-08-01,8,pagerank,0.0176750641374
+CP001,Suez Canal,2024-08-01,8,pagerank,0.0202973815584
+CP023,Windward Passage,2024-08-01,8,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-08-01,8,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-08-01,8,pagerank,0.0180868163321
+CP024,Mona Passage,2024-09-01,9,pagerank,0.00634064831491
+CP018,Torres Strait,2024-09-01,9,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-09-01,9,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-09-01,9,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-09-01,9,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-09-01,9,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-09-01,9,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-09-01,9,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-09-01,9,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-09-01,9,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-09-01,9,pagerank,0.0151203491432
+CP012,Korea Strait,2024-09-01,9,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-09-01,9,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-09-01,9,pagerank,0.0131349758215
+CP009,Dover Strait,2024-09-01,9,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-09-01,9,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-09-01,9,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-09-01,9,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-09-01,9,pagerank,0.0182687703682
+CP002,Panama Canal,2024-09-01,9,pagerank,0.0176750641374
+CP001,Suez Canal,2024-09-01,9,pagerank,0.0202973815584
+CP023,Windward Passage,2024-09-01,9,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-09-01,9,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-09-01,9,pagerank,0.0180868163321
+CP024,Mona Passage,2024-10-01,10,pagerank,0.00634064831491
+CP018,Torres Strait,2024-10-01,10,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-10-01,10,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-10-01,10,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-10-01,10,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-10-01,10,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-10-01,10,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-10-01,10,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-10-01,10,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-10-01,10,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-10-01,10,pagerank,0.0151203491432
+CP012,Korea Strait,2024-10-01,10,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-10-01,10,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-10-01,10,pagerank,0.0131349758215
+CP009,Dover Strait,2024-10-01,10,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-10-01,10,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-10-01,10,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-10-01,10,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-10-01,10,pagerank,0.0182687703682
+CP002,Panama Canal,2024-10-01,10,pagerank,0.0176750641374
+CP001,Suez Canal,2024-10-01,10,pagerank,0.0202973815584
+CP023,Windward Passage,2024-10-01,10,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-10-01,10,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-10-01,10,pagerank,0.0180868163321
+CP024,Mona Passage,2024-11-01,11,pagerank,0.00634064831491
+CP018,Torres Strait,2024-11-01,11,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-11-01,11,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-11-01,11,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-11-01,11,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-11-01,11,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-11-01,11,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-11-01,11,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-11-01,11,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-11-01,11,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-11-01,11,pagerank,0.0151203491432
+CP012,Korea Strait,2024-11-01,11,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-11-01,11,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-11-01,11,pagerank,0.0131349758215
+CP009,Dover Strait,2024-11-01,11,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-11-01,11,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-11-01,11,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-11-01,11,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-11-01,11,pagerank,0.0182687703682
+CP002,Panama Canal,2024-11-01,11,pagerank,0.0176750641374
+CP001,Suez Canal,2024-11-01,11,pagerank,0.0202973815584
+CP023,Windward Passage,2024-11-01,11,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-11-01,11,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-11-01,11,pagerank,0.0180868163321
+CP024,Mona Passage,2024-12-01,12,pagerank,0.00634064831491
+CP018,Torres Strait,2024-12-01,12,pagerank,0.00684766354375
+CP021,Magellan Strait,2024-12-01,12,pagerank,0.00816918379346
+CP014,Luzon Strait,2024-12-01,12,pagerank,0.00738909020389
+CP015,Lombok Strait,2024-12-01,12,pagerank,0.0136096058431
+CP016,Ombai Strait,2024-12-01,12,pagerank,0.0123138683902
+CP022,Yucatan Channel,2024-12-01,12,pagerank,0.00891372685437
+CP019,Sunda Strait,2024-12-01,12,pagerank,0.0106216145815
+CP020,Makassar Strait,2024-12-01,12,pagerank,0.0167135248725
+CP013,Tsugaru Strait,2024-12-01,12,pagerank,0.0178339145562
+CP017,Bohai Strait,2024-12-01,12,pagerank,0.0151203491432
+CP012,Korea Strait,2024-12-01,12,pagerank,0.0160976715398
+CP007,Cape of Good Hope,2024-12-01,12,pagerank,0.0100957354033
+CP010,Oresund Strait,2024-12-01,12,pagerank,0.0131349758215
+CP009,Dover Strait,2024-12-01,12,pagerank,0.0192671023589
+CP008,Gibraltar Strait,2024-12-01,12,pagerank,0.0231159288911
+CP006,Strait of Hormuz,2024-12-01,12,pagerank,0.0150966993685
+CP005,Malacca Strait,2024-12-01,12,pagerank,0.0172821568165
+CP004,Bab el-Mandeb Strait,2024-12-01,12,pagerank,0.0182687703682
+CP002,Panama Canal,2024-12-01,12,pagerank,0.0176750641374
+CP001,Suez Canal,2024-12-01,12,pagerank,0.0202973815584
+CP023,Windward Passage,2024-12-01,12,pagerank,0.0068409989788
+CP011,Taiwan Strait,2024-12-01,12,pagerank,0.0326143535111
+CP027,Mindoro Strait,2024-12-01,12,pagerank,0.0180868163321
+CP024,Mona Passage,2024-01-01,1,betweenness,0.000107388316151
+CP018,Torres Strait,2024-01-01,1,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-01-01,1,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-01-01,1,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-01-01,1,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-01-01,1,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-01-01,1,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-01-01,1,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-01-01,1,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-01-01,1,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-01-01,1,betweenness,0.00529032258065
+CP012,Korea Strait,2024-01-01,1,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-01-01,1,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-01-01,1,betweenness,0.0123870967742
+CP009,Dover Strait,2024-01-01,1,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-01-01,1,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-01-01,1,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-01-01,1,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-01-01,1,betweenness,0.037935483871
+CP002,Panama Canal,2024-01-01,1,betweenness,0.00935483870968
+CP001,Suez Canal,2024-01-01,1,betweenness,0.0401290322581
+CP023,Windward Passage,2024-01-01,1,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-01-01,1,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-01-01,1,betweenness,0.008
+CP024,Mona Passage,2024-02-01,2,betweenness,0.000107388316151
+CP018,Torres Strait,2024-02-01,2,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-02-01,2,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-02-01,2,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-02-01,2,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-02-01,2,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-02-01,2,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-02-01,2,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-02-01,2,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-02-01,2,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-02-01,2,betweenness,0.00529032258065
+CP012,Korea Strait,2024-02-01,2,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-02-01,2,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-02-01,2,betweenness,0.0123870967742
+CP009,Dover Strait,2024-02-01,2,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-02-01,2,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-02-01,2,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-02-01,2,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-02-01,2,betweenness,0.037935483871
+CP002,Panama Canal,2024-02-01,2,betweenness,0.00935483870968
+CP001,Suez Canal,2024-02-01,2,betweenness,0.0401290322581
+CP023,Windward Passage,2024-02-01,2,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-02-01,2,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-02-01,2,betweenness,0.008
+CP024,Mona Passage,2024-03-01,3,betweenness,0.000107388316151
+CP018,Torres Strait,2024-03-01,3,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-03-01,3,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-03-01,3,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-03-01,3,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-03-01,3,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-03-01,3,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-03-01,3,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-03-01,3,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-03-01,3,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-03-01,3,betweenness,0.00529032258065
+CP012,Korea Strait,2024-03-01,3,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-03-01,3,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-03-01,3,betweenness,0.0123870967742
+CP009,Dover Strait,2024-03-01,3,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-03-01,3,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-03-01,3,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-03-01,3,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-03-01,3,betweenness,0.037935483871
+CP002,Panama Canal,2024-03-01,3,betweenness,0.00935483870968
+CP001,Suez Canal,2024-03-01,3,betweenness,0.0401290322581
+CP023,Windward Passage,2024-03-01,3,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-03-01,3,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-03-01,3,betweenness,0.008
+CP024,Mona Passage,2024-04-01,4,betweenness,0.000107388316151
+CP018,Torres Strait,2024-04-01,4,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-04-01,4,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-04-01,4,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-04-01,4,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-04-01,4,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-04-01,4,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-04-01,4,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-04-01,4,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-04-01,4,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-04-01,4,betweenness,0.00529032258065
+CP012,Korea Strait,2024-04-01,4,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-04-01,4,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-04-01,4,betweenness,0.0123870967742
+CP009,Dover Strait,2024-04-01,4,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-04-01,4,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-04-01,4,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-04-01,4,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-04-01,4,betweenness,0.037935483871
+CP002,Panama Canal,2024-04-01,4,betweenness,0.00935483870968
+CP001,Suez Canal,2024-04-01,4,betweenness,0.0401290322581
+CP023,Windward Passage,2024-04-01,4,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-04-01,4,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-04-01,4,betweenness,0.008
+CP024,Mona Passage,2024-05-01,5,betweenness,0.000107388316151
+CP018,Torres Strait,2024-05-01,5,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-05-01,5,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-05-01,5,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-05-01,5,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-05-01,5,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-05-01,5,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-05-01,5,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-05-01,5,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-05-01,5,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-05-01,5,betweenness,0.00529032258065
+CP012,Korea Strait,2024-05-01,5,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-05-01,5,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-05-01,5,betweenness,0.0123870967742
+CP009,Dover Strait,2024-05-01,5,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-05-01,5,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-05-01,5,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-05-01,5,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-05-01,5,betweenness,0.037935483871
+CP002,Panama Canal,2024-05-01,5,betweenness,0.00935483870968
+CP001,Suez Canal,2024-05-01,5,betweenness,0.0401290322581
+CP023,Windward Passage,2024-05-01,5,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-05-01,5,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-05-01,5,betweenness,0.008
+CP024,Mona Passage,2024-06-01,6,betweenness,0.000107388316151
+CP018,Torres Strait,2024-06-01,6,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-06-01,6,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-06-01,6,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-06-01,6,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-06-01,6,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-06-01,6,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-06-01,6,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-06-01,6,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-06-01,6,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-06-01,6,betweenness,0.00529032258065
+CP012,Korea Strait,2024-06-01,6,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-06-01,6,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-06-01,6,betweenness,0.0123870967742
+CP009,Dover Strait,2024-06-01,6,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-06-01,6,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-06-01,6,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-06-01,6,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-06-01,6,betweenness,0.037935483871
+CP002,Panama Canal,2024-06-01,6,betweenness,0.00935483870968
+CP001,Suez Canal,2024-06-01,6,betweenness,0.0401290322581
+CP023,Windward Passage,2024-06-01,6,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-06-01,6,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-06-01,6,betweenness,0.008
+CP024,Mona Passage,2024-07-01,7,betweenness,0.000107388316151
+CP018,Torres Strait,2024-07-01,7,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-07-01,7,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-07-01,7,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-07-01,7,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-07-01,7,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-07-01,7,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-07-01,7,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-07-01,7,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-07-01,7,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-07-01,7,betweenness,0.00529032258065
+CP012,Korea Strait,2024-07-01,7,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-07-01,7,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-07-01,7,betweenness,0.0123870967742
+CP009,Dover Strait,2024-07-01,7,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-07-01,7,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-07-01,7,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-07-01,7,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-07-01,7,betweenness,0.037935483871
+CP002,Panama Canal,2024-07-01,7,betweenness,0.00935483870968
+CP001,Suez Canal,2024-07-01,7,betweenness,0.0401290322581
+CP023,Windward Passage,2024-07-01,7,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-07-01,7,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-07-01,7,betweenness,0.008
+CP024,Mona Passage,2024-08-01,8,betweenness,0.000107388316151
+CP018,Torres Strait,2024-08-01,8,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-08-01,8,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-08-01,8,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-08-01,8,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-08-01,8,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-08-01,8,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-08-01,8,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-08-01,8,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-08-01,8,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-08-01,8,betweenness,0.00529032258065
+CP012,Korea Strait,2024-08-01,8,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-08-01,8,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-08-01,8,betweenness,0.0123870967742
+CP009,Dover Strait,2024-08-01,8,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-08-01,8,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-08-01,8,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-08-01,8,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-08-01,8,betweenness,0.037935483871
+CP002,Panama Canal,2024-08-01,8,betweenness,0.00935483870968
+CP001,Suez Canal,2024-08-01,8,betweenness,0.0401290322581
+CP023,Windward Passage,2024-08-01,8,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-08-01,8,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-08-01,8,betweenness,0.008
+CP024,Mona Passage,2024-09-01,9,betweenness,0.000107388316151
+CP018,Torres Strait,2024-09-01,9,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-09-01,9,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-09-01,9,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-09-01,9,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-09-01,9,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-09-01,9,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-09-01,9,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-09-01,9,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-09-01,9,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-09-01,9,betweenness,0.00529032258065
+CP012,Korea Strait,2024-09-01,9,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-09-01,9,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-09-01,9,betweenness,0.0123870967742
+CP009,Dover Strait,2024-09-01,9,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-09-01,9,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-09-01,9,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-09-01,9,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-09-01,9,betweenness,0.037935483871
+CP002,Panama Canal,2024-09-01,9,betweenness,0.00935483870968
+CP001,Suez Canal,2024-09-01,9,betweenness,0.0401290322581
+CP023,Windward Passage,2024-09-01,9,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-09-01,9,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-09-01,9,betweenness,0.008
+CP024,Mona Passage,2024-10-01,10,betweenness,0.000107388316151
+CP018,Torres Strait,2024-10-01,10,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-10-01,10,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-10-01,10,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-10-01,10,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-10-01,10,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-10-01,10,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-10-01,10,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-10-01,10,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-10-01,10,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-10-01,10,betweenness,0.00529032258065
+CP012,Korea Strait,2024-10-01,10,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-10-01,10,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-10-01,10,betweenness,0.0123870967742
+CP009,Dover Strait,2024-10-01,10,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-10-01,10,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-10-01,10,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-10-01,10,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-10-01,10,betweenness,0.037935483871
+CP002,Panama Canal,2024-10-01,10,betweenness,0.00935483870968
+CP001,Suez Canal,2024-10-01,10,betweenness,0.0401290322581
+CP023,Windward Passage,2024-10-01,10,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-10-01,10,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-10-01,10,betweenness,0.008
+CP024,Mona Passage,2024-11-01,11,betweenness,0.000107388316151
+CP018,Torres Strait,2024-11-01,11,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-11-01,11,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-11-01,11,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-11-01,11,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-11-01,11,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-11-01,11,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-11-01,11,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-11-01,11,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-11-01,11,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-11-01,11,betweenness,0.00529032258065
+CP012,Korea Strait,2024-11-01,11,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-11-01,11,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-11-01,11,betweenness,0.0123870967742
+CP009,Dover Strait,2024-11-01,11,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-11-01,11,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-11-01,11,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-11-01,11,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-11-01,11,betweenness,0.037935483871
+CP002,Panama Canal,2024-11-01,11,betweenness,0.00935483870968
+CP001,Suez Canal,2024-11-01,11,betweenness,0.0401290322581
+CP023,Windward Passage,2024-11-01,11,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-11-01,11,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-11-01,11,betweenness,0.008
+CP024,Mona Passage,2024-12-01,12,betweenness,0.000107388316151
+CP018,Torres Strait,2024-12-01,12,betweenness,0.00150125104254
+CP021,Magellan Strait,2024-12-01,12,betweenness,9.70685303824e-05
+CP014,Luzon Strait,2024-12-01,12,betweenness,0.00522580645161
+CP015,Lombok Strait,2024-12-01,12,betweenness,0.0058064516129
+CP016,Ombai Strait,2024-12-01,12,betweenness,0.00154838709677
+CP022,Yucatan Channel,2024-12-01,12,betweenness,0.00645161290323
+CP019,Sunda Strait,2024-12-01,12,betweenness,0.00270967741935
+CP020,Makassar Strait,2024-12-01,12,betweenness,0.00716129032258
+CP013,Tsugaru Strait,2024-12-01,12,betweenness,0.00329032258065
+CP017,Bohai Strait,2024-12-01,12,betweenness,0.00529032258065
+CP012,Korea Strait,2024-12-01,12,betweenness,0.00851612903226
+CP007,Cape of Good Hope,2024-12-01,12,betweenness,0.0018064516129
+CP010,Oresund Strait,2024-12-01,12,betweenness,0.0123870967742
+CP009,Dover Strait,2024-12-01,12,betweenness,0.0303225806452
+CP008,Gibraltar Strait,2024-12-01,12,betweenness,0.0470967741935
+CP006,Strait of Hormuz,2024-12-01,12,betweenness,0.0112258064516
+CP005,Malacca Strait,2024-12-01,12,betweenness,0.0344516129032
+CP004,Bab el-Mandeb Strait,2024-12-01,12,betweenness,0.037935483871
+CP002,Panama Canal,2024-12-01,12,betweenness,0.00935483870968
+CP001,Suez Canal,2024-12-01,12,betweenness,0.0401290322581
+CP023,Windward Passage,2024-12-01,12,betweenness,0.000387096774194
+CP011,Taiwan Strait,2024-12-01,12,betweenness,0.0370322580645
+CP027,Mindoro Strait,2024-12-01,12,betweenness,0.008
+CP024,Mona Passage,2024-01-01,1,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-01-01,1,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-01-01,1,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-01-01,1,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-01-01,1,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-01-01,1,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-01-01,1,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-01-01,1,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-01-01,1,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-01-01,1,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-01-01,1,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-01-01,1,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-01-01,1,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-01-01,1,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-01-01,1,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-01-01,1,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-01-01,1,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-01-01,1,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-01-01,1,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-01-01,1,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-01-01,1,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-01-01,1,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-01-01,1,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-01-01,1,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-02-01,2,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-02-01,2,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-02-01,2,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-02-01,2,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-02-01,2,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-02-01,2,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-02-01,2,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-02-01,2,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-02-01,2,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-02-01,2,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-02-01,2,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-02-01,2,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-02-01,2,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-02-01,2,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-02-01,2,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-02-01,2,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-02-01,2,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-02-01,2,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-02-01,2,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-02-01,2,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-02-01,2,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-02-01,2,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-02-01,2,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-02-01,2,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-03-01,3,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-03-01,3,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-03-01,3,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-03-01,3,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-03-01,3,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-03-01,3,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-03-01,3,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-03-01,3,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-03-01,3,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-03-01,3,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-03-01,3,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-03-01,3,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-03-01,3,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-03-01,3,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-03-01,3,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-03-01,3,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-03-01,3,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-03-01,3,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-03-01,3,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-03-01,3,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-03-01,3,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-03-01,3,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-03-01,3,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-03-01,3,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-04-01,4,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-04-01,4,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-04-01,4,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-04-01,4,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-04-01,4,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-04-01,4,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-04-01,4,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-04-01,4,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-04-01,4,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-04-01,4,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-04-01,4,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-04-01,4,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-04-01,4,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-04-01,4,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-04-01,4,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-04-01,4,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-04-01,4,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-04-01,4,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-04-01,4,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-04-01,4,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-04-01,4,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-04-01,4,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-04-01,4,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-04-01,4,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-05-01,5,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-05-01,5,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-05-01,5,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-05-01,5,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-05-01,5,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-05-01,5,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-05-01,5,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-05-01,5,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-05-01,5,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-05-01,5,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-05-01,5,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-05-01,5,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-05-01,5,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-05-01,5,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-05-01,5,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-05-01,5,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-05-01,5,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-05-01,5,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-05-01,5,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-05-01,5,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-05-01,5,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-05-01,5,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-05-01,5,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-05-01,5,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-06-01,6,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-06-01,6,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-06-01,6,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-06-01,6,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-06-01,6,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-06-01,6,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-06-01,6,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-06-01,6,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-06-01,6,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-06-01,6,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-06-01,6,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-06-01,6,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-06-01,6,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-06-01,6,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-06-01,6,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-06-01,6,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-06-01,6,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-06-01,6,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-06-01,6,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-06-01,6,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-06-01,6,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-06-01,6,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-06-01,6,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-06-01,6,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-07-01,7,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-07-01,7,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-07-01,7,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-07-01,7,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-07-01,7,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-07-01,7,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-07-01,7,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-07-01,7,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-07-01,7,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-07-01,7,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-07-01,7,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-07-01,7,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-07-01,7,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-07-01,7,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-07-01,7,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-07-01,7,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-07-01,7,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-07-01,7,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-07-01,7,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-07-01,7,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-07-01,7,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-07-01,7,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-07-01,7,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-07-01,7,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-08-01,8,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-08-01,8,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-08-01,8,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-08-01,8,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-08-01,8,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-08-01,8,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-08-01,8,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-08-01,8,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-08-01,8,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-08-01,8,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-08-01,8,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-08-01,8,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-08-01,8,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-08-01,8,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-08-01,8,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-08-01,8,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-08-01,8,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-08-01,8,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-08-01,8,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-08-01,8,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-08-01,8,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-08-01,8,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-08-01,8,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-08-01,8,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-09-01,9,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-09-01,9,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-09-01,9,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-09-01,9,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-09-01,9,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-09-01,9,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-09-01,9,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-09-01,9,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-09-01,9,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-09-01,9,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-09-01,9,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-09-01,9,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-09-01,9,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-09-01,9,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-09-01,9,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-09-01,9,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-09-01,9,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-09-01,9,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-09-01,9,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-09-01,9,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-09-01,9,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-09-01,9,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-09-01,9,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-09-01,9,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-10-01,10,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-10-01,10,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-10-01,10,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-10-01,10,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-10-01,10,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-10-01,10,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-10-01,10,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-10-01,10,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-10-01,10,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-10-01,10,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-10-01,10,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-10-01,10,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-10-01,10,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-10-01,10,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-10-01,10,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-10-01,10,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-10-01,10,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-10-01,10,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-10-01,10,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-10-01,10,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-10-01,10,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-10-01,10,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-10-01,10,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-10-01,10,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-11-01,11,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-11-01,11,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-11-01,11,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-11-01,11,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-11-01,11,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-11-01,11,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-11-01,11,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-11-01,11,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-11-01,11,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-11-01,11,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-11-01,11,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-11-01,11,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-11-01,11,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-11-01,11,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-11-01,11,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-11-01,11,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-11-01,11,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-11-01,11,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-11-01,11,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-11-01,11,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-11-01,11,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-11-01,11,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-11-01,11,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-11-01,11,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-12-01,12,share_monthly_network_flow,0.0019517032384
+CP018,Torres Strait,2024-12-01,12,share_monthly_network_flow,0.00152301180089
+CP021,Magellan Strait,2024-12-01,12,share_monthly_network_flow,0.00161739964285
+CP014,Luzon Strait,2024-12-01,12,share_monthly_network_flow,0.00513923449753
+CP015,Lombok Strait,2024-12-01,12,share_monthly_network_flow,0.0206475335602
+CP016,Ombai Strait,2024-12-01,12,share_monthly_network_flow,0.0105010477249
+CP022,Yucatan Channel,2024-12-01,12,share_monthly_network_flow,0.0180249598883
+CP019,Sunda Strait,2024-12-01,12,share_monthly_network_flow,0.00436320840055
+CP020,Makassar Strait,2024-12-01,12,share_monthly_network_flow,0.0149513845619
+CP013,Tsugaru Strait,2024-12-01,12,share_monthly_network_flow,0.0126329692358
+CP017,Bohai Strait,2024-12-01,12,share_monthly_network_flow,0.014279738177
+CP012,Korea Strait,2024-12-01,12,share_monthly_network_flow,0.0102734898254
+CP007,Cape of Good Hope,2024-12-01,12,share_monthly_network_flow,0.00643260194887
+CP010,Oresund Strait,2024-12-01,12,share_monthly_network_flow,0.00811295215441
+CP009,Dover Strait,2024-12-01,12,share_monthly_network_flow,0.0509856776224
+CP008,Gibraltar Strait,2024-12-01,12,share_monthly_network_flow,0.0386050566436
+CP006,Strait of Hormuz,2024-12-01,12,share_monthly_network_flow,0.0645544002171
+CP005,Malacca Strait,2024-12-01,12,share_monthly_network_flow,0.0463221507442
+CP004,Bab el-Mandeb Strait,2024-12-01,12,share_monthly_network_flow,0.0258589027234
+CP002,Panama Canal,2024-12-01,12,share_monthly_network_flow,0.0180179271628
+CP001,Suez Canal,2024-12-01,12,share_monthly_network_flow,0.0258589027234
+CP023,Windward Passage,2024-12-01,12,share_monthly_network_flow,0.00122369423966
+CP011,Taiwan Strait,2024-12-01,12,share_monthly_network_flow,0.0439404549539
+CP027,Mindoro Strait,2024-12-01,12,share_monthly_network_flow,0.0139789485067
+CP024,Mona Passage,2024-01-01,1,is_articulation_point,1.0
+CP018,Torres Strait,2024-01-01,1,is_articulation_point,0.0
+CP021,Magellan Strait,2024-01-01,1,is_articulation_point,1.0
+CP014,Luzon Strait,2024-01-01,1,is_articulation_point,0.0
+CP015,Lombok Strait,2024-01-01,1,is_articulation_point,1.0
+CP016,Ombai Strait,2024-01-01,1,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-01-01,1,is_articulation_point,1.0
+CP019,Sunda Strait,2024-01-01,1,is_articulation_point,1.0
+CP020,Makassar Strait,2024-01-01,1,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-01-01,1,is_articulation_point,1.0
+CP017,Bohai Strait,2024-01-01,1,is_articulation_point,1.0
+CP012,Korea Strait,2024-01-01,1,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-01-01,1,is_articulation_point,1.0
+CP010,Oresund Strait,2024-01-01,1,is_articulation_point,1.0
+CP009,Dover Strait,2024-01-01,1,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-01-01,1,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-01-01,1,is_articulation_point,1.0
+CP005,Malacca Strait,2024-01-01,1,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-01-01,1,is_articulation_point,1.0
+CP002,Panama Canal,2024-01-01,1,is_articulation_point,1.0
+CP001,Suez Canal,2024-01-01,1,is_articulation_point,1.0
+CP023,Windward Passage,2024-01-01,1,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-01-01,1,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-01-01,1,is_articulation_point,0.0
+CP024,Mona Passage,2024-02-01,2,is_articulation_point,1.0
+CP018,Torres Strait,2024-02-01,2,is_articulation_point,0.0
+CP021,Magellan Strait,2024-02-01,2,is_articulation_point,1.0
+CP014,Luzon Strait,2024-02-01,2,is_articulation_point,0.0
+CP015,Lombok Strait,2024-02-01,2,is_articulation_point,1.0
+CP016,Ombai Strait,2024-02-01,2,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-02-01,2,is_articulation_point,1.0
+CP019,Sunda Strait,2024-02-01,2,is_articulation_point,1.0
+CP020,Makassar Strait,2024-02-01,2,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-02-01,2,is_articulation_point,1.0
+CP017,Bohai Strait,2024-02-01,2,is_articulation_point,1.0
+CP012,Korea Strait,2024-02-01,2,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-02-01,2,is_articulation_point,1.0
+CP010,Oresund Strait,2024-02-01,2,is_articulation_point,1.0
+CP009,Dover Strait,2024-02-01,2,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-02-01,2,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-02-01,2,is_articulation_point,1.0
+CP005,Malacca Strait,2024-02-01,2,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-02-01,2,is_articulation_point,1.0
+CP002,Panama Canal,2024-02-01,2,is_articulation_point,1.0
+CP001,Suez Canal,2024-02-01,2,is_articulation_point,1.0
+CP023,Windward Passage,2024-02-01,2,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-02-01,2,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-02-01,2,is_articulation_point,0.0
+CP024,Mona Passage,2024-03-01,3,is_articulation_point,1.0
+CP018,Torres Strait,2024-03-01,3,is_articulation_point,0.0
+CP021,Magellan Strait,2024-03-01,3,is_articulation_point,1.0
+CP014,Luzon Strait,2024-03-01,3,is_articulation_point,0.0
+CP015,Lombok Strait,2024-03-01,3,is_articulation_point,1.0
+CP016,Ombai Strait,2024-03-01,3,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-03-01,3,is_articulation_point,1.0
+CP019,Sunda Strait,2024-03-01,3,is_articulation_point,1.0
+CP020,Makassar Strait,2024-03-01,3,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-03-01,3,is_articulation_point,1.0
+CP017,Bohai Strait,2024-03-01,3,is_articulation_point,1.0
+CP012,Korea Strait,2024-03-01,3,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-03-01,3,is_articulation_point,1.0
+CP010,Oresund Strait,2024-03-01,3,is_articulation_point,1.0
+CP009,Dover Strait,2024-03-01,3,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-03-01,3,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-03-01,3,is_articulation_point,1.0
+CP005,Malacca Strait,2024-03-01,3,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-03-01,3,is_articulation_point,1.0
+CP002,Panama Canal,2024-03-01,3,is_articulation_point,1.0
+CP001,Suez Canal,2024-03-01,3,is_articulation_point,1.0
+CP023,Windward Passage,2024-03-01,3,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-03-01,3,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-03-01,3,is_articulation_point,0.0
+CP024,Mona Passage,2024-04-01,4,is_articulation_point,1.0
+CP018,Torres Strait,2024-04-01,4,is_articulation_point,0.0
+CP021,Magellan Strait,2024-04-01,4,is_articulation_point,1.0
+CP014,Luzon Strait,2024-04-01,4,is_articulation_point,0.0
+CP015,Lombok Strait,2024-04-01,4,is_articulation_point,1.0
+CP016,Ombai Strait,2024-04-01,4,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-04-01,4,is_articulation_point,1.0
+CP019,Sunda Strait,2024-04-01,4,is_articulation_point,1.0
+CP020,Makassar Strait,2024-04-01,4,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-04-01,4,is_articulation_point,1.0
+CP017,Bohai Strait,2024-04-01,4,is_articulation_point,1.0
+CP012,Korea Strait,2024-04-01,4,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-04-01,4,is_articulation_point,1.0
+CP010,Oresund Strait,2024-04-01,4,is_articulation_point,1.0
+CP009,Dover Strait,2024-04-01,4,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-04-01,4,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-04-01,4,is_articulation_point,1.0
+CP005,Malacca Strait,2024-04-01,4,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-04-01,4,is_articulation_point,1.0
+CP002,Panama Canal,2024-04-01,4,is_articulation_point,1.0
+CP001,Suez Canal,2024-04-01,4,is_articulation_point,1.0
+CP023,Windward Passage,2024-04-01,4,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-04-01,4,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-04-01,4,is_articulation_point,0.0
+CP024,Mona Passage,2024-05-01,5,is_articulation_point,1.0
+CP018,Torres Strait,2024-05-01,5,is_articulation_point,0.0
+CP021,Magellan Strait,2024-05-01,5,is_articulation_point,1.0
+CP014,Luzon Strait,2024-05-01,5,is_articulation_point,0.0
+CP015,Lombok Strait,2024-05-01,5,is_articulation_point,1.0
+CP016,Ombai Strait,2024-05-01,5,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-05-01,5,is_articulation_point,1.0
+CP019,Sunda Strait,2024-05-01,5,is_articulation_point,1.0
+CP020,Makassar Strait,2024-05-01,5,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-05-01,5,is_articulation_point,1.0
+CP017,Bohai Strait,2024-05-01,5,is_articulation_point,1.0
+CP012,Korea Strait,2024-05-01,5,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-05-01,5,is_articulation_point,1.0
+CP010,Oresund Strait,2024-05-01,5,is_articulation_point,1.0
+CP009,Dover Strait,2024-05-01,5,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-05-01,5,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-05-01,5,is_articulation_point,1.0
+CP005,Malacca Strait,2024-05-01,5,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-05-01,5,is_articulation_point,1.0
+CP002,Panama Canal,2024-05-01,5,is_articulation_point,1.0
+CP001,Suez Canal,2024-05-01,5,is_articulation_point,1.0
+CP023,Windward Passage,2024-05-01,5,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-05-01,5,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-05-01,5,is_articulation_point,0.0
+CP024,Mona Passage,2024-06-01,6,is_articulation_point,1.0
+CP018,Torres Strait,2024-06-01,6,is_articulation_point,0.0
+CP021,Magellan Strait,2024-06-01,6,is_articulation_point,1.0
+CP014,Luzon Strait,2024-06-01,6,is_articulation_point,0.0
+CP015,Lombok Strait,2024-06-01,6,is_articulation_point,1.0
+CP016,Ombai Strait,2024-06-01,6,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-06-01,6,is_articulation_point,1.0
+CP019,Sunda Strait,2024-06-01,6,is_articulation_point,1.0
+CP020,Makassar Strait,2024-06-01,6,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-06-01,6,is_articulation_point,1.0
+CP017,Bohai Strait,2024-06-01,6,is_articulation_point,1.0
+CP012,Korea Strait,2024-06-01,6,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-06-01,6,is_articulation_point,1.0
+CP010,Oresund Strait,2024-06-01,6,is_articulation_point,1.0
+CP009,Dover Strait,2024-06-01,6,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-06-01,6,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-06-01,6,is_articulation_point,1.0
+CP005,Malacca Strait,2024-06-01,6,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-06-01,6,is_articulation_point,1.0
+CP002,Panama Canal,2024-06-01,6,is_articulation_point,1.0
+CP001,Suez Canal,2024-06-01,6,is_articulation_point,1.0
+CP023,Windward Passage,2024-06-01,6,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-06-01,6,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-06-01,6,is_articulation_point,0.0
+CP024,Mona Passage,2024-07-01,7,is_articulation_point,1.0
+CP018,Torres Strait,2024-07-01,7,is_articulation_point,0.0
+CP021,Magellan Strait,2024-07-01,7,is_articulation_point,1.0
+CP014,Luzon Strait,2024-07-01,7,is_articulation_point,0.0
+CP015,Lombok Strait,2024-07-01,7,is_articulation_point,1.0
+CP016,Ombai Strait,2024-07-01,7,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-07-01,7,is_articulation_point,1.0
+CP019,Sunda Strait,2024-07-01,7,is_articulation_point,1.0
+CP020,Makassar Strait,2024-07-01,7,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-07-01,7,is_articulation_point,1.0
+CP017,Bohai Strait,2024-07-01,7,is_articulation_point,1.0
+CP012,Korea Strait,2024-07-01,7,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-07-01,7,is_articulation_point,1.0
+CP010,Oresund Strait,2024-07-01,7,is_articulation_point,1.0
+CP009,Dover Strait,2024-07-01,7,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-07-01,7,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-07-01,7,is_articulation_point,1.0
+CP005,Malacca Strait,2024-07-01,7,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-07-01,7,is_articulation_point,1.0
+CP002,Panama Canal,2024-07-01,7,is_articulation_point,1.0
+CP001,Suez Canal,2024-07-01,7,is_articulation_point,1.0
+CP023,Windward Passage,2024-07-01,7,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-07-01,7,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-07-01,7,is_articulation_point,0.0
+CP024,Mona Passage,2024-08-01,8,is_articulation_point,1.0
+CP018,Torres Strait,2024-08-01,8,is_articulation_point,0.0
+CP021,Magellan Strait,2024-08-01,8,is_articulation_point,1.0
+CP014,Luzon Strait,2024-08-01,8,is_articulation_point,0.0
+CP015,Lombok Strait,2024-08-01,8,is_articulation_point,1.0
+CP016,Ombai Strait,2024-08-01,8,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-08-01,8,is_articulation_point,1.0
+CP019,Sunda Strait,2024-08-01,8,is_articulation_point,1.0
+CP020,Makassar Strait,2024-08-01,8,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-08-01,8,is_articulation_point,1.0
+CP017,Bohai Strait,2024-08-01,8,is_articulation_point,1.0
+CP012,Korea Strait,2024-08-01,8,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-08-01,8,is_articulation_point,1.0
+CP010,Oresund Strait,2024-08-01,8,is_articulation_point,1.0
+CP009,Dover Strait,2024-08-01,8,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-08-01,8,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-08-01,8,is_articulation_point,1.0
+CP005,Malacca Strait,2024-08-01,8,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-08-01,8,is_articulation_point,1.0
+CP002,Panama Canal,2024-08-01,8,is_articulation_point,1.0
+CP001,Suez Canal,2024-08-01,8,is_articulation_point,1.0
+CP023,Windward Passage,2024-08-01,8,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-08-01,8,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-08-01,8,is_articulation_point,0.0
+CP024,Mona Passage,2024-09-01,9,is_articulation_point,1.0
+CP018,Torres Strait,2024-09-01,9,is_articulation_point,0.0
+CP021,Magellan Strait,2024-09-01,9,is_articulation_point,1.0
+CP014,Luzon Strait,2024-09-01,9,is_articulation_point,0.0
+CP015,Lombok Strait,2024-09-01,9,is_articulation_point,1.0
+CP016,Ombai Strait,2024-09-01,9,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-09-01,9,is_articulation_point,1.0
+CP019,Sunda Strait,2024-09-01,9,is_articulation_point,1.0
+CP020,Makassar Strait,2024-09-01,9,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-09-01,9,is_articulation_point,1.0
+CP017,Bohai Strait,2024-09-01,9,is_articulation_point,1.0
+CP012,Korea Strait,2024-09-01,9,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-09-01,9,is_articulation_point,1.0
+CP010,Oresund Strait,2024-09-01,9,is_articulation_point,1.0
+CP009,Dover Strait,2024-09-01,9,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-09-01,9,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-09-01,9,is_articulation_point,1.0
+CP005,Malacca Strait,2024-09-01,9,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-09-01,9,is_articulation_point,1.0
+CP002,Panama Canal,2024-09-01,9,is_articulation_point,1.0
+CP001,Suez Canal,2024-09-01,9,is_articulation_point,1.0
+CP023,Windward Passage,2024-09-01,9,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-09-01,9,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-09-01,9,is_articulation_point,0.0
+CP024,Mona Passage,2024-10-01,10,is_articulation_point,1.0
+CP018,Torres Strait,2024-10-01,10,is_articulation_point,0.0
+CP021,Magellan Strait,2024-10-01,10,is_articulation_point,1.0
+CP014,Luzon Strait,2024-10-01,10,is_articulation_point,0.0
+CP015,Lombok Strait,2024-10-01,10,is_articulation_point,1.0
+CP016,Ombai Strait,2024-10-01,10,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-10-01,10,is_articulation_point,1.0
+CP019,Sunda Strait,2024-10-01,10,is_articulation_point,1.0
+CP020,Makassar Strait,2024-10-01,10,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-10-01,10,is_articulation_point,1.0
+CP017,Bohai Strait,2024-10-01,10,is_articulation_point,1.0
+CP012,Korea Strait,2024-10-01,10,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-10-01,10,is_articulation_point,1.0
+CP010,Oresund Strait,2024-10-01,10,is_articulation_point,1.0
+CP009,Dover Strait,2024-10-01,10,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-10-01,10,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-10-01,10,is_articulation_point,1.0
+CP005,Malacca Strait,2024-10-01,10,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-10-01,10,is_articulation_point,1.0
+CP002,Panama Canal,2024-10-01,10,is_articulation_point,1.0
+CP001,Suez Canal,2024-10-01,10,is_articulation_point,1.0
+CP023,Windward Passage,2024-10-01,10,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-10-01,10,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-10-01,10,is_articulation_point,0.0
+CP024,Mona Passage,2024-11-01,11,is_articulation_point,1.0
+CP018,Torres Strait,2024-11-01,11,is_articulation_point,0.0
+CP021,Magellan Strait,2024-11-01,11,is_articulation_point,1.0
+CP014,Luzon Strait,2024-11-01,11,is_articulation_point,0.0
+CP015,Lombok Strait,2024-11-01,11,is_articulation_point,1.0
+CP016,Ombai Strait,2024-11-01,11,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-11-01,11,is_articulation_point,1.0
+CP019,Sunda Strait,2024-11-01,11,is_articulation_point,1.0
+CP020,Makassar Strait,2024-11-01,11,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-11-01,11,is_articulation_point,1.0
+CP017,Bohai Strait,2024-11-01,11,is_articulation_point,1.0
+CP012,Korea Strait,2024-11-01,11,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-11-01,11,is_articulation_point,1.0
+CP010,Oresund Strait,2024-11-01,11,is_articulation_point,1.0
+CP009,Dover Strait,2024-11-01,11,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-11-01,11,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-11-01,11,is_articulation_point,1.0
+CP005,Malacca Strait,2024-11-01,11,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-11-01,11,is_articulation_point,1.0
+CP002,Panama Canal,2024-11-01,11,is_articulation_point,1.0
+CP001,Suez Canal,2024-11-01,11,is_articulation_point,1.0
+CP023,Windward Passage,2024-11-01,11,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-11-01,11,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-11-01,11,is_articulation_point,0.0
+CP024,Mona Passage,2024-12-01,12,is_articulation_point,1.0
+CP018,Torres Strait,2024-12-01,12,is_articulation_point,0.0
+CP021,Magellan Strait,2024-12-01,12,is_articulation_point,1.0
+CP014,Luzon Strait,2024-12-01,12,is_articulation_point,0.0
+CP015,Lombok Strait,2024-12-01,12,is_articulation_point,1.0
+CP016,Ombai Strait,2024-12-01,12,is_articulation_point,1.0
+CP022,Yucatan Channel,2024-12-01,12,is_articulation_point,1.0
+CP019,Sunda Strait,2024-12-01,12,is_articulation_point,1.0
+CP020,Makassar Strait,2024-12-01,12,is_articulation_point,1.0
+CP013,Tsugaru Strait,2024-12-01,12,is_articulation_point,1.0
+CP017,Bohai Strait,2024-12-01,12,is_articulation_point,1.0
+CP012,Korea Strait,2024-12-01,12,is_articulation_point,1.0
+CP007,Cape of Good Hope,2024-12-01,12,is_articulation_point,1.0
+CP010,Oresund Strait,2024-12-01,12,is_articulation_point,1.0
+CP009,Dover Strait,2024-12-01,12,is_articulation_point,1.0
+CP008,Gibraltar Strait,2024-12-01,12,is_articulation_point,1.0
+CP006,Strait of Hormuz,2024-12-01,12,is_articulation_point,1.0
+CP005,Malacca Strait,2024-12-01,12,is_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-12-01,12,is_articulation_point,1.0
+CP002,Panama Canal,2024-12-01,12,is_articulation_point,1.0
+CP001,Suez Canal,2024-12-01,12,is_articulation_point,1.0
+CP023,Windward Passage,2024-12-01,12,is_articulation_point,0.0
+CP011,Taiwan Strait,2024-12-01,12,is_articulation_point,1.0
+CP027,Mindoro Strait,2024-12-01,12,is_articulation_point,0.0
+CP024,Mona Passage,2024-01-01,1,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-01-01,1,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-01-01,1,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-01-01,1,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-01-01,1,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-01-01,1,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-01-01,1,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-01-01,1,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-01-01,1,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-02-01,2,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-02-01,2,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-02-01,2,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-02-01,2,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-02-01,2,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-02-01,2,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-02-01,2,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-02-01,2,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-02-01,2,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-03-01,3,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-03-01,3,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-03-01,3,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-03-01,3,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-03-01,3,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-03-01,3,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-03-01,3,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-03-01,3,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-03-01,3,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-04-01,4,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-04-01,4,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-04-01,4,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-04-01,4,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-04-01,4,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-04-01,4,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-04-01,4,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-04-01,4,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-04-01,4,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-05-01,5,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-05-01,5,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-05-01,5,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-05-01,5,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-05-01,5,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-05-01,5,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-05-01,5,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-05-01,5,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-05-01,5,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-06-01,6,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-06-01,6,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-06-01,6,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-06-01,6,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-06-01,6,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-06-01,6,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-06-01,6,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-06-01,6,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-06-01,6,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-07-01,7,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-07-01,7,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-07-01,7,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-07-01,7,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-07-01,7,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-07-01,7,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-07-01,7,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-07-01,7,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-07-01,7,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-08-01,8,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-08-01,8,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-08-01,8,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-08-01,8,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-08-01,8,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-08-01,8,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-08-01,8,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-08-01,8,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-08-01,8,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-09-01,9,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-09-01,9,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-09-01,9,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-09-01,9,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-09-01,9,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-09-01,9,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-09-01,9,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-09-01,9,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-09-01,9,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-10-01,10,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-10-01,10,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-10-01,10,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-10-01,10,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-10-01,10,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-10-01,10,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-10-01,10,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-10-01,10,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-10-01,10,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-11-01,11,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-11-01,11,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-11-01,11,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-11-01,11,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-11-01,11,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-11-01,11,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-11-01,11,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-11-01,11,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-11-01,11,connected_to_articulation_point,1.0
+CP024,Mona Passage,2024-12-01,12,connected_to_articulation_point,1.0
+CP018,Torres Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP021,Magellan Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP014,Luzon Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP015,Lombok Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP016,Ombai Strait,2024-12-01,12,connected_to_articulation_point,0.0
+CP022,Yucatan Channel,2024-12-01,12,connected_to_articulation_point,1.0
+CP019,Sunda Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP020,Makassar Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP013,Tsugaru Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP017,Bohai Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP012,Korea Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP007,Cape of Good Hope,2024-12-01,12,connected_to_articulation_point,1.0
+CP010,Oresund Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP009,Dover Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP008,Gibraltar Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP006,Strait of Hormuz,2024-12-01,12,connected_to_articulation_point,1.0
+CP005,Malacca Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP004,Bab el-Mandeb Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP002,Panama Canal,2024-12-01,12,connected_to_articulation_point,1.0
+CP001,Suez Canal,2024-12-01,12,connected_to_articulation_point,1.0
+CP023,Windward Passage,2024-12-01,12,connected_to_articulation_point,1.0
+CP011,Taiwan Strait,2024-12-01,12,connected_to_articulation_point,1.0
+CP027,Mindoro Strait,2024-12-01,12,connected_to_articulation_point,1.0

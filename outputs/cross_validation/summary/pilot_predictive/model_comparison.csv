@@ -1,2 +1,0 @@
-node_type,model,folds,elpd,delta_vs_baseline,paired_se,max_quadrature_error,sampling_seconds,predictive_seconds
-chokepoint,baseline,1,475.19268192652544,0.0,,6.890909634080742,104.01808770000935,0.5100537000107579

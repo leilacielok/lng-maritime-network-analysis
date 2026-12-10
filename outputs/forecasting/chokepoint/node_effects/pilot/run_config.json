@@ -1,0 +1,34 @@
+{
+  "kind": "chokepoint",
+  "model": "node_effects",
+  "origin": "2023-12-01",
+  "horizon": 12,
+  "age_per_month": 0.08333333333333333,
+  "settings": {
+    "chains": 2,
+    "cores": 1,
+    "tune": 100,
+    "draws": 100,
+    "seed": 123,
+    "target_accept": 0.95,
+    "prior_profile": "original",
+    "precision_prior_sd": 0.7,
+    "node_sd_prior": 1.0,
+    "predictive_draws_per_chain": 100
+  },
+  "input_sha256": "a46965c889a8892eb1b8a5c9f9453931effd00a98a364e4496ca28b30d6bcd21",
+  "code": {
+    "ar1.py": "7d55d1405ec4fe5bfdae3392fa3ac9db14fd7dd180052cf76d1e8c5e3736e554",
+    "baseline.py": "f6b758b16541dab8cc28b4f03dbd2ed9832c406a66cc4262b2713d6736492eb7",
+    "common.py": "a1b4758c3296c232a9c9ad1bad0d012f6b8df34b9bd1cb60b251f6b25769d938",
+    "diagnostics.py": "734dd28d9624822fa46278c5b73928e13827b8fab60007fac32d2d059707564e",
+    "estimation.py": "11f81f3e93a78af89acf3b32adf3c730c3167cd34b4647b671347918bbfcc1b7",
+    "forecasting.py": "cc1d3e750ec0aec25a3ee4570f0f937ea59bf4175a81cd33d61b38928d418d91",
+    "forecast_metrics.py": "9a1447dabd10b684987bd6efdc2667c088482e140b42702fc043163b9cb2d558",
+    "forecast_panel.py": "73b25fcb40321ccf4bc59217cd9cf88cc7cb9df1abffbb77b1964dad28355e42",
+    "forecast_predictive.py": "e7828c7e9d4270c4f414b97fccff600addefaab42b297c30c843d3a0a0d9c3ec",
+    "low_ram.py": "2a0fe21b67980f34b8e4f5778011e63aeaaabfd19667c6ddc053c7a27bfd6f2c",
+    "node_effects.py": "a41834e26b334a64e1033ac8a14c938c8c62dabf72a6a5bd6346efaee5003eec",
+    "review.py": "92bf461d39ef5fcc0d9400b6c6effa4348bf262bd65d729db86bded06c90eee6"
+  }
+}

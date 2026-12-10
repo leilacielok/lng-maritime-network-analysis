@@ -1,0 +1,2 @@
+divergences,max_rhat,min_ess_bulk,min_ess_tail,global_max_rhat,global_min_ess_bulk,global_min_ess_tail,local_max_rhat,local_min_ess_bulk,local_min_ess_tail
+0,1.02,99.0,168.0,1.0220510436725105,98.81657522814552,167.93508134522207,1.020682962212766,108.06723760492525,207.39568005150454

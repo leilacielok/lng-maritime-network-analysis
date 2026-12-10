@@ -1,0 +1,6 @@
+node_type,model,response,n,mae,rmse,crps,brier
+chokepoint,historical_mean,betweenness,223,0.0081078397063616,0.01236667686400869,,
+chokepoint,historical_mean,connected_to_articulation_point,223,0.15001893652785744,0.30299130791523743,0.09180373267218622,0.09180373267218622
+chokepoint,historical_mean,is_articulation_point,223,0.2855353701837816,0.3959043414168825,0.15674024755273547,0.15674024755273547
+chokepoint,historical_mean,pagerank,223,0.0047999048298441385,0.006285233391801468,,
+chokepoint,historical_mean,share_monthly_network_flow,223,0.007330427847847319,0.009880690131322587,,

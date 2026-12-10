@@ -67,7 +67,7 @@ def apply_standardization(frame, scaling):
 
     return values
 
-def prepare_panel(path, kind):
+def prepare_panel(path, kind, start=None, end=None, scale=True):
     spec = SPECS[kind]
     frame = pd.read_csv(path, dtype={spec["id"]: "string"})
     needed = [spec["id"], "node_name", "period_month", "active",
@@ -100,6 +100,10 @@ def prepare_panel(path, kind):
         raise ValueError("lag_available disagrees with calendar-month availability")
     if not ordered.loc[expected, "activity_lag1"].eq(previous_active[expected]).all():
         raise ValueError("activity_lag1 disagrees with previous calendar activity")
+    if start is not None:
+        frame = frame.loc[frame.period_month >= pd.Timestamp(start)].copy()
+    if end is not None:
+        frame = frame.loc[frame.period_month <= pd.Timestamp(end)].copy()
     audit = {"panel_rows": len(frame), "panel_nodes": frame[spec["id"]].nunique()}
     selected = frame.loc[frame["active"].eq(1)].copy()
     audit["excluded_inactive_current"] = len(frame) - len(selected)
@@ -132,6 +136,8 @@ def prepare_panel(path, kind):
         raise ValueError("Structural responses must be binary")
     if not selected[spec["continuous"]].ge(0).all().all() or not selected[spec["continuous"]].le(1).all().all():
         raise ValueError("Continuous responses must lie in [0, 1]")
+    if not scale:
+        return {"frame": selected, "audit": audit}
     if selected[spec["binary"]].nunique().lt(2).any():
         raise ValueError("A binary response is constant in the estimation sample")
     # Center/scale numeric covariates; keep role dummy on its 0/1 scale.
@@ -147,124 +153,6 @@ def prepare_panel(path, kind):
     return {"frame": selected, "x": x, "yc": yc,
             "yb": selected[spec["binary"]].to_numpy(dtype=int),
             "x_scaling": x_scaling, "y_scaling": y_scaling, "audit": audit}
-
-def prepare_cv_fold(data, kind, held_out_node):
-    """Prepare a leave-one-node-out cross-validation fold.
-
-    Scaling parameters are estimated exclusively on the
-    training sample and applied to the held-out node.
-    Original observation indices are retained for warm-start
-    initialization.
-    """
-    spec = SPECS[kind]
-    id_col = spec["id"]
-    frame = data["frame"]
-
-    # Identify training and test observations.
-    held_out_nodes = ([str(held_out_node)] if isinstance(held_out_node, str)
-                      else [str(n) for n in held_out_node])
-    if not held_out_nodes or not set(held_out_nodes).issubset(set(frame[id_col].astype(str))):
-        raise ValueError("Invalid held-out node IDs")
-    test_mask = frame[id_col].astype(str).isin(held_out_nodes)
-
-    train_indices = np.flatnonzero(~test_mask.to_numpy())
-    test_indices = np.flatnonzero(test_mask.to_numpy())
-
-    train_frame = (
-        frame.iloc[train_indices]
-        .copy()
-        .reset_index(drop=True)
-    )
-
-    test_frame = (
-        frame.iloc[test_indices]
-        .copy()
-        .reset_index(drop=True)
-    )
-
-    # Validate the split.
-    if train_frame.empty or test_frame.empty:
-        raise ValueError(f"Invalid CV split for node {held_out_node}")
-
-    if train_frame[spec["binary"]].nunique().lt(2).any():
-        raise ValueError("Constant binary response in training sample")
-
-    # Standardize covariates using training statistics only.
-    x_train, x_scaling = standardize(
-        train_frame[spec["predictors"]]
-    )
-
-    x_test = apply_standardization(
-        test_frame[spec["predictors"]],
-        x_scaling,
-    )
-
-    # Keep the terminal exporter dummy on its original scale.
-    if kind == "terminal":
-        x_train = np.column_stack([
-            x_train,
-            train_frame["exporter_lag1"].to_numpy(),
-        ])
-
-        x_test = np.column_stack([
-            x_test,
-            test_frame["exporter_lag1"].to_numpy(),
-        ])
-
-        x_scaling.loc["exporter_lag1"] = [0.0, 1.0]
-
-    # Standardize continuous responses for compatibility
-    # with the existing data preparation structure.
-    yc_train, y_scaling = standardize(
-        train_frame[spec["continuous"]]
-    )
-
-    yc_test = apply_standardization(
-        test_frame[spec["continuous"]],
-        y_scaling,
-    )
-
-    def make_dataset(subframe, x, yc, indices, split):
-        audit = dict(data["audit"])
-
-        audit.update({
-            "cv_method": "leave_one_node_out",
-            "cv_split": split,
-            "held_out_node": held_out_nodes[0] if len(held_out_nodes) == 1 else None,
-            "held_out_nodes": held_out_nodes,
-            "cv_method": "leave_one_node_out" if len(held_out_nodes) == 1 else "grouped_kfold",
-            "estimation_rows": len(subframe),
-            "estimation_nodes": subframe[id_col].nunique(),
-        })
-
-        return {
-            "frame": subframe,
-            "x": x,
-            "yc": yc,
-            "yb": subframe[spec["binary"]].to_numpy(dtype=int),
-            "x_scaling": x_scaling.copy(),
-            "y_scaling": y_scaling.copy(),
-            "original_indices": indices,
-            "audit": audit,
-        }
-
-    train = make_dataset(
-        train_frame,
-        x_train,
-        yc_train,
-        train_indices,
-        "train",
-    )
-
-    test = make_dataset(
-        test_frame,
-        x_test,
-        yc_test,
-        test_indices,
-        "test",
-    )
-
-    return train, test
 
 def one_inflated_beta_logp(value, alpha, beta, boundary_logit, inflated):
     """Mixed measure: Lebesgue density on (0,1), point probability at one.

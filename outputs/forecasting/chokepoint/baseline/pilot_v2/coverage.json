@@ -1,0 +1,7 @@
+{
+  "train_rows": 940,
+  "forecast_node_months": 288,
+  "eligible_test_rows": 223,
+  "scored_node_months": 223,
+  "excluded_unseen_node_months": 0
+}
