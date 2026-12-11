@@ -2736,9 +2736,7 @@ to improve computational efficiency \citep{papaspiliopoulos2007general}.
 \subsection{Rank-two specification}
 \label{subsec_rank_two_model}
 
-The rank-two specification extends the baseline model by introducing a second latent factor, allowing the dependence structure among the observed responses to be represented in a two-dimensional latent space. This extension is motivated by the limitations of the rank-one specification, particularly its restricted ability to reproduce certain patterns of association among network criticality indicators.
-
-For each node \(i\) and month \(t\), the scalar latent factor is replaced by a two-dimensional vector
+The rank-two specification extends the baseline model by introducing a second latent factor, allowing the dependence structure among the observed responses to be represented in a two-dimensional latent space. For each node \(i\) and month \(t\), the scalar latent factor is replaced by the vector
 
 \[
 \mathbf f_{i,t}
@@ -2748,7 +2746,6 @@ f_{i,t,1}\\
 f_{i,t,2}
 \end{pmatrix}.
 \]
-
 The conditional distribution of the latent factors is specified as
 
 \begin{equation}
@@ -2760,13 +2757,15 @@ The conditional distribution of the latent factors is specified as
 \mathbf I_2
 \right),
 \end{equation}
-where \(\mathbf B\in\mathbb R^{q\times 2}\) is the matrix of factor-regression coefficients and \(\mathbf I_2\) denotes the two-dimensional identity matrix. 
-Each element of \(\mathbf B\) is assigned the same Gaussian prior used for the regression coefficients in the baseline model
-$B_{kh}\sim\mathcal N(0,0.5^2)$, with $h=1,2$.
+where \(\mathbf B\in\mathbb R^{q\times 2}\) is the matrix of factor-regression coefficients and \(\mathbf I_2\) denotes the two-dimensional identity matrix. This specification assumes independent, unit-variance Gaussian residuals across the two latent dimensions, conditional on the observed covariates and regression coefficients. The elements of \(\mathbf B\) are assigned independent Gaussian priors, consistent with the baseline specification,
 
-The two latent dimensions therefore have independent unit-variance Gaussian residuals, conditional on the observed covariates and regression coefficients.
+\[
+B_{kh}\sim\mathcal N(0,0.5^2),
+\qquad k=1,\ldots,q,\quad h=1,2.
+\]
 
-The observation models retain the likelihood families introduced in Section~\ref{subsec:simple_factor_specification}. The main modification concerns the linear predictors, in which the scalar product between a response-specific loading and the latent factor is replaced by the inner product between two-dimensional vectors.
+The conditional distributions of the observed responses retain the same likelihood families as in the baseline specification introduced in Section~\ref{subsec:simple_factor_specification}. 
+The extension to two latent dimensions is accommodated through the linear predictors, in which the product of a scalar loading and a scalar latent factor is replaced by the inner product of the corresponding two-dimensional vectors.
 For each continuous response \(j\), the conditional mean of the interior Beta component is given by
 
 \[
@@ -2783,8 +2782,7 @@ where \(\boldsymbol\lambda_j\in\mathbb R^2\) contains the two factor loadings as
 a_k+
 \boldsymbol\ell_k^\top\mathbf f_{i,t},
 \]
-where \(\boldsymbol\ell_k\in\mathbb R^2\) denotes the corresponding loading vector.
-The probabilities associated with the boundary components of the inflated Beta distributions are extended analogously, with a separate two-dimensional loading vector for each boundary response.
+where \(\boldsymbol\ell_k\in\mathbb R^2\) denotes the corresponding loading vector. The linear predictors governing the boundary probabilities of the inflated Beta distributions are extended analogously, with a separate two-dimensional loading vector for each boundary component.
 
 To address the rotational indeterminacy associated with multiple latent factors, a lower-triangular structure with positive diagonal elements is imposed on the loading matrix of the continuous responses, following the identification approach discussed by \textcite{gewekezhou1996}. Specifically, the loading matrix is defined as
 
@@ -2799,11 +2797,9 @@ To address the rotational indeterminacy associated with multiple latent factors,
 \lambda_{11}>0,\quad\lambda_{22}>0.
 \end{equation}
 Under this parameterisation, PageRank, which is the first continuous response for both terminals and chokepoints, loads only on the first latent factor. The second continuous response, corresponding to HHI for terminals and betweenness for chokepoints, is allowed to load on both factors, with a positive loading on the second dimension. The third continuous response is allowed to load freely on both factors.
-
 The positive diagonal elements are assigned half-normal priors, $\lambda_{11},\lambda_{22}
 \sim\operatorname{HalfNormal}(1)$, while the remaining unrestricted continuous-response loadings follow independent Gaussian priors,
 $\lambda_{21},\lambda_{31},\lambda_{32}\sim\mathcal N(0,1)$.
-
 The triangular restrictions apply only to the loading matrix of the continuous responses; the loadings associated with binary responses and the boundary components of the inflated Beta distributions remain unrestricted and follow the corresponding independent Gaussian priors specified for the rank-one model.
 
 The joint distribution of the rank-two model retains the conditional-independence structure of the baseline rank-one specification. Let \(\mathbf F=\{\mathbf f_n\}_{n=1}^{N}\) denote the collection of two-dimensional latent factors, and let \(\boldsymbol\theta\) contain the factor-regression coefficients, response-specific loadings, intercepts, and precision parameters. The joint distribution can be expressed as
@@ -7530,7 +7526,6 @@ p(\mathbf{B}\mid\mathrm{rest})
 Here, $\operatorname{tr}(\cdot)$ denotes the matrix
 trace, defined as the sum of the diagonal elements
 of a square matrix.
-
 Expanding the quadratic term,
 
 \begin{equation*}
@@ -7547,7 +7542,6 @@ Expanding the quadratic term,
 (\mathbf{B}^{\mathsf T}
 \mathbf{X}^{\mathsf T}\mathbf{X}\mathbf{B}).
 \end{equation*}
-
 The first term does not depend on $\mathbf{B}$
 and can be absorbed into the normalising
 constant. The resulting kernel is
@@ -7589,23 +7583,31 @@ Since $\mathbf{V}_{B}^{-1}\mathbf{M}_{B}=
 
 \begin{equation*}
 \operatorname{tr}
+\left(
 \mathbf{B}^{\mathsf T}
 \mathbf{V}_{B}^{-1}\mathbf{B}
+\right)
 -
 2\operatorname{tr}
+\left(
 \mathbf{B}^{\mathsf T}
-\mathbf{V}_{B}^{-1}\mathbf{M}_{B}=
+\mathbf{V}_{B}^{-1}\mathbf{M}_{B}
+\right)
+=
 \operatorname{tr}
+\left[
 (\mathbf{B}-\mathbf{M}_{B})^{\mathsf T}
 \mathbf{V}_{B}^{-1}
-(\mathbf{B}-\mathbf{M}_{B})-
+(\mathbf{B}-\mathbf{M}_{B})
+\right]
+-
 \operatorname{tr}
+\left(
 \mathbf{M}_{B}^{\mathsf T}
-\mathbf{V}_{B}^{-1}\mathbf{M}_{B}.
+\mathbf{V}_{B}^{-1}\mathbf{M}_{B}
+\right).
 \end{equation*}
-
-The final term is constant with respect to
-$\mathbf{B}$. Therefore,
+The final term is constant with respect to $\mathbf{B}$. Therefore,
 
 \begin{equation*}
 p(\mathbf{B}\mid\mathrm{rest})
@@ -7705,14 +7707,14 @@ L_n(\mathbf{f}_n)
 The response likelihood retains the Beta,
 inflated Beta, and Bernoulli components
 specified for the corresponding terminal
-and chokepoint models. Their linear predictors
+and chokepoint models, but their linear predictors
 now depend on the inner product between
 two-dimensional loading and factor vectors.
 Because the response likelihood contains
 non-Gaussian components linked to the
 latent factors through logistic transformations,
 the resulting conditional distribution
-is not generally conjugate.
+is not conjugate.
 
 \subsection{Factor loadings under triangular identification}
 \label{app:rank_two_loading_conditional}
@@ -7761,7 +7763,11 @@ interior Beta component and, where applicable,
 the corresponding boundary probability.
 The latter has a separate loading vector,
 which is not subject to the triangular
-restrictions.
+restrictions. Consequently, the terms associated
+with the boundary probabilities are constant
+with respect to the interior loading vector
+and can be absorbed into the normalising
+constant of its full conditional distribution.
 
 \subsubsection*{First continuous response: PageRank}
 
@@ -7777,7 +7783,6 @@ The loading vector for PageRank is
 \qquad
 \lambda_{11}\sim\operatorname{HalfNormal}(1).
 \end{equation*}
-
 The second loading is fixed at zero
 and is therefore not a free parameter.
 The full conditional kernel of the
@@ -7797,7 +7802,7 @@ Under this restriction, the PageRank
 linear predictor depends directly
 only on the first latent factor.
 
-\subsubsection*{Second continuous response: Dependence}
+\subsubsection*{Second continuous response: HHI and Betweenness}
 
 For the second continuous response,
 the loading vector is
@@ -7832,11 +7837,7 @@ L_{c,2}(\lambda_{21},\lambda_{22})
 \mathbb{I}(\lambda_{22}>0).
 \end{equation*}
 
-The positive constraint on
-$\lambda_{22}$ fixes the orientation
-of the second latent dimension.
-
-\subsubsection*{Third continuous response: HHI}
+\subsubsection*{Third continuous response: Dependence and Flow share}
 
 For the third continuous response,
 both factor loadings remain unrestricted:
