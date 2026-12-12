@@ -37,7 +37,7 @@ def aggregate(path, kind):
     return a
 
 
-def labels(ax, a, selected):
+def labels(ax, a, selected, kind):
     # Greedy placement in display coordinates, avoiding points and prior labels.
     fig = ax.figure
     fig.canvas.draw()
@@ -45,17 +45,80 @@ def labels(ax, a, selected):
     points = ax.transData.transform(a[['factor_1', 'factor_2']].to_numpy())
     occupied = []
     from matplotlib.transforms import Bbox
+    # Manual label offsets for selected chokepoints (in points).
+    if kind =='chokepoint':
+        manual_offsets = {
+            'Korea Strait': (20, 4),
+            'Mindoro Strait': (10, -20),
+            'Bohai Strait': (-12, -12),
+            'Luzon Strait': (-2, 6),
+            'Oresund Strait': (2, 12),
+            'Sunda Strait': (-2, 8),
+            'Taiwan Strait': (-2, -8),
+            'Bab el-Mandeb Strait': (5, 4),}
+    else:
+        manual_offsets = {
+            'Philippines': (-20, +8),
+            'Hakodate': (15, -14),
+            'Le Havre FSRU': (-20, -10),
+            'Cameroon FLNG Terminal': (-15, -20),
+            'Sakhalin II': (10, -1),
+            'Punta Europa': (10, -10)}
+    # Place manually positioned labels first.
+    selected = selected.copy()
+    selected['_manual'] = (
+        selected['node_name']
+        .str.replace(' LNG Terminal', '', regex=False)
+        .str.replace(' LNG terminal', '', regex=False)
+        .isin(manual_offsets)
+    )
+    selected = selected.sort_values('_manual', ascending=False, kind='stable')
+
     for _, r in selected.iterrows():
         name = r.node_name.replace(' LNG Terminal', '').replace(' LNG terminal', '')
         xy = (r.factor_1, r.factor_2)
+
+        # Manual placement for selected chokepoints.
+        if name in manual_offsets:
+            dx, dy = manual_offsets[name]
+            ha = 'left' if dx > 1 else 'right' if dx < -1 else 'center'
+
+            ann = ax.annotate(
+                name,
+                xy,
+                xytext=(dx, dy),
+                textcoords='offset points',
+                ha=ha,
+                va='center',
+                fontsize=8,
+                color='#263238',
+                zorder=5,
+                arrowprops=dict(
+                    arrowstyle='-',
+                    color='#777777',
+                    lw=0.5,
+                    alpha=0.4,
+                    shrinkA=2,
+                    shrinkB=4
+                ) if kind == 'terminal' or np.hypot(dx, dy) > 15 or name == 'Oresund Strait' else None
+            )
+
+            occupied.append(
+                ann.get_window_extent(renderer).expanded(1.05, 1.18)
+            )
+
+            continue
+
         best = None
-        for radius in (9, 18, 30, 45, 65, 90, 120):
+        radii = ((18, 28, 40, 55, 75, 100, 130, 160) if kind == 'terminal'
+            else (9, 18, 30, 45, 65, 90, 120))
+        for radius in radii:
             for angle in (0, 45, -45, 90, -90, 135, -135, 180):
                 theta = np.deg2rad(angle)
                 dx, dy = radius*np.cos(theta), radius*np.sin(theta)
                 ha = 'left' if dx > 1 else 'right' if dx < -1 else 'center'
                 ann = ax.annotate(name, xy, xytext=(dx,dy), textcoords='offset points',
-                                  ha=ha, va='center', fontsize=7.5, color='#263238')
+                                  ha=ha, va='center', fontsize=8, color='#263238')
                 b = ann.get_window_extent(renderer).expanded(1.05, 1.18)
                 ann.remove()
                 hits = sum(b.overlaps(o) for o in occupied)
@@ -66,13 +129,29 @@ def labels(ax, a, selected):
             if best[0] < 1000: break
         _,dx,dy,ha,b = best
         occupied.append(b)
-        ax.annotate(name, xy, xytext=(dx,dy), textcoords='offset points', ha=ha,
-                    va='center', fontsize=7.5, color='#263238',
-                    arrowprops=dict(arrowstyle='-', color='0.55', lw=.55, shrinkA=2, shrinkB=4))
+        ax.annotate(
+            name,
+            xy,
+            xytext=(dx, dy),
+            textcoords='offset points',
+            ha=ha,
+            va='center',
+            fontsize=8,
+            color='#263238',
+            zorder=5,
+            arrowprops=dict(
+                arrowstyle='-',
+                color='#777777',
+                lw=0.5,
+                alpha=0.4,
+                shrinkA=2,
+                shrinkB=4
+            ) if kind == 'terminal' or np.hypot(dx, dy) > 15 else None
+        )
 
 
 def plot(a, kind, output):
-    fig, ax = plt.subplots(figsize=(10, 7))
+    fig, ax = plt.subplots(figsize=(12, 8) if kind == 'terminal' else (10, 7))
     fig.subplots_adjust(left=.11,right=.97,bottom=.12,top=.96)
     ax.axhline(0, color='.55', ls='--', lw=.8, zorder=0)
     ax.axvline(0, color='.55', ls='--', lw=.8, zorder=0)
@@ -82,20 +161,84 @@ def plot(a, kind, output):
             if len(s): ax.scatter(s.factor_1,s.factor_2,s=35,c=color,marker=marker,alpha=.8,label=role.capitalize(),edgecolors='white',linewidths=.4)
         ax.legend(frameon=False, loc='upper left')
         # Label axis extremes within each role, among nodes with >=20 months.
+        # Terminals highlighted in the preceding model specifications.
+        reference_terminals = [
+            # Baseline model
+            'Rasgas LNG Terminal 3',
+            'Sabine Pass LNG Terminal',
+            'Yamal LNG Terminal',
+            'Nigeria LNG Terminal',
+            'Corpus Christi LNG Terminal',
+            'Pichilingue LNG Terminal',
+            'Le Havre FSRU',
+            'Hakodate LNG Terminal',
+            'Pinghu LNG Terminal',
+            'Philippines LNG Terminal',
+            # Node-specific intercept model
+            'Fos Tonkin LNG Terminal',
+            'Pluto LNG Terminal',
+            'Elba Island LNG Terminal',
+            'Punta Europa LNG Terminal',
+            'Oman Qalhat LNG Terminal',
+            'Cameroon FLNG Terminal',
+            'Sakhalin II LNG Terminal',
+        ]
+        # Select reference terminals, ignoring case and whitespace.
+        reference_names = {
+            name.strip().casefold()
+            for name in reference_terminals
+        }
+        normalised_names = a['node_name'].str.strip().str.casefold()
+        idx = a.index[
+            normalised_names.isin(reference_names)
+        ].tolist()
+        # Report any reference terminals not found in the estimation sample.
+        missing = reference_names - set(normalised_names)
+        if missing:
+            print('Reference terminals not found:', sorted(missing))
+        # Additionally label axis extremes within each role,
+        # among nodes with at least 20 observations.
         eligible = a[a.n_months >= 20]
-        idx = []
         for _, s in eligible.groupby('role'):
-            for col in ['factor_1','factor_2']:
-                idx.extend([s[col].idxmin(),s[col].idxmax()])
+            for col in ['factor_1', 'factor_2']:
+                idx.extend([
+                    s[col].idxmin(),
+                    s[col].idxmax()
+                ])
+        # Remove duplicates while preserving selection order.
         selected = a.loc[list(dict.fromkeys(idx))]
     else:
         ax.scatter(a.factor_1,a.factor_2,s=40,c='#2878B5',edgecolors='white',linewidths=.5)
         selected = a
     ax.set_xlabel('Factor 1: time-averaged posterior mean')
     ax.set_ylabel('Factor 2: time-averaged posterior mean')
-    ax.margins(x=.23,y=.16)
-    ax.spines[['top','right']].set_visible(False)
-    labels(ax,a,selected)
+    ax.margins(x=.23, y=.16)
+    ax.spines[['top', 'right']].set_visible(False)
+
+    # Highlight labelled terminals
+    if kind == 'terminal':
+        for role, color, marker in [
+            ('importer', '#2878B5', 'o'),
+            ('exporter', '#D55E00', '^'),
+            ('mixed/other', '#777777', 's')
+        ]:
+            s = selected[selected.role == role]
+
+            ax.scatter(
+                s.factor_1,
+                s.factor_2,
+                s=55,
+                c=color,
+                marker=marker,
+                edgecolors='#222222',
+                linewidths=0.8,
+                alpha=1,
+                zorder=4
+            )
+
+    # Add labels
+    labels(ax, a, selected, kind)
+
     path = output / f'{kind}_rank_two_factor_scatter.pdf'
     fig.savefig(path,bbox_inches='tight')
     plt.close(fig)

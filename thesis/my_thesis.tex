@@ -2784,7 +2784,8 @@ a_k+
 \]
 where \(\boldsymbol\ell_k\in\mathbb R^2\) denotes the corresponding loading vector. The linear predictors governing the boundary probabilities of the inflated Beta distributions are extended analogously, with a separate two-dimensional loading vector for each boundary component.
 
-To address the rotational indeterminacy associated with multiple latent factors, a lower-triangular structure with positive diagonal elements is imposed on the loading matrix of the continuous responses, following the identification approach discussed by \textcite{gewekezhou1996}. Specifically, the loading matrix is defined as
+To address the rotational indeterminacy associated with multiple latent factors, a lower-triangular structure with positive diagonal elements is imposed on the loading matrix associated with the interior means of the continuous responses, following the identification approach discussed by \textcite{gewekezhou1996}. 
+Specifically, the loading matrix is defined as
 
 \begin{equation}
 \boldsymbol\Lambda_c=
@@ -2819,10 +2820,17 @@ p(\boldsymbol\theta)
 p(Y_{nj}\mid\mathbf f_n,\boldsymbol\theta)
 \right],
 \end{equation}
-where \(J\) denotes the total number of observed responses and \(p(\boldsymbol\theta)\) represents the joint prior distribution of the model parameters, incorporating the restrictions imposed on the continuous-response loading matrix. The response likelihoods retain the distributions defined for the corresponding terminal and chokepoint models in Section~\ref{subsec:simple_factor_specification}.
-The full conditional posterior distributions of the factor-regression coefficients, latent factors, and response-specific loadings under the triangular identification constraints are derived in Appendix~\ref{app:rank_two_conditionals}.
+where \(J\) denotes the total number of observed responses
+and \(p(\boldsymbol\theta)\) represents the joint prior
+distribution of the model parameters, incorporating the
+restrictions imposed on the continuous-response loading
+matrix.
 
-The rank-two specification is estimated separately for terminals and chokepoints, using the same response variables, covariates, and estimation samples as the corresponding rank-one models. No node-specific random intercepts are included in this extension, allowing the effect of increasing the latent rank to be examined separately from the introduction of persistent node heterogeneity.
+The full conditional posterior distributions of the
+factor-regression coefficients, latent factors, and
+response-specific loadings under the triangular
+identification constraints are derived in
+Appendix~\ref{app:rank_two_conditionals}.
 
 \section{Posterior computation}
 \label{sec:posterior_computation}
@@ -4188,26 +4196,15 @@ Additional trace plots, autocorrelation functions, and detailed diagnostic resul
 \section{Rank-two model results}
 \label{sec:rank_two_results}
 
-The rank-two specification extends the preceding models by 
-introducing a second latent dimension to account for associations 
-among network indicators that cannot be adequately represented 
-through a single factor. Unlike the node-specific intercept 
-extension, which accounts for persistent heterogeneity across 
-nodes, this specification directly increases the flexibility 
-of the dependence structure among responses.
-
-Under the lower-triangular loading structure introduced in 
-Chapter~\ref{chap:criticality_modelling}, the first factor 
-retains a direct positive association with PageRank, while 
-the second captures additional variation among the remaining 
-network indicators.
-
-Both models were estimated using four MCMC chains, each with 
-5,000 burn-in iterations and 10,000 retained draws, with a 
-target acceptance probability of 0.80. The analysis focuses 
-on the interpretation of the two latent dimensions and on 
-whether the additional flexibility improves the reproduction 
-of the observed response distributions and associations.
+The analysis of the rank-two specification introduced in
+Section~\ref{subsec_rank_two_model} focuses on the empirical
+interpretation of the two latent dimensions and assesses
+whether the additional factor addresses the limitations
+identified under the preceding rank-one specifications.
+Both the terminal and chokepoint models were estimated
+using four MCMC chains, each with 5,000 burn-in iterations
+and 10,000 retained draws, with a target acceptance
+probability of 0.80.
 
 \subsection{Terminal posterior analysis}
 \label{subsec:rank_two_terminal_results}
@@ -4261,15 +4258,13 @@ Lagged exporter indicator
 \end{tabular}
 \end{table}
 
-The second factor exhibits a different pattern. Terminal 
-capacity, lagged neighbour activity, voyage distance, and 
-terminal age are negatively associated with this dimension, 
-with their posterior intervals excluding zero. By contrast, 
-the coefficient associated with lagged exporter status is 
-close to zero. This suggests that, unlike the first factor, 
-the conditional mean of the second dimension is not primarily 
-associated with the distinction between exporting and 
-importing terminals.
+The second factor exhibits a different pattern. 
+Terminal capacity, lagged neighbour activity, voyage distance, and terminal age are negatively associated with this dimension, with their posterior intervals excluding zero. 
+From an economic perspective, larger terminals may benefit from greater operational flexibility and broader opportunities for diversifying their trading relationships, while terminals operating within more active neighbourhoods may have access to a wider range of network connections. 
+Similarly, participation in longer maritime routes may reflect greater integration into geographically dispersed LNG markets. 
+The negative association with terminal age may reflect the ability of more established terminals to develop and diversify their commercial relationships over time.
+By contrast, the coefficient associated with lagged exporter status is close to zero, suggesting that, unlike the first factor, the conditional mean of the second dimension is not primarily associated with the distinction between exporting and importing terminals. 
+Rather, it appears to reflect differences in terminal characteristics and network integration that extend beyond their commercial role.
 
 The response loadings in 
 Table~\ref{tab:rank_two_terminal_loadings} provide a clearer 
@@ -4354,46 +4349,40 @@ This illustrates the importance of considering the
 continuous and boundary components jointly when interpreting 
 the one-inflated responses.
 
-From an economic perspective, the second factor appears 
-to capture a dimension of structural vulnerability associated 
-with concentrated trading relationships and limited 
-alternative network connections. Conditional on the first 
-factor, terminals with higher second-factor values are 
-more likely to be associated with individual connections 
-whose removal would disconnect parts of the observed network, 
-while also being more likely to occupy articulation-point 
-positions.
+From an economic perspective, the second factor appears to capture a dimension of structural vulnerability associated with concentrated trading relationships and limited alternative network connections. Terminals characterised by higher scores on this dimension may occupy positions where the disruption of a single terminal or maritime connection could disconnect parts of the network. Combined with greater counterparty concentration, this may indicate fewer opportunities for redirecting LNG flows through existing trading relationships.
 
-The negative associations with terminal capacity, neighbour 
-activity, and voyage distance are consistent with the 
-interpretation of this dimension as being associated with 
-more concentrated and potentially less diversified network 
-positions. However, these relationships describe statistical 
-associations rather than causal mechanisms, and the estimated 
-factor should not be interpreted as a direct measure of the 
-economic consequences of a disruption.
+This interpretation is consistent with the associations identified in the factor-regression analysis, suggesting that structural vulnerability may be related to a terminal's operational scale, maturity, and degree of network integration, rather than primarily to its commercial role. However, these relationships describe statistical associations rather than causal mechanisms, and the estimated factor should not be interpreted as a direct measure of the economic consequences of a disruption.
 
-Overall, the two latent dimensions distinguish between 
-centrality and trading diversification, on the one hand, 
-and concentration and topological vulnerability, on the 
-other. This distinction highlights the multidimensional 
-nature of terminal criticality, since a terminal's 
-structural relevance cannot necessarily be summarised 
-through its centrality alone.
+The two latent dimensions therefore distinguish between
+centrality and trading diversification, on the one hand,
+and concentration and topological vulnerability, on the
+other, highlighting the multidimensional nature of
+terminal criticality.
 
 The fitted response curves for both latent dimensions, 
 obtained by varying one factor while holding the other 
 at zero, are provided in Appendix~\ref{app:ppc_rank_two}.
 
-\begin{figure}[htbp]
+Figure~\ref{fig:terminal_rank_two_scatter} illustrates the position of individual terminals in the two-dimensional latent space using time-averaged posterior mean factor scores. While the first dimension largely reflects the distinction between importing and exporting terminals, the second reveals additional heterogeneity within these groups. The inclusion of terminals highlighted in the preceding rank-one analyses allows the comparison of their estimated criticality profiles across model specifications.
+
+Several patterns identified under the baseline specification are preserved along the first latent dimension. Rasgas LNG Terminal 3, which exhibited both the highest average factor score under the baseline model and the largest node-specific intercept, remains clearly separated from the other terminals along the first dimension (4.97), while exhibiting a considerably more moderate score on the second (0.17). Similarly, Sabine Pass, Yamal, Nigeria and Corpus Christi retain relatively high first-factor scores but exhibit negative scores on the second dimension. These results suggest that their prominent position within the LNG maritime network is not necessarily accompanied by a high degree of structural vulnerability as characterised by the second factor.
+
+Conversely, Pichilingue, Le Havre, Hakodate, Pinghu and Philippines, which exhibited the five lowest average factor scores under the baseline specification, are characterised by negative first-factor scores but positive second-factor scores. Although these terminals occupy relatively less central positions within the network, their location in the two-dimensional latent space suggests that concentrated trading relationships and limited alternative connections may nevertheless constitute relevant aspects of their criticality.
+
+The additional dimension also highlights terminals that were not among the extremes presented in the preceding rank-one analyses. Vysotsk and Tornio Manga, for instance, exhibit relatively high second-factor scores (1.33 and 1.22, respectively), despite occupying different positions along the first dimension (1.28 and $-0.32$, respectively).
+
+From an economic perspective, these contrasting profiles suggest that the importance of a terminal cannot be assessed exclusively through its overall centrality. While disruptions affecting highly central terminals may have implications for a broad set of trading partners, disruptions affecting less central but structurally vulnerable terminals may be particularly relevant for a smaller set of counterparties with limited alternatives. The rank-two specification therefore provides a more differentiated characterisation of terminal criticality than that obtained from a single latent dimension.
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/terminal_rank_two_factor_scatter.pdf}
     \caption{Two-dimensional representation of time-averaged
     posterior mean latent factor scores for LNG terminals.
     Each point represents a terminal in the estimation sample,
     with colours and markers distinguishing importers and
-    exporters. Selected terminals are labelled to illustrate
-    contrasting positions in the latent space.
+    exporters. Labels identify terminals highlighted in the
+    preceding rank-one analyses and additional terminals
+    occupying extreme positions along either latent dimension.
     Dashed lines indicate zero on each latent dimension.}
     \label{fig:terminal_rank_two_scatter}
 \end{figure}
@@ -4496,16 +4485,14 @@ In particular, the model fails to capture the negative
 observed correlation among importers and the positive 
 association among exporters.
 
-These results indicate that introducing a second latent 
-dimension addresses an important limitation of the 
-rank-one specifications, particularly in representing 
-the joint occurrence of articulation-point and 
-incident-global-bridge status. However, the remaining 
-discrepancies suggest that the dependence structure 
-is not fully captured by the two-factor specification.
+Overall, the rank-two specification improves the
+representation of structural dependence among terminal
+indicators, although substantial discrepancies remain,
+particularly among exporters.
 
-The complete marginal and joint posterior predictive 
-checks are reported in Appendix~\ref{app:ppc_rank_two}.
+The complete marginal and joint posterior predictive
+checks are reported in
+Appendix~\ref{app:rank_two_terminal_posterior}.
 
 \subsection{Chokepoint posterior analysis}
 \label{subsec:rank_two_chokepoint_results}
@@ -4618,35 +4605,34 @@ flow share decreases from approximately 1.64\% to
 percentage points (95\% equal-tailed credible interval: 
 $[-0.51,-0.37]$ percentage points).
 
-From an economic and geographical perspective, these 
-contrasting relationships suggest that the structural 
-relevance of a maritime passage is not necessarily 
-proportional to the volume of LNG traffic passing 
-through it. A chokepoint may occupy an important 
-intermediary position within the network even when 
-its share of observed LNG flows is comparatively low.
+From an economic and geographical perspective, the
+second factor suggests that the structural relevance
+of a maritime passage is not necessarily proportional
+to the volume of LNG traffic passing through it.
+A chokepoint may occupy an important intermediary
+position within the network even when its share of
+observed LNG flows is comparatively low.
 
-The positive association between the second factor 
-and lagged voyage distance further suggests that 
-this dimension is related to the geographical 
-characteristics of the routes passing through a 
-chokepoint. However, this association alone does 
-not establish that longer routes are more vulnerable 
-to disruptions.
+The positive association with lagged voyage distance
+further suggests that this dimension is related to
+the geographical characteristics of the routes passing
+through a chokepoint, although it does not establish
+that longer routes are more vulnerable to disruptions.
 
-Taken together, the results suggest that the first 
-factor captures a broad dimension of chokepoint 
-centrality and traffic exposure, while the second 
-captures additional variation in topological position 
-relative to flow exposure. This distinction complements 
-the rank-one interpretation by separating aspects 
-of chokepoint importance that need not vary in the 
-same direction.
+The corresponding fitted response curves are provided
+in Appendix~\ref{app:rank_two_chokepoint_posterior}.
 
-The corresponding fitted response curves are provided 
-in Appendix~\ref{app:ppc_rank_two}.
+Figure~\ref{fig:chokepoint_rank_two_scatter} provides a corresponding representation of maritime chokepoints in the two-dimensional latent space. As observed for terminals, the first factor preserves several patterns identified under the rank-one specifications, while the second dimension reveals differences among passages with comparable levels of overall network importance.
 
-\begin{figure}[htbp]
+Gibraltar Strait, Taiwan Strait, the Suez Canal and Bab el-Mandeb Strait, which were among the five chokepoints with the highest average factor scores under the baseline specification, retain positive scores along the first dimension and also exhibit positive scores along the second. Malacca Strait, despite similarly ranking among the most important passages under the baseline model, is instead characterised by a negative second-factor score.
+
+A particularly informative contrast emerges between the Strait of Hormuz and the Suez Canal. The former, which exhibited the largest node-specific intercept under the random-intercept specification, combines a relatively high first-factor score with the lowest average score on the second dimension. The Suez Canal, by contrast, exhibits positive scores on both factors. In light of the estimated response loadings, these contrasting positions suggest that the importance of the Strait of Hormuz is more strongly characterised by its exposure to LNG traffic, whereas the Suez Canal exhibits a profile relatively more oriented towards topological intermediation.
+
+The second dimension also provides additional insights into passages characterised by low factor scores under the baseline specification. Mona Passage, Magellan Strait, Windward Passage, Torres Strait and Sunda Strait retain negative scores along the first dimension but exhibit positive scores along the second. Torres Strait represents a particularly notable example: despite exhibiting the most negative node-specific intercept under the random-intercept specification, it records the highest time-averaged score on the second latent factor. This suggests that passages with relatively limited overall importance within the LNG maritime network may nevertheless exhibit a profile in which topological relevance is more pronounced relative to traffic exposure.
+
+From an economic perspective, these differences highlight the distinction between the volume of LNG potentially exposed to a disruption and the structural role of a passage within the maritime network. Chokepoints characterised by substantial traffic exposure may be particularly relevant because of the quantities of LNG transported through them, whereas passages with a more pronounced topological role may be important for maintaining connectivity between different parts of the network. The rank-two specification therefore provides a more differentiated characterisation of maritime chokepoint criticality, without directly quantifying the economic consequences of potential disruptions.
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/chokepoint_rank_two_factor_scatter.pdf}
     \caption{Two-dimensional representation of time-averaged
@@ -4788,18 +4774,13 @@ Half-width failed & 7 (3.6\%) & 0 (0\%) \\
 \end{tabular}
 \end{table}
 
-Both models exhibit rank-normalised $\widehat{R}$ 
-values close to one and relatively large effective 
-sample sizes, although sampling efficiency is lower 
-for the chokepoint specification.
-
-For terminals, 193 of the 196 applicable 
-parameter-chain tests satisfy the Geweke criterion, 
-while the corresponding proportion for chokepoints 
-is 129 out of 148. All applicable tests satisfy 
-the Heidelberger--Welch stationarity criterion, 
-and the half-width criterion is satisfied by 
-96.4\% of the terminal tests and all chokepoint tests.
+Both models exhibit rank-normalised $\widehat{R}$ values
+close to one and relatively large effective sample sizes,
+although sampling efficiency is lower for the chokepoint
+specification. The classical convergence diagnostics
+are generally favourable, with a higher proportion of
+Geweke test failures for chokepoints and some
+Heidelberger--Welch half-width failures for terminals.
 
 Despite these generally favourable diagnostics, 
 both specifications exhibit post-warm-up divergences.
@@ -4830,32 +4811,6 @@ Additional trace plots, autocorrelation functions,
 divergence diagnostics, and detailed results of 
 the classical convergence tests are provided 
 in Appendix~\ref{app:ppc_rank_two}.
-
-
-
-Overall, the rank-two and random-intercept specifications 
-address different limitations of the baseline model.
-While the introduction of node-specific intercepts 
-provides an explicit representation of persistent 
-between-node heterogeneity, the rank-two specification 
-allows a more flexible representation of the dependence 
-structure among network indicators.
-
-The posterior predictive results indicate that the 
-additional latent dimension is particularly relevant 
-for terminals, where it improves the representation 
-of associations between structural connectivity 
-indicators that neither rank-one specification 
-adequately captures. For chokepoints, its main 
-contribution concerns associations among continuous 
-measures of centrality and flow exposure.
-
-However, these conditional in-sample comparisons 
-do not establish whether the additional flexibility 
-translates into improved predictive performance 
-for previously unobserved nodes. This question 
-is examined through the cross-validation analysis 
-presented in the following section.
 
 \section{Prior sensitivity results}
 \label{sec:prior_sensitivity}
@@ -8436,7 +8391,8 @@ This section provides supplementary posterior results and sampling diagnostics f
 \subsubsection{Fitted response functions}
 
 
-The fitted response functions are evaluated along each latent dimension separately, holding the other factor fixed at zero. These conditional slices illustrate the response-specific contribution of each factor rather than averaging over the empirical distribution of the other factor. Lines represent posterior medians and shaded bands represent equal-tailed 95\% credible intervals.
+The fitted response functions in figures \ref{fig:terminal_rank_two_curves_1} and \ref{fig:terminal_rank_two_curves_2} are evaluated along each latent dimension separately, holding the other factor fixed at zero, to illustrate the response-specific contribution of each factor. 
+Lines represent posterior medians and shaded bands represent equal-tailed 95\% credible intervals.
 
 \begin{figure}[htbp]
 \centering
@@ -8454,7 +8410,7 @@ The fitted response functions are evaluated along each latent dimension separate
 \end{figure}
 
 
-The following table reports changes in the conditional expected continuous responses on their original scale when one factor increases from zero to one and the other remains fixed at zero. Boundary masses are included where applicable.
+Table \ref{tab:terminal_rank_two_contrasts} reports changes in the conditional expected continuous responses on their original scale when one factor increases from zero to one and the other remains fixed at zero. Boundary masses are included where applicable.
 
 \begin{table}[htbp]
 \centering
@@ -8475,8 +8431,6 @@ Factor & Response & $f=0$ & $f=1$ & $\Delta$ & 95\% interval \\
 \end{tabular}
 \end{table}
 
-
-\clearpage
 \subsubsection{Marginal posterior predictive checks}
 
 Observed statistics are compared with the corresponding statistics from 200 conditional posterior predictive replications. The tables report the mean replicated statistic and its empirical 95\% predictive interval. For binary responses, the mean corresponds to the observed or replicated proportion. An asterisk identifies an observed statistic outside the predictive interval.
@@ -8579,10 +8533,10 @@ DEP & 95th percentile & 1.00000 & 1.00000 & $[1.00000, 1.00000]$ \\
 
 Role-specific marginal checks are available for the continuous responses; binary proportions are reported for the full estimation sample only.
 
-\clearpage
 \subsubsection{Joint posterior predictive checks}
 
-The observed Spearman correlations are compared with the median and empirical 95\% interval of the corresponding correlations across 200 replicated datasets. An asterisk denotes an observed correlation outside the interval. These checks assess the fitted dependence structure conditional on the posterior latent scores and do not constitute an out-of-sample predictive assessment.
+The observed Spearman correlations are compared in tables \ref{tab:terminal_rank_two_joint_all}, \ref{tab:terminal_rank_two_joint_exporter}, and \ref{tab:terminal_rank_two_joint_importer} with the median and empirical 95\% interval of the corresponding correlations across 200 replicated datasets. 
+An asterisk denotes an observed correlation outside the interval. 
 
 \begin{table}[htbp]
 \centering
@@ -8671,14 +8625,12 @@ GB--toAP & -0.047 & -0.020 & $[-0.077, 0.046]$ \\
 \end{table}
 
 
-\clearpage
-
 \subsection{Chokepoint posterior results}
 \label{app:rank_two_chokepoint_posterior}
 \subsubsection{Fitted response functions}
 
 
-The fitted response functions are evaluated along each latent dimension separately, holding the other factor fixed at zero. These conditional slices illustrate the response-specific contribution of each factor rather than averaging over the empirical distribution of the other factor. Lines represent posterior medians and shaded bands represent equal-tailed 95\% credible intervals.
+Fitted response functions are showns for chokepoints as well through figures \ref{fig:chokepoint_rank_two_curves_1} and \ref{fig:chokepoint_rank_two_curves_2}, illustrating the response-specific contribution of each factor.
 
 \begin{figure}[htbp]
 \centering
@@ -8696,7 +8648,8 @@ The fitted response functions are evaluated along each latent dimension separate
 \end{figure}
 
 
-The following table reports changes in the conditional expected continuous responses on their original scale when one factor increases from zero to one and the other remains fixed at zero. Boundary masses are included where applicable.
+Table \ref{tab:chokepoint_rank_two_contrasts} reports changes in the conditional expected continuous responses on their original scale when one factor increases from zero to one and the other remains fixed at zero. 
+Boundary masses are included where applicable.
 
 \begin{table}[htbp]
 \centering
@@ -8717,8 +8670,6 @@ Factor & Response & $f=0$ & $f=1$ & $\Delta$ & 95\% interval \\
 \end{tabular}
 \end{table}
 
-
-\clearpage
 \subsubsection{Marginal posterior predictive checks}
 
 Observed statistics are compared with the corresponding statistics from 200 conditional posterior predictive replications. The tables report the mean replicated statistic and its empirical 95\% predictive interval. For binary responses, the mean corresponds to the observed or replicated proportion. An asterisk identifies an observed statistic outside the predictive interval.
@@ -8754,11 +8705,10 @@ toAP & Proportion & 0.89596 & 0.89604 & $[0.87530, 0.91490]$ \\
 \end{tabular}
 \end{table}
 
-
-\clearpage
 \subsubsection{Joint posterior predictive checks}
 
-The observed Spearman correlations are compared with the median and empirical 95\% interval of the corresponding correlations across 200 replicated datasets. An asterisk denotes an observed correlation outside the interval. These checks assess the fitted dependence structure conditional on the posterior latent scores and do not constitute an out-of-sample predictive assessment.
+The observed Spearman correlations are compared in Table \ref{tab:chokepoint_rank_two_joint_all} with the median and empirical 95\% interval of the corresponding correlations across 200 replicated datasets. 
+An asterisk denotes an observed correlation outside the interval. These checks assess the fitted dependence structure conditional on the posterior latent scores and do not constitute an out-of-sample predictive assessment.
 
 \begin{table}[htbp]
 \centering
@@ -8783,14 +8733,10 @@ AP--toAP & 0.166* & 0.076 & $[0.007, 0.159]$ \\
 \end{tabular}
 \end{table}
 
-
-\clearpage
-
 \subsection{Sampling diagnostics}
 \label{app:rank_two_mcmc_diagnostics}
 
 \subsubsection{Terminal model}
-
 
 The trace plots provide a visual assessment of mixing across chains. Selected autocorrelation plots supplement the effective sample size diagnostics reported in the main text. The PageRank loading on the second factor is fixed at zero by construction and is therefore excluded from the interpretation of sampling diagnostics.
 
@@ -8905,9 +8851,6 @@ The trace plots provide a visual assessment of mixing across chains. Selected au
 \label{fig:terminal_rank_two_acf_03}
 \end{figure}
 
-
-\clearpage
-
 The remaining divergent transitions are examined using pair plots and parallel-coordinate plots of selected parameters. These plots are exploratory diagnostics and do not establish that the posterior estimates are unaffected by divergences.
 
 \begin{table}[htbp]
@@ -8944,10 +8887,7 @@ Chain & Draws & Divergences & Rate (\%) \\
 \end{figure}
 
 
-\clearpage
-
 \subsubsection{Chokepoint model}
-
 
 The trace plots provide a visual assessment of mixing across chains. Selected autocorrelation plots supplement the effective sample size diagnostics reported in the main text. The PageRank loading on the second factor is fixed at zero by construction and is therefore excluded from the interpretation of sampling diagnostics.
 
@@ -9045,9 +8985,6 @@ The trace plots provide a visual assessment of mixing across chains. Selected au
 \caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 4).}
 \label{fig:chokepoint_rank_two_acf_04}
 \end{figure}
-
-
-\clearpage
 
 The remaining divergent transitions are examined using pair plots and parallel-coordinate plots of selected parameters. These plots are exploratory diagnostics and do not establish that the posterior estimates are unaffected by divergences.
 
