@@ -4223,8 +4223,7 @@ direction with the results of the random-intercept specification.
 \begin{table}[htbp]
 \centering
 \caption{Factor-regression coefficients for the rank-two 
-terminal model. Numeric predictors are standardised; exporter 
-status is a zero--one indicator. Intervals are 94\% HDIs.}
+terminal model.}
 \label{tab:rank_two_terminal_beta}
 \small
 \begin{tabular}{lrrrr}
@@ -4258,25 +4257,20 @@ Lagged exporter indicator
 \end{tabular}
 \end{table}
 
-The second factor exhibits a different pattern. 
-Terminal capacity, lagged neighbour activity, voyage distance, and terminal age are negatively associated with this dimension, with their posterior intervals excluding zero. 
-From an economic perspective, larger terminals may benefit from greater operational flexibility and broader opportunities for diversifying their trading relationships, while terminals operating within more active neighbourhoods may have access to a wider range of network connections. 
-Similarly, participation in longer maritime routes may reflect greater integration into geographically dispersed LNG markets. 
-The negative association with terminal age may reflect the ability of more established terminals to develop and diversify their commercial relationships over time.
-By contrast, the coefficient associated with lagged exporter status is close to zero, suggesting that, unlike the first factor, the conditional mean of the second dimension is not primarily associated with the distinction between exporting and importing terminals. 
-Rather, it appears to reflect differences in terminal characteristics and network integration that extend beyond their commercial role.
+The second factor exhibits a partly contrasting pattern of covariate associations. In particular, terminal capacity and lagged neighbour activity, which are positively associated with the first dimension, exhibit negative coefficients on the second. Negative associations also emerge for lagged voyage distance and terminal age.
+These results suggest that the two dimensions capture different profiles of terminals within the LNG maritime network. While the first is more strongly associated with large-scale infrastructure and export-oriented activity, the second is associated with terminals operating on a smaller scale and within less active network environments. Although such terminals may play a less prominent role in the global distribution of LNG, their criticality may arise from the limited availability of alternative trading relationships and network connections rather than from the scale of their operations.
 
-The response loadings in 
-Table~\ref{tab:rank_two_terminal_loadings} provide a clearer 
-interpretation of this distinction.
+Furthermore, the coefficient associated with lagged exporter status is close to zero, suggesting that this second profile is not specific to either importing or exporting terminals. 
+The extent to which these contrasting covariate associations translate into different forms of network criticality becomes clearer when examining the corresponding response loadings, illustrated in Table~\ref{tab:rank_two_terminal_loadings}.
+The fitted response curves for both latent dimensions, obtained by varying one factor while holding the other at zero, are provided in Appendix~\ref{app:ppc_rank_two}.
 
 \begin{table}[htbp]
 \centering
 \caption{Posterior estimates of response loadings for the 
-rank-two terminal model. Bounded interior means and 
-probabilities use logit links. Intervals are 94\% HDIs.}
+rank-two terminal model.}
 \label{tab:rank_two_terminal_loadings}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \hline
 & \multicolumn{2}{c}{Factor 1} 
@@ -4311,67 +4305,35 @@ Probability of dependence equal to one
 \end{tabular}
 \end{table}
 
-The first factor retains the main directional relationships 
-observed under both rank-one specifications, combining higher 
-PageRank, lower counterparty concentration, a greater 
-probability of being an articulation point, and a lower 
-probability of having an incident global bridge. It can 
-therefore be interpreted as a dimension associated with 
-terminal centrality and trading diversification.
+The first factor retains the main directional relationships observed under both rank-one specifications, combining higher PageRank, lower counterparty concentration, a greater probability of being an articulation point, and a lower probability of having an incident global bridge. 
+Its interpretation as a dimension associated with terminal centrality and trading diversification therefore remains unchanged.
 
-The most distinctive feature of the second factor is the 
-positive loading on both articulation-point and 
-incident-global-bridge probabilities. In particular, the 
-latter exhibits a substantially larger loading than the 
-remaining response components. While these two structural 
-indicators have opposite loadings on the first factor, 
-the second dimension allows their probabilities to increase 
-simultaneously. This provides a mechanism through which 
-the model can accommodate their positive observed association.
+In contrast, the second factor loads positively on both articulation-point and incident-global-bridge probabilities, allowing the model to accommodate their positive observed association. 
+Notably, the incident-global-bridge probability exhibits the largest loading on this dimension, highlighting its prominent role in characterising the second factor.
+The second factor is also positively associated with both the interior mean of counterparty HHI and the probability that HHI equals one. 
+Holding the first factor fixed at zero, an increase in the second factor from zero to one raises the posterior median of expected HHI from approximately 0.583 to 0.972, with a median difference of 0.388 (95\% equal-tailed credible interval: $[0.352,0.420]$). 
+This substantial increase, largely driven by the boundary component, suggests that higher scores on the second dimension are associated with trading relationships approaching complete counterparty concentration, potentially limiting the availability of alternative trading partners.
+For dependence, the posterior interval of the second-factor interior loading includes zero. Nevertheless, its positive boundary loading translates into a modest increase in overall expected dependence, with a median difference of 0.033 (95\% equal-tailed credible interval: $[0.019,0.050]$) over the same factor contrast. 
+Compared with the substantially stronger association observed for HHI, this result suggests that the second dimension primarily captures the concentration of a terminal's trading relationships rather than the extent to which its counterparties rely on it.
 
-The second factor is also positively associated with both 
-the interior mean of counterparty HHI and the probability 
-that HHI equals one. Holding the first factor at zero, 
-an increase in the second factor from zero to one raises 
-the posterior median of expected HHI from approximately 
-0.583 to 0.972, with a median difference of 0.388 
-(95\% equal-tailed credible interval: $[0.352,0.420]$).
-The magnitude of this relationship is largely attributable 
-to the positive loading on the boundary component.
+From an economic perspective, the second factor appears to capture a dimension of structural vulnerability that combines topological fragility with commercial concentration. Terminals characterised by higher scores on this dimension may occupy positions where the removal of a node or an edge could disconnect parts of the network. The simultaneous concentration of their trading relationships may further limit their ability to redirect LNG flows in the event of a disruption.
+The two latent dimensions therefore distinguish between centrality and trading diversification, on the one hand, and commercial concentration and topological vulnerability, on the other, providing a more differentiated characterisation of terminal criticality.
 
-For dependence, the posterior interval of the second-factor 
-interior loading includes zero. Nevertheless, its positive 
-boundary loading translates into an increase in overall 
-expected dependence, with a median difference of 0.033 
-(95\% equal-tailed credible interval: $[0.019,0.050]$) 
-over the same factor contrast.
-This illustrates the importance of considering the 
-continuous and boundary components jointly when interpreting 
-the one-inflated responses.
+To examine how these two dimensions characterise individual terminals, Figure~\ref{fig:terminal_rank_two_scatter} illustrates their position in the two-dimensional latent space using time-averaged posterior mean factor scores. 
+While the first dimension largely reflects the distinction between importing and exporting terminals, the second reveals additional heterogeneity within these groups. 
+Selected terminals, including those highlighted in the preceding rank-one analyses, are labelled to facilitate the comparison of their estimated criticality profiles across model specifications.
 
-From an economic perspective, the second factor appears to capture a dimension of structural vulnerability associated with concentrated trading relationships and limited alternative network connections. Terminals characterised by higher scores on this dimension may occupy positions where the disruption of a single terminal or maritime connection could disconnect parts of the network. Combined with greater counterparty concentration, this may indicate fewer opportunities for redirecting LNG flows through existing trading relationships.
+Several patterns identified under the baseline specification are preserved along the first latent dimension. 
+Rasgas LNG Terminal 3, which exhibited the highest average factor score under both the baseline model and the largest node-specific intercept, remains clearly separated from the other terminals along the first dimension (4.97), while exhibiting a considerably more moderate score on the second (0.17). 
+Similarly, Sabine Pass LNG Terminal, Yamal LNG Terminal, Nigeria LNG Terminal and Corpus Christi LNG Terminal retain relatively high first-factor scores but exhibit negative scores on the second dimension.
+These results suggest that their prominent position within the LNG maritime network is not necessarily accompanied by a high degree of structural vulnerability as characterised by the second factor. 
+Their more diversified trading relationships and lower topological vulnerability may therefore make them relatively resilient to disruptions, despite their considerable importance within the network.
 
-This interpretation is consistent with the associations identified in the factor-regression analysis, suggesting that structural vulnerability may be related to a terminal's operational scale, maturity, and degree of network integration, rather than primarily to its commercial role. However, these relationships describe statistical associations rather than causal mechanisms, and the estimated factor should not be interpreted as a direct measure of the economic consequences of a disruption.
+Conversely, Pichilingue LNG Terminal, Le Havre FSRU, Hakodate LNG Terminal, Pinghu LNG Terminal and Philippines LNG Terminal, which exhibited the five lowest average factor scores under the baseline specification, are characterised by negative first-factor scores but positive second-factor scores.
+Although these terminals occupy relatively less central positions within the network, their location in the two-dimensional latent space suggests that concentrated trading relationships and limited alternative connections may nevertheless constitute relevant aspects of their criticality.
 
-The two latent dimensions therefore distinguish between
-centrality and trading diversification, on the one hand,
-and concentration and topological vulnerability, on the
-other, highlighting the multidimensional nature of
-terminal criticality.
-
-The fitted response curves for both latent dimensions, 
-obtained by varying one factor while holding the other 
-at zero, are provided in Appendix~\ref{app:ppc_rank_two}.
-
-Figure~\ref{fig:terminal_rank_two_scatter} illustrates the position of individual terminals in the two-dimensional latent space using time-averaged posterior mean factor scores. While the first dimension largely reflects the distinction between importing and exporting terminals, the second reveals additional heterogeneity within these groups. The inclusion of terminals highlighted in the preceding rank-one analyses allows the comparison of their estimated criticality profiles across model specifications.
-
-Several patterns identified under the baseline specification are preserved along the first latent dimension. Rasgas LNG Terminal 3, which exhibited both the highest average factor score under the baseline model and the largest node-specific intercept, remains clearly separated from the other terminals along the first dimension (4.97), while exhibiting a considerably more moderate score on the second (0.17). Similarly, Sabine Pass, Yamal, Nigeria and Corpus Christi retain relatively high first-factor scores but exhibit negative scores on the second dimension. These results suggest that their prominent position within the LNG maritime network is not necessarily accompanied by a high degree of structural vulnerability as characterised by the second factor.
-
-Conversely, Pichilingue, Le Havre, Hakodate, Pinghu and Philippines, which exhibited the five lowest average factor scores under the baseline specification, are characterised by negative first-factor scores but positive second-factor scores. Although these terminals occupy relatively less central positions within the network, their location in the two-dimensional latent space suggests that concentrated trading relationships and limited alternative connections may nevertheless constitute relevant aspects of their criticality.
-
-The additional dimension also highlights terminals that were not among the extremes presented in the preceding rank-one analyses. Vysotsk and Tornio Manga, for instance, exhibit relatively high second-factor scores (1.33 and 1.22, respectively), despite occupying different positions along the first dimension (1.28 and $-0.32$, respectively).
-
-From an economic perspective, these contrasting profiles suggest that the importance of a terminal cannot be assessed exclusively through its overall centrality. While disruptions affecting highly central terminals may have implications for a broad set of trading partners, disruptions affecting less central but structurally vulnerable terminals may be particularly relevant for a smaller set of counterparties with limited alternatives. The rank-two specification therefore provides a more differentiated characterisation of terminal criticality than that obtained from a single latent dimension.
+Beyond providing a more differentiated characterisation of terminals highlighted under the rank-one specifications, the second dimension also draws attention to terminals that were not among the previously identified extremes. Vysotsk and Tornio Manga, for instance, exhibit relatively high second-factor scores (1.33 and 1.22, respectively), despite occupying different positions along the first dimension (1.28 and $-0.32$, respectively).
+From an economic perspective, these contrasting profiles suggest that the importance of a terminal cannot be assessed exclusively through its overall centrality. While disruptions affecting highly central terminals may have implications for a broad set of trading partners, disruptions affecting less central but structurally vulnerable terminals may be particularly relevant for a smaller set of counterparties with limited alternatives. 
 
 \begin{figure}[H]
     \centering
@@ -4390,35 +4352,18 @@ From an economic perspective, these contrasting profiles suggest that the import
 \subsubsection{Terminal posterior predictive assessment}
 \label{subsubsec:rank_two_terminal_ppc}
 
-Following the same conditional in-sample procedure adopted 
-for the preceding specifications, posterior predictive checks 
-were conducted using 200 replicated datasets.
+Following the same conditional in-sample procedure adopted for the preceding specifications, posterior predictive checks were conducted using 200 replicated datasets. 
+The complete results of the marginal and joint posterior predictive checks are reported in Appendix~\ref{app:rank_two_terminal_posterior}.
 
-At the marginal level, the rank-two model continues to 
-reproduce the overall response means closely. Nevertheless, 
-several discrepancies identified under the rank-one 
-specifications persist, particularly in the role-specific 
-dispersion and tail behaviour of PageRank and dependence.
+At the marginal level, the rank-two model continues to reproduce the overall response means closely. 
+Nevertheless, several discrepancies identified under the rank-one specifications persist, particularly in the role-specific dispersion and tail behaviour of PageRank and dependence.
+For PageRank, the model continues to overestimate dispersion among importers and underestimate it among exporters. 
+Although the replicated upper tail among exporters is closer to the observed distribution than under the baseline model, the observed 95th percentile of 0.0714 remains above the replicated interval of $[0.0620,0.0686]$.
+For dependence, the observed standard deviations among importers and exporters are 0.3574 and 0.2296, respectively, compared with replicated intervals of $[0.3217,0.3382]$ and $[0.2749,0.2925]$. 
+Moreover, the frequency of dependence equal to one remains overestimated among exporters, indicating that the additional latent dimension does not uniformly improve the marginal representation of the responses.
 
-For PageRank, the model continues to overestimate dispersion 
-among importers and underestimate it among exporters. 
-Although the replicated upper tail among exporters is closer 
-to the observed distribution than under the baseline model, 
-the observed 95th percentile of 0.0714 remains above the 
-replicated interval of $[0.0620,0.0686]$.
-
-For dependence, the observed standard deviations among 
-importers and exporters are 0.3574 and 0.2296, respectively, 
-compared with replicated intervals of $[0.3217,0.3382]$ 
-and $[0.2749,0.2925]$. Moreover, the frequency of dependence 
-equal to one remains overestimated among exporters, indicating 
-that the additional latent dimension does not uniformly 
-improve the marginal representation of the responses.
-
-The principal improvement instead concerns the joint 
-dependence structure. Table~\ref{tab:rank_two_terminal_joint_ppc} 
-reports selected response associations that were poorly 
-reproduced by the preceding models.
+The principal improvement instead concerns the joint dependence structure. 
+Table~\ref{tab:rank_two_terminal_joint_ppc} reports selected response associations, highlighting both improvements over the preceding specifications and remaining discrepancies.
 
 \begin{table}[htbp]
 \centering
@@ -4450,49 +4395,28 @@ DEP--GB & Importer
 & $-0.154$ & 0.024 & $[-0.021,0.068]$ \\
 DEP--GB & Exporter 
 & 0.195 & $-0.015$ & $[-0.073,0.040]$ \\
+PR--GB & Exporter
+& $-0.198$ & $-0.216$ & $[-0.260,-0.169]$ \\
 \hline
 \end{tabular}
 \end{table}
 
-The most relevant improvement concerns the association 
-between articulation-point and incident-global-bridge 
-status. For the full terminal sample, the replicated 
-median correlation increases from $-0.124$ under the 
-baseline specification and $-0.108$ under the random-intercept 
-model to 0.162 under the rank-two specification.
+Consistent with the estimated response loadings, the most relevant improvement concerns the association between articulation-point and incident-global-bridge status. 
+Unlike both rank-one specifications, the rank-two model reproduces the positive direction of the observed correlation across the full sample and both commercial roles. 
+While the observed correlation among importers now lies within the 95\% replicated interval, the substantially stronger association observed among exporters remains underestimated, suggesting that the rank-two specification only partially captures the role-specific differences in the dependence between these structural indicators.
 
-The additional factor therefore allows the model to 
-reproduce the direction of the observed association, 
-which neither rank-one specification was able to capture.
-Among importers, the observed correlation lies within 
-the 95\% replicated interval. Among exporters, however, 
-the observed value of 0.546 remains substantially above 
-the replicated median of 0.236.
+A further improvement concerns the association between counterparty HHI and incident-global-bridge status, which is more closely reproduced across both commercial roles. 
+The improvement is particularly pronounced among importers, although the strength of the observed association remains underestimated. 
+Among exporters, the observed correlation now falls within the corresponding replicated interval.
 
-A further improvement concerns the association between 
-counterparty HHI and incident-global-bridge status. 
-For the full sample, the replicated median increases 
-from 0.295 under the baseline specification and 0.242 
-under the random-intercept model to 0.501, compared 
-with an observed correlation of 0.533.
-The improvement is particularly pronounced among importers, 
-although the observed correlation remains above the 
-corresponding replicated interval.
+The rank-two specification also improves the representation of the association between PageRank and incident-global-bridge status among exporters. 
+While both rank-one specifications overestimated the strength of this negative association, the observed correlation now lies within the 95\% replicated interval.
 
-Conversely, the association between dependence and 
-incident-global-bridge status remains poorly reproduced. 
-In particular, the model fails to capture the negative 
-observed correlation among importers and the positive 
-association among exporters.
-
-Overall, the rank-two specification improves the
-representation of structural dependence among terminal
-indicators, although substantial discrepancies remain,
-particularly among exporters.
-
-The complete marginal and joint posterior predictive
-checks are reported in
-Appendix~\ref{app:rank_two_terminal_posterior}.
+Nevertheless, the additional latent dimension does not uniformly improve the representation of all response associations. 
+The relationship between dependence and incident-global-bridge status remains poorly reproduced, particularly when distinguishing between importers and exporters. 
+Similarly, although the association between counterparty HHI and articulation-point status is better reproduced among exporters, its representation deteriorates among importers.
+Despite these remaining discrepancies, the mean absolute discrepancy across the 45 correlation checks decreases from 0.128 under the baseline specification and 0.130 under the random-intercept model to 0.089 under the rank-two specification. 
+This reduction indicates that introducing a second latent dimension improves the overall representation of the dependence structure among terminal indicators.
 
 \subsection{Chokepoint posterior analysis}
 \label{subsec:rank_two_chokepoint_results}
@@ -4549,10 +4473,10 @@ flow exposure, and structural importance.
 \begin{table}[htbp]
 \centering
 \caption{Posterior estimates of response loadings for the 
-rank-two chokepoint model. Bounded interior means and 
-probabilities use logit links. Intervals are 94\% HDIs.}
+rank-two chokepoint model.}
 \label{tab:rank_two_chokepoint_loadings}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \hline
 & \multicolumn{2}{c}{Factor 1} 
