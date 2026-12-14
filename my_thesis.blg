@@ -1,0 +1,5 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[1] Config.pm:310> INFO - Logfile is 'my_thesis.blg'
+[693] biber-MSWIN64:340> INFO - === 
+[2529] Utils.pm:410> ERROR - Cannot find 'my_thesis.bcf'!
+[2530] Biber.pm:136> INFO - ERRORS: 1

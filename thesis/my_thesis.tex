@@ -4105,93 +4105,79 @@ The complete marginal and joint posterior predictive results are reported in App
 \subsection{Sampling diagnostics}
 \label{subsec:node_sampling_diagnostics}
 
-Sampling performance was assessed using the same diagnostic procedures as for the baseline specification.
-Table~\ref{tab:node_sampling_diagnostics} summarises the main results.
+Sampling performance was assessed using the same diagnostic 
+procedures adopted for the baseline specification.
+Table~\ref{tab:node_sampling_diagnostics} summarises 
+the main results for both random-intercept models.
 
 \begin{table}[htbp]
 \centering
-\caption{Sampling diagnostics for the terminal and chokepoint
-random-intercept models. Geweke and Heidelberger--Welch
-results refer to parameter-chain tests for global parameters.}
+\caption{Sampling diagnostics for the terminal and 
+chokepoint random-intercept models. Geweke and 
+Heidelberger--Welch results refer to parameter-chain 
+tests for distinct, non-constant global parameters, 
+excluding redundant parameter representations.}
 \label{tab:node_sampling_diagnostics}
 \small
 \begin{tabular}{lcc}
 \hline
 Diagnostic & Terminals & Chokepoints \\
 \hline
-
-Post-burn-in divergences & 0 & 183 \\
-
-Maximum $\widehat{R}$
-& 1.003$^{*}$ & 1.040 \\
-& & \scriptsize{betweenness intercept} \\
-
-Minimum bulk ESS
-& 795 & 112 \\
-& \scriptsize{PageRank intercept}
-& \scriptsize{flow-share intercept} \\
-
-Minimum tail ESS
-& 1,734 & 202 \\
-& \scriptsize{PageRank intercept}
-& \scriptsize{betweenness intercept} \\
-
+\multicolumn{3}{l}{\textit{MCMC convergence and mixing}} \\
+Post-warm-up divergences & 0 & 183 \\
+Divergence rate & 0.000\% & 0.153\% \\
+Maximum $\widehat{R}$ & 1.003 & 1.040 \\
+Minimum bulk ESS & 795 & 112 \\
+Minimum tail ESS & 1,734 & 202 \\
 \hline
-
-Passed Geweke & 115 (95.8\%) & 85 (92.4\%) \\
-Failed Geweke & 5 (4.2\%) & 7 (7.6\%) \\
-
+\multicolumn{3}{l}{\textit{Geweke diagnostic}} \\
+Total tests & 108 & 80 \\
+Passed & 103 (95.4\%) & 73 (91.3\%) \\
+Failed & 5 (4.6\%) & 7 (8.8\%) \\
 \hline
-
-Passed stationarity & 120 (100\%) & 92 (100\%) \\
-Passed half-width & 113 (94.2\%) & 92 (100\%) \\
-
+\multicolumn{3}{l}{\textit{Heidelberger--Welch diagnostic}} \\
+Stationarity passed & 108 (100\%) & 80 (100\%) \\
+Half-width passed & 101 (93.5\%) & 80 (100\%) \\
+Half-width failed & 7 (6.5\%) & 0 (0\%) \\
 \hline
 \end{tabular}
-
-\vspace{0.2cm}
-\begin{minipage}{0.95\textwidth}
-\footnotesize
-$^{*}$ The maximum reported $\widehat{R}$ for terminals
-is shared by the PageRank interior-mean intercept,
-the HHI interior-mean intercept, and the HHI
-boundary-component intercept.
-\end{minipage}
-
 \end{table}
 
-The terminal model exhibits
-satisfactory overall sampling
-behaviour: no post-burn-in divergences
-were recorded, and the maximum
-rank-normalised $\widehat{R}$
-was 1.003.
-The minimum bulk and tail ESS
-were 795 and 1,734, respectively, and although these values are lower
-than those obtained under the
-baseline specification, they
-remain compatible with adequate
-posterior exploration for the
-reported summaries.
-The Geweke diagnostic was
-satisfied in 115 of the 120
-parameter-chain tests, all tests passed the
-Heidelberger--Welch stationarity criterion, and the half-width test was
-passed by 113 of the 120 tests.
+The terminal model exhibits satisfactory convergence 
+and mixing diagnostics, with no post-warm-up divergences.
+Although effective sample sizes are lower than those 
+obtained under the baseline specification, both 
+rank-normalised $\widehat{R}$ and ESS values satisfy 
+the recommended diagnostic thresholds 
+\citep{vehtari2021rank}.
+The classical convergence diagnostics are also generally 
+favourable, with all stationarity tests satisfied and 
+a limited proportion of Geweke and half-width failures.
 
-Conversely, the chokepoint model exhibited less satisfactory sampling diagnostics. 
-Although 85 of the 92 parameter-chain tests satisfied the Geweke criterion, and all tests passed the 
-Heidelberger--Welch stationarity and half-width criteria, a total of 183 post-warm-up divergences were 
-recorded, with 168 concentrated in one chain and 15 in another. The maximum rank-normalised $\widehat{R}$ 
-was 1.040, while the minimum bulk and tail ESS were 112 and 202, respectively.
-These results suggest incomplete exploration of the posterior distribution, potentially associated 
-with difficult posterior geometry and insufficient mixing. In particular, the presence of divergences, 
-together with the low ESS values, indicates that the available posterior draws 
-may not adequately represent the target distribution.
-Consequently, the chokepoint posterior summaries should be interpreted cautiously, as the reported 
-credible intervals and posterior predictive results may be affected by incomplete posterior exploration.
+By contrast, the introduction of node-specific intercepts 
+results in more pronounced sampling difficulties for 
+chokepoints. Despite generally favourable classical 
+convergence diagnostics, the maximum rank-normalised 
+$\widehat{R}$ exceeds the recommended threshold of 1.01, 
+while the minimum bulk and tail ESS fall below 400.
+The least favourable mixing diagnostics are primarily 
+associated with continuous-response intercepts and 
+several node-specific effects.
 
-Additional trace plots, autocorrelation functions, and detailed diagnostic results are provided in Appendix~\ref{app:node_intercept_mcmc_diagnostics}.
+Moreover, although divergent transitions account for 
+only 0.153\% of the 120,000 retained draws, they are 
+concentrated in two chains, with 168 divergences in 
+one chain and 15 in another.
+Taken together, these results indicate difficulties 
+in posterior exploration and reduced Monte Carlo 
+precision for selected parameters.
+The chokepoint posterior summaries and predictive 
+results should therefore be interpreted with caution.
+
+Additional trace plots, autocorrelation functions, 
+divergence diagnostics, and detailed results of 
+the classical convergence tests are provided in 
+Appendix~\ref{app:node_intercept_mcmc_diagnostics}.
 
 \section{Rank-two model results}
 \label{sec:rank_two_results}
@@ -4202,7 +4188,7 @@ interpretation of the two latent dimensions and assesses
 whether the additional factor addresses the limitations
 identified under the preceding rank-one specifications.
 Both the terminal and chokepoint models were estimated
-using four MCMC chains, each with 5,000 burn-in iterations
+using four MCMC chains, each with 5,000 warm-up iterations
 and 10,000 retained draws, with a target acceptance
 probability of 0.80.
 
@@ -4310,7 +4296,7 @@ Its interpretation as a dimension associated with terminal centrality and tradin
 
 In contrast, the second factor loads positively on both articulation-point and incident-global-bridge probabilities, allowing the model to accommodate their positive observed association. 
 Notably, the incident-global-bridge probability exhibits the largest loading on this dimension, highlighting its prominent role in characterising the second factor.
-The second factor is also positively associated with both the interior mean of counterparty HHI and the probability that HHI equals one. 
+While the loading of the second factor on the interior mean of counterparty HHI is constrained to be positive for identification purposes, the estimated loading on the probability that HHI equals one is also positive.
 Holding the first factor fixed at zero, an increase in the second factor from zero to one raises the posterior median of expected HHI from approximately 0.583 to 0.972, with a median difference of 0.388 (95\% equal-tailed credible interval: $[0.352,0.420]$). 
 This substantial increase, largely driven by the boundary component, suggests that higher scores on the second dimension are associated with trading relationships approaching complete counterparty concentration, potentially limiting the availability of alternative trading partners.
 For dependence, the posterior interval of the second-factor interior loading includes zero. Nevertheless, its positive boundary loading translates into a modest increase in overall expected dependence, with a median difference of 0.033 (95\% equal-tailed credible interval: $[0.019,0.050]$) over the same factor contrast. 
@@ -4324,10 +4310,10 @@ While the first dimension largely reflects the distinction between importing and
 Selected terminals, including those highlighted in the preceding rank-one analyses, are labelled to facilitate the comparison of their estimated criticality profiles across model specifications.
 
 Several patterns identified under the baseline specification are preserved along the first latent dimension. 
-Rasgas LNG Terminal 3, which exhibited the highest average factor score under both the baseline model and the largest node-specific intercept, remains clearly separated from the other terminals along the first dimension (4.97), while exhibiting a considerably more moderate score on the second (0.17). 
+Rasgas LNG Terminal 3, which exhibited both the highest average factor score under the baseline model and the largest node-specific intercept, remains clearly separated from the other terminals along the first dimension (4.97), while exhibiting a considerably more moderate score on the second (0.17). 
 Similarly, Sabine Pass LNG Terminal, Yamal LNG Terminal, Nigeria LNG Terminal and Corpus Christi LNG Terminal retain relatively high first-factor scores but exhibit negative scores on the second dimension.
 These results suggest that their prominent position within the LNG maritime network is not necessarily accompanied by a high degree of structural vulnerability as characterised by the second factor. 
-Their more diversified trading relationships and lower topological vulnerability may therefore make them relatively resilient to disruptions, despite their considerable importance within the network.
+Their estimated profiles suggest that more diversified  trading relationships and lower topological vulnerability may mitigate some of the risks associated with disruptions, despite their considerable importance within the network.
 
 Conversely, Pichilingue LNG Terminal, Le Havre FSRU, Hakodate LNG Terminal, Pinghu LNG Terminal and Philippines LNG Terminal, which exhibited the five lowest average factor scores under the baseline specification, are characterised by negative first-factor scores but positive second-factor scores.
 Although these terminals occupy relatively less central positions within the network, their location in the two-dimensional latent space suggests that concentrated trading relationships and limited alternative connections may nevertheless constitute relevant aspects of their criticality.
@@ -4415,31 +4401,22 @@ While both rank-one specifications overestimated the strength of this negative a
 Nevertheless, the additional latent dimension does not uniformly improve the representation of all response associations. 
 The relationship between dependence and incident-global-bridge status remains poorly reproduced, particularly when distinguishing between importers and exporters. 
 Similarly, although the association between counterparty HHI and articulation-point status is better reproduced among exporters, its representation deteriorates among importers.
-Despite these remaining discrepancies, the mean absolute discrepancy across the 45 correlation checks decreases from 0.128 under the baseline specification and 0.130 under the random-intercept model to 0.089 under the rank-two specification. 
+Despite these remaining discrepancies, the mean absolute discrepancy between observed and replicated median correlations across the 45 correlation checks decreases from 0.128 under the baseline specification and 0.130 under the random-intercept model to 0.089 under the rank-two specification.
 This reduction indicates that introducing a second latent dimension improves the overall representation of the dependence structure among terminal indicators.
 
 \subsection{Chokepoint posterior analysis}
 \label{subsec:rank_two_chokepoint_results}
 
-For chokepoints, the factor-regression coefficients in 
-Table~\ref{tab:rank_two_chokepoint_beta} indicate that the 
-two latent dimensions are associated with different 
-characteristics of the maritime network.
-
-Lagged neighbour activity remains positively associated 
-with the first factor, whereas the posterior interval 
-for lagged voyage distance marginally includes zero.
-The latter exhibits a considerably stronger association 
-with the second factor, with a posterior mean of 0.213 
-and a 94\% HDI of $[0.139,0.288]$.
-Conversely, the association between neighbour activity 
-and the second factor is weak and uncertain.
+For maritime chokepoints, local network activity and voyage distance emerge as the main predictors distinguishing the two latent dimensions. 
+Lagged neighbour activity remains positively associated with the first factor, whereas the posterior interval for lagged voyage distance marginally includes zero. 
+A contrasting pattern emerges for the second dimension, which exhibits a stronger positive association with lagged voyage distance, while its association with neighbour activity is weak and uncertain (Table~\ref{tab:rank_two_chokepoint_beta}).
+These findings suggest that the first dimension is more closely related to local network activity, whereas the second appears to capture aspects of long-distance maritime connectivity, reflecting the geographical extent of the routes passing through a chokepoint.
+The implications of these differences for chokepoint criticality become clearer  through an examination of the corresponding response loadings in Table~\ref{tab:rank_two_chokepoint_loadings}, which are complemented by the fitted response curves provided in Appendix~\ref{app:rank_two_chokepoint_posterior}.
 
 \begin{table}[htbp]
 \centering
 \caption{Factor-regression coefficients for the rank-two 
-chokepoint model. Numeric predictors are standardised. 
-Intervals are 94\% HDIs.}
+chokepoint model.}
 \label{tab:rank_two_chokepoint_beta}
 \small
 \begin{tabular}{lrrrr}
@@ -4464,11 +4441,8 @@ Month cosine
 \end{tabular}
 \end{table}
 
-The response loadings reported in 
-Table~\ref{tab:rank_two_chokepoint_loadings} show that 
-the first factor preserves the interpretation established 
-under the rank-one specifications, combining centrality, 
-flow exposure, and structural importance.
+The first factor preserves the interpretation established under the rank-one specifications, combining centrality, flow exposure and structural importance. 
+In light of the estimated regression coefficients, this dimension of overall network importance is more pronounced among chokepoints operating within more active local network environments.
 
 \begin{table}[htbp]
 \centering
@@ -4505,63 +4479,39 @@ Probability of betweenness equal to zero
 \end{tabular}
 \end{table}
 
-The second factor introduces a distinction between 
-topological position and flow exposure. Its loading 
-on the interior mean of betweenness is positive, 
-whereas its loading on flow share is negative.
-Moreover, the probability of being connected to an 
-articulation point increases with the second factor, 
-while the corresponding loading on articulation-point 
-status itself has a posterior interval including zero.
+The second factor, in contrast, introduces a distinction between topological position and flow exposure. While its loading on the interior mean of betweenness is constrained to be positive for identification purposes, the estimated loading on flow share is negative. Moreover, higher scores along this dimension are associated with a greater probability of being connected to an articulation point, while the association with articulation-point status itself remains uncertain.
 
-The positive loading on the probability of zero 
-betweenness partially counteracts the positive interior 
-loading. Nevertheless, over a factor contrast from 
-zero to one, holding the first factor at zero, 
-the combined conditional expectation of betweenness 
-increases from approximately 0.00825 to 0.01012, 
-with a median difference of 0.00186 
-(95\% equal-tailed credible interval: $[0.00123,0.00255]$).
+The interpretation of betweenness requires consideration of both components of its distribution, since the positive loading on the probability of zero betweenness partially counteracts the positive interior loading. 
+Nevertheless, increasing the second factor from zero to one while holding the first factor fixed at zero leads to an increase in the posterior median of expected betweenness from approximately 0.00825 to 0.01012, with a median difference of 0.00186 (95\% equal-tailed credible interval: $[0.00123,0.00255]$). 
+Over the same factor contrast, the posterior median of expected flow share decreases from approximately 1.64\% to 1.20\%, corresponding to a median reduction of 0.44 percentage points (95\% equal-tailed credible interval for the difference: $[-0.51,-0.37]$ percentage points).
+Taken together, these results suggest that the second dimension captures a profile of chokepoint criticality in which topological intermediation is more pronounced relative to traffic exposure. 
+From an economic and geographical perspective, this distinction is particularly relevant because the structural importance of a maritime passage is not necessarily proportional to the volume of LNG transported through it:
+a chokepoint may play an intermediary role in connecting different parts of the network even when its share of observed LNG flows is comparatively low.
+The positive association between the second factor and lagged voyage distance further suggests that this profile of structural importance is particularly relevant to long-distance maritime connectivity, highlighting the potential role of these passages in connecting geographically distant parts of the LNG maritime network.
 
-Over the same contrast, the posterior median of expected 
-flow share decreases from approximately 1.64\% to 
-1.20\%, corresponding to a median reduction of 0.44 
-percentage points (95\% equal-tailed credible interval: 
-$[-0.51,-0.37]$ percentage points).
+Having established the interpretation of the two latent dimensions, Figure~\ref{fig:chokepoint_rank_two_scatter} illustrates how these distinct profiles of criticality emerge across individual maritime passages.
+As observed for terminals, the first factor preserves several patterns identified under the rank-one specifications, while the second dimension reveals differences among passages with comparable levels of overall network importance.
 
-From an economic and geographical perspective, the
-second factor suggests that the structural relevance
-of a maritime passage is not necessarily proportional
-to the volume of LNG traffic passing through it.
-A chokepoint may occupy an important intermediary
-position within the network even when its share of
-observed LNG flows is comparatively low.
+Gibraltar Strait, Taiwan Strait, the Suez Canal and Bab el-Mandeb Strait, which were among the five chokepoints with the highest average factor scores under the baseline specification, retain positive scores along the first dimension and also exhibit positive scores along the second. 
+The Strait of Malacca, despite similarly ranking among the most important passages under the baseline model, is instead characterised by a negative second-factor score. 
+This result is consistent with its geographical and economic role. As the shortest maritime route connecting Middle Eastern energy suppliers to East and Southeast Asian markets, the strait accommodates substantial LNG flows, which increased from 7.4 billion cubic feet per day in 2020 to 10.1 in 2024. 
+Nevertheless, alternative maritime routes exist through the Sunda and Lombok Straits \citep{eia2026chokepoints}. 
+Its criticality may therefore be more strongly associated with its substantial exposure to LNG flows than with its relative role in topological intermediation.
 
-The positive association with lagged voyage distance
-further suggests that this dimension is related to
-the geographical characteristics of the routes passing
-through a chokepoint, although it does not establish
-that longer routes are more vulnerable to disruptions.
+A particularly informative contrast emerges between the Strait of Hormuz and the Suez Canal. 
+The former, which exhibited the largest node-specific intercept under the random-intercept specification, combines a relatively high first-factor score with the lowest average score on the second dimension. 
+The Suez Canal, by contrast, exhibits positive scores on both factors. In light of the estimated response loadings, these contrasting positions suggest that the importance of the Strait of Hormuz is more strongly characterised by its exposure to LNG traffic, whereas the Suez Canal exhibits a profile relatively more oriented towards topological intermediation.
+This distinction is consistent with the geographical and economic functions of the two passages. The Strait of Hormuz accommodates substantial LNG exports from the Persian Gulf, with daily LNG flows remaining between 10.5 and 11.0 billion cubic feet throughout the period under investigation. 
+The Suez Canal, instead, provides a strategic connection between the Mediterranean Sea and the Red Sea, facilitating trade between geographically distant markets. The economic relevance of this geographical function became particularly evident following the disruptions in the Red Sea in late 2023, which led vessels to adopt longer and more costly routes around the Cape of Good Hope. Consequently, LNG flows through the Suez Canal declined from 4.1 billion cubic feet per day in 2023 to 0.5 in 2024, while those through the Strait of Hormuz remained relatively stable \citep{eia2026chokepoints}.
 
-The corresponding fitted response curves are provided
-in Appendix~\ref{app:rank_two_chokepoint_posterior}.
-
-Figure~\ref{fig:chokepoint_rank_two_scatter} provides a corresponding representation of maritime chokepoints in the two-dimensional latent space. As observed for terminals, the first factor preserves several patterns identified under the rank-one specifications, while the second dimension reveals differences among passages with comparable levels of overall network importance.
-
-Gibraltar Strait, Taiwan Strait, the Suez Canal and Bab el-Mandeb Strait, which were among the five chokepoints with the highest average factor scores under the baseline specification, retain positive scores along the first dimension and also exhibit positive scores along the second. Malacca Strait, despite similarly ranking among the most important passages under the baseline model, is instead characterised by a negative second-factor score.
-
-A particularly informative contrast emerges between the Strait of Hormuz and the Suez Canal. The former, which exhibited the largest node-specific intercept under the random-intercept specification, combines a relatively high first-factor score with the lowest average score on the second dimension. The Suez Canal, by contrast, exhibits positive scores on both factors. In light of the estimated response loadings, these contrasting positions suggest that the importance of the Strait of Hormuz is more strongly characterised by its exposure to LNG traffic, whereas the Suez Canal exhibits a profile relatively more oriented towards topological intermediation.
-
-The second dimension also provides additional insights into passages characterised by low factor scores under the baseline specification. Mona Passage, Magellan Strait, Windward Passage, Torres Strait and Sunda Strait retain negative scores along the first dimension but exhibit positive scores along the second. Torres Strait represents a particularly notable example: despite exhibiting the most negative node-specific intercept under the random-intercept specification, it records the highest time-averaged score on the second latent factor. This suggests that passages with relatively limited overall importance within the LNG maritime network may nevertheless exhibit a profile in which topological relevance is more pronounced relative to traffic exposure.
-
-From an economic perspective, these differences highlight the distinction between the volume of LNG potentially exposed to a disruption and the structural role of a passage within the maritime network. Chokepoints characterised by substantial traffic exposure may be particularly relevant because of the quantities of LNG transported through them, whereas passages with a more pronounced topological role may be important for maintaining connectivity between different parts of the network. The rank-two specification therefore provides a more differentiated characterisation of maritime chokepoint criticality, without directly quantifying the economic consequences of potential disruptions.
+The second dimension also provides additional insights into passages characterised by low factor scores under the baseline specification. The Mona Passage, the Strait of Magellan, the Windward Passage, the Torres Strait and the Sunda Strait retain negative scores along the first dimension but exhibit positive scores along the second. The Torres Strait represents a particularly notable example: despite exhibiting the most negative node-specific intercept under the random-intercept specification, it records the highest time-averaged score on the second latent factor. This suggests that passages with relatively limited overall importance within the LNG maritime network may nevertheless exhibit a profile in which topological relevance is more pronounced relative to traffic exposure. 
+Such differences would remain largely obscured under a unidimensional representation of chokepoint criticality.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/chokepoint_rank_two_factor_scatter.pdf}
     \caption{Two-dimensional representation of time-averaged
     posterior mean latent factor scores for maritime chokepoints.
-    Each point represents a chokepoint in the estimation sample.
     Dashed lines indicate zero on each latent dimension.}
     \label{fig:chokepoint_rank_two_scatter}
 \end{figure}
@@ -4569,26 +4519,9 @@ From an economic perspective, these differences highlight the distinction betwee
 \subsubsection{Chokepoint posterior predictive assessment}
 \label{subsubsec:rank_two_chokepoint_ppc}
 
-The marginal posterior predictive checks indicate that 
-the rank-two specification reproduces most of the 
-considered response statistics reasonably closely.
+The marginal posterior predictive checks indicate that the rank-two specification reproduces most of the considered response statistics reasonably closely. In particular, the discrepancies in the dispersion and quantiles of flow share identified under the baseline specification are substantially reduced. The remaining discrepancies concern the dispersion of PageRank and the lower tail of betweenness.
 
-In particular, the discrepancies in the dispersion 
-and quantiles of flow share identified under the 
-baseline specification are substantially reduced, 
-with the observed statistics lying within their 
-corresponding 95\% replicated intervals.
-The remaining marginal discrepancies concern the 
-dispersion of PageRank and the lower tail of 
-betweenness, for which the observed statistics 
-lie slightly outside their replicated intervals.
-
-Improvements are also observed in the joint 
-posterior predictive checks.
-Table~\ref{tab:rank_two_chokepoint_joint_ppc} 
-reports selected associations, including those 
-that were poorly reproduced under the preceding 
-specifications.
+The complete marginal and joint posterior predictive results are reported in Appendix~\ref{app:ppc_rank_two}, while Table~\ref{tab:rank_two_chokepoint_joint_ppc} reports selected response associations, highlighting improvements over the preceding specifications and remaining discrepancies.
 
 \begin{table}[htbp]
 \centering
@@ -4617,46 +4550,13 @@ AP--toAP
 \end{tabular}
 \end{table}
 
-The clearest improvements concern associations 
-involving flow share. The replicated median 
-correlation between PageRank and flow share 
-increases from 0.531 under the baseline model 
-and 0.609 under the random-intercept specification 
-to 0.646, compared with an observed value of 0.672.
+The clearest improvements concern associations involving flow share. 
+The replicated median correlation with PageRank increases from 0.531 under the baseline specification and 0.609 under the random-intercept model to 0.646 under the rank-two specification. 
+Similarly, the correlation with betweenness increases from 0.718 and 0.700, respectively, to 0.786. 
+By contrast, the association between PageRank and betweenness is adequately reproduced but does not improve relative to the baseline specification.
 
-Similarly, the replicated median correlation between 
-betweenness and flow share increases to 0.786, 
-compared with 0.718 and 0.700 under the two 
-rank-one specifications, respectively.
-In both cases, the observed correlations lie 
-within the rank-two replicated intervals.
-
-The association between PageRank and betweenness 
-is also adequately reproduced, although the 
-corresponding replicated median is slightly 
-further from the observed value than under 
-the baseline specification.
-
-The remaining discrepancies concern associations 
-involving the binary structural indicators. 
-In particular, the model continues to underestimate 
-the positive association between PageRank and 
-articulation-point status, as well as that between 
-articulation-point status and connection to an 
-articulation point.
-
-Overall, eight of the ten observed pairwise 
-correlations lie within their corresponding 
-95\% replicated intervals. The additional 
-latent dimension therefore appears particularly 
-useful for reproducing associations among 
-continuous measures of centrality and flow 
-exposure, although some limitations remain 
-in the representation of structural dependence.
-
-The complete marginal and joint posterior 
-predictive results are reported in 
-Appendix~\ref{app:ppc_rank_two}.
+Overall, eight of the ten observed pairwise correlations lie within their corresponding 95\% replicated intervals. 
+The additional latent dimension therefore appears particularly useful for reproducing associations among continuous measures of centrality and flow exposure, although the strength of certain associations involving binary structural indicators remains underestimated.
 
 \subsection{Sampling diagnostics}
 \label{subsec:rank_two_sampling_diagnostics}
@@ -4671,7 +4571,8 @@ summarises the main results for both rank-two models.
 \caption{Sampling diagnostics for the terminal and 
 chokepoint rank-two models. Geweke and 
 Heidelberger--Welch results refer to parameter-chain 
-tests for non-constant global parameters.}
+tests for distinct, non-constant global parameters, 
+excluding redundant parameter representations.}
 \label{tab:rank_two_sampling_diagnostics}
 \small
 \begin{tabular}{lcc}
@@ -4686,55 +4587,47 @@ Minimum bulk ESS & 2,070 & 622 \\
 Minimum tail ESS & 3,979 & 909 \\
 \hline
 \multicolumn{3}{l}{\textit{Geweke diagnostic}} \\
-Total tests & 196 & 148 \\
-Passed & 193 (98.5\%) & 129 (87.2\%) \\
-Failed & 3 (1.5\%) & 19 (12.8\%) \\
+Total tests & 160 & 112 \\
+Passed & 157 (98.1\%) & 99 (88.4\%) \\
+Failed & 3 (1.9\%) & 13 (11.6\%) \\
 \hline
 \multicolumn{3}{l}{\textit{Heidelberger--Welch diagnostic}} \\
-Stationarity passed & 196 (100\%) & 148 (100\%) \\
-Half-width passed & 189 (96.4\%) & 148 (100\%) \\
-Half-width failed & 7 (3.6\%) & 0 (0\%) \\
+Stationarity passed & 160 (100\%) & 112 (100\%) \\
+Half-width passed & 153 (95.6\%) & 112 (100\%) \\
+Half-width failed & 7 (4.4\%) & 0 (0\%) \\
 \hline
 \end{tabular}
 \end{table}
 
-Both models exhibit rank-normalised $\widehat{R}$ values
-close to one and relatively large effective sample sizes,
-although sampling efficiency is lower for the chokepoint
-specification. The classical convergence diagnostics
-are generally favourable, with a higher proportion of
-Geweke test failures for chokepoints and some
-Heidelberger--Welch half-width failures for terminals.
+Both models exhibit favourable convergence and mixing diagnostics. 
+The maximum rank-normalised $\widehat{R}$ remains below 
+the recommended threshold of 1.01, while the minimum 
+bulk and tail effective sample sizes exceed 400 in both 
+specifications \citep{vehtari2021rank}. 
+The classical convergence diagnostics are also generally 
+satisfactory, although a higher proportion of Geweke test 
+failures is observed for chokepoints and some 
+Heidelberger--Welch half-width failures occur for terminals.
+The latter partly concern parameters with posterior means 
+close to zero, for which the relative precision criterion 
+is particularly restrictive.
 
-Despite these generally favourable diagnostics, 
-both specifications exhibit post-warm-up divergences.
-For terminals, 71 divergent transitions are 
-distributed across the four chains, whereas 
-41 of the 43 divergences recorded for chokepoints 
-are concentrated in a single chain.
-
-Although divergent transitions represent a small 
-proportion of the retained draws, their presence 
-indicates difficulties in exploring certain 
-regions of the posterior distribution.
-Consequently, satisfactory $\widehat{R}$ values, 
-effective sample sizes, and classical convergence 
-diagnostics do not establish that the posterior 
-distribution has been explored adequately.
-
-The posterior estimates and predictive checks 
-presented in this section should therefore be 
-interpreted with appropriate caution. In particular, 
-the observed improvements in posterior predictive 
-performance provide evidence of the potential 
-benefits of the additional latent dimension, 
-but do not eliminate concerns regarding the 
-reliability of posterior exploration.
+A small proportion of post-warm-up divergent transitions 
+is recorded for both specifications, accounting for less 
+than 0.2\% of the 40,000 retained draws in each model. 
+For chokepoints, 41 of the 43 divergences are concentrated 
+in a single chain. 
+Although the otherwise favourable convergence and mixing 
+diagnostics are encouraging, the remaining divergences 
+indicate local difficulties in posterior exploration 
+\citep{stan_diagnostics}. 
+The possibility of residual sampling bias cannot therefore 
+be entirely excluded.
 
 Additional trace plots, autocorrelation functions, 
 divergence diagnostics, and detailed results of 
-the classical convergence tests are provided 
-in Appendix~\ref{app:ppc_rank_two}.
+the classical convergence tests are provided in 
+Appendix~\ref{app:rank_two_mcmc_diagnostics}.
 
 \section{Prior sensitivity results}
 \label{sec:prior_sensitivity}
@@ -8307,7 +8200,8 @@ Articulation point--Connected to AP & 0.1665 & 0.0701 & 0.0103 & 0.1435 \\
 \section{Rank-two specification}
 \label{app:ppc_rank_two}
 
-This section provides supplementary posterior results and sampling diagnostics for the lower-triangular rank-two specification. Both models were estimated using four chains, 5,000 warm-up iterations and 10,000 retained draws per chain, with a target acceptance probability of 0.80.
+This section provides supplementary posterior results for the lower-triangular rank-two specification, including fitted response functions and marginal and joint posterior predictive checks. 
+Both models were estimated using four chains, 5,000 warm-up iterations and 10,000 retained draws per chain, with a target acceptance probability of 0.80.
 
 
 \subsection{Terminal posterior results}
@@ -8362,7 +8256,7 @@ Observed statistics are compared with the corresponding statistics from 200 cond
 \begin{table}[htbp]
 \centering
 \small
-\caption{Marginal posterior predictive checks for the terminal model (all sample).}
+\caption{Marginal posterior predictive checks for the terminal model.}
 \label{tab:terminal_rank_two_marginal_all}
 \begin{tabular}{llrrr}
 \hline
@@ -8465,7 +8359,7 @@ An asterisk denotes an observed correlation outside the interval.
 \begin{table}[htbp]
 \centering
 \small
-\caption{Joint posterior predictive checks for the terminal model (all sample).}
+\caption{Joint posterior predictive checks for the terminal model.}
 \label{tab:terminal_rank_two_joint_all}
 \begin{tabular}{lrrr}
 \hline
@@ -8554,7 +8448,7 @@ GB--toAP & -0.047 & -0.020 & $[-0.077, 0.046]$ \\
 \subsubsection{Fitted response functions}
 
 
-Fitted response functions are showns for chokepoints as well through figures \ref{fig:chokepoint_rank_two_curves_1} and \ref{fig:chokepoint_rank_two_curves_2}, illustrating the response-specific contribution of each factor.
+The fitted response functions for chokepoints are shown in Figures~\ref{fig:chokepoint_rank_two_curves_1} and~\ref{fig:chokepoint_rank_two_curves_2}, illustrating the response-specific contribution of each latent dimension while holding the other factor fixed at zero.
 
 \begin{figure}[htbp]
 \centering
@@ -8601,7 +8495,7 @@ Observed statistics are compared with the corresponding statistics from 200 cond
 \begin{table}[htbp]
 \centering
 \small
-\caption{Marginal posterior predictive checks for the chokepoint model (all sample).}
+\caption{Marginal posterior predictive checks for the chokepoint model.}
 \label{tab:chokepoint_rank_two_marginal_all}
 \begin{tabular}{llrrr}
 \hline
@@ -8637,7 +8531,7 @@ An asterisk denotes an observed correlation outside the interval. These checks a
 \begin{table}[htbp]
 \centering
 \small
-\caption{Joint posterior predictive checks for the chokepoint model (all sample).}
+\caption{Joint posterior predictive checks for the chokepoint model.}
 \label{tab:chokepoint_rank_two_joint_all}
 \begin{tabular}{lrrr}
 \hline
@@ -8657,299 +8551,20 @@ AP--toAP & 0.166* & 0.076 & $[0.007, 0.159]$ \\
 \end{tabular}
 \end{table}
 
-\subsection{Sampling diagnostics}
-\label{app:rank_two_mcmc_diagnostics}
-
-\subsubsection{Terminal model}
-
-The trace plots provide a visual assessment of mixing across chains. Selected autocorrelation plots supplement the effective sample size diagnostics reported in the main text. The PageRank loading on the second factor is fixed at zero by construction and is therefore excluded from the interpretation of sampling diagnostics.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_01.png}
-\caption{Trace plots for the terminal rank-two model (panel 1).}
-\label{fig:terminal_rank_two_trace_01}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_02.png}
-\caption{Trace plots for the terminal rank-two model (panel 2).}
-\label{fig:terminal_rank_two_trace_02}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_03.png}
-\caption{Trace plots for the terminal rank-two model (panel 3).}
-\label{fig:terminal_rank_two_trace_03}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_04.png}
-\caption{Trace plots for the terminal rank-two model (panel 4).}
-\label{fig:terminal_rank_two_trace_04}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_05.png}
-\caption{Trace plots for the terminal rank-two model (panel 5).}
-\label{fig:terminal_rank_two_trace_05}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_06.png}
-\caption{Trace plots for the terminal rank-two model (panel 6).}
-\label{fig:terminal_rank_two_trace_06}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_07.png}
-\caption{Trace plots for the terminal rank-two model (panel 7).}
-\label{fig:terminal_rank_two_trace_07}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_08.png}
-\caption{Trace plots for the terminal rank-two model (panel 8).}
-\label{fig:terminal_rank_two_trace_08}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_09.png}
-\caption{Trace plots for the terminal rank-two model (panel 9).}
-\label{fig:terminal_rank_two_trace_09}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_10.png}
-\caption{Trace plots for the terminal rank-two model (panel 10).}
-\label{fig:terminal_rank_two_trace_10}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_11.png}
-\caption{Trace plots for the terminal rank-two model (panel 11).}
-\label{fig:terminal_rank_two_trace_11}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{images/terminal_rank_two_acf_01.png}
-\caption{Autocorrelation plot for a selected parameter of the terminal rank-two model (panel 1).}
-\label{fig:terminal_rank_two_acf_01}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{images/terminal_rank_two_acf_02.png}
-\caption{Autocorrelation plot for a selected parameter of the terminal rank-two model (panel 2).}
-\label{fig:terminal_rank_two_acf_02}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{images/terminal_rank_two_acf_03.png}
-\caption{Autocorrelation plot for a selected parameter of the terminal rank-two model (panel 3).}
-\label{fig:terminal_rank_two_acf_03}
-\end{figure}
-
-The remaining divergent transitions are examined using pair plots and parallel-coordinate plots of selected parameters. These plots are exploratory diagnostics and do not establish that the posterior estimates are unaffected by divergences.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Post-warm-up divergent transitions by chain for the terminal rank-two model. Chains are numbered from one.}
-\label{tab:terminal_rank_two_divergences}
-\begin{tabular}{lrrr}
-\hline
-Chain & Draws & Divergences & Rate (\%) \\
-\hline
-1 & 10000 & 9 & 0.09 \\
-2 & 10000 & 21 & 0.21 \\
-3 & 10000 & 21 & 0.21 \\
-4 & 10000 & 20 & 0.20 \\
-\hline
-\end{tabular}
-\end{table}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_divergences_pair.png}
-\caption{Pair plots highlighting divergent transitions for the terminal rank-two model.}
-\label{fig:terminal_rank_two_divergences_pair}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/terminal_rank_two_divergences_parallel.png}
-\caption{Parallel-coordinate plot highlighting divergent transitions for the terminal rank-two model.}
-\label{fig:terminal_rank_two_divergences_parallel}
-\end{figure}
-
-
-\subsubsection{Chokepoint model}
-
-The trace plots provide a visual assessment of mixing across chains. Selected autocorrelation plots supplement the effective sample size diagnostics reported in the main text. The PageRank loading on the second factor is fixed at zero by construction and is therefore excluded from the interpretation of sampling diagnostics.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_01.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 1).}
-\label{fig:chokepoint_rank_two_trace_01}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_02.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 2).}
-\label{fig:chokepoint_rank_two_trace_02}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_03.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 3).}
-\label{fig:chokepoint_rank_two_trace_03}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_04.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 4).}
-\label{fig:chokepoint_rank_two_trace_04}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_05.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 5).}
-\label{fig:chokepoint_rank_two_trace_05}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_06.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 6).}
-\label{fig:chokepoint_rank_two_trace_06}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_07.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 7).}
-\label{fig:chokepoint_rank_two_trace_07}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_08.png}
-\caption{Trace plots for the chokepoint rank-two model (panel 8).}
-\label{fig:chokepoint_rank_two_trace_08}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_01.png}
-\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 1).}
-\label{fig:chokepoint_rank_two_acf_01}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_02.png}
-\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 2).}
-\label{fig:chokepoint_rank_two_acf_02}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_03.png}
-\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 3).}
-\label{fig:chokepoint_rank_two_acf_03}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_04.png}
-\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 4).}
-\label{fig:chokepoint_rank_two_acf_04}
-\end{figure}
-
-The remaining divergent transitions are examined using pair plots and parallel-coordinate plots of selected parameters. These plots are exploratory diagnostics and do not establish that the posterior estimates are unaffected by divergences.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Post-warm-up divergent transitions by chain for the chokepoint rank-two model. Chains are numbered from one.}
-\label{tab:chokepoint_rank_two_divergences}
-\begin{tabular}{lrrr}
-\hline
-Chain & Draws & Divergences & Rate (\%) \\
-\hline
-1 & 10000 & 0 & 0.00 \\
-2 & 10000 & 41 & 0.41 \\
-3 & 10000 & 2 & 0.02 \\
-4 & 10000 & 0 & 0.00 \\
-\hline
-\end{tabular}
-\end{table}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_divergences_pair.png}
-\caption{Pair plots highlighting divergent transitions for the chokepoint rank-two model.}
-\label{fig:chokepoint_rank_two_divergences_pair}
-\end{figure}
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{images/chokepoint_rank_two_divergences_parallel.png}
-\caption{Parallel-coordinate plot highlighting divergent transitions for the chokepoint rank-two model.}
-\label{fig:chokepoint_rank_two_divergences_parallel}
-\end{figure}
-
 
 \clearpage
 
 \chapter{Model diagnostics}
 \label{app:model_diagnostics}
+
+This appendix provides additional diagnostic results complementing the model assessment presented in the main text. 
+The first section reports the prior predictive checks and sampling diagnostics associated with the prior sensitivity analysis. 
+The subsequent sections present detailed convergence and mixing diagnostics for the three model specifications considered in the empirical analysis.
+
+Sampling performance is assessed using rank-normalised $\widehat{R}$, bulk and tail effective sample sizes (ESS), the Geweke and Heidelberger--Welch diagnostics, and visual inspection of posterior densities, trace plots and within-chain autocorrelation functions.
+The Geweke diagnostic compares estimates obtained from the first 10\% and last 50\% of each chain, using $|Z|\leq 1.96$ as the reference criterion. 
+The Heidelberger--Welch procedure assesses stationarity and the Monte Carlo precision of posterior mean estimates, with the half-width criterion requiring the half-width of the 95\% Monte Carlo confidence interval to be less than 10\% of the absolute estimated mean.
+Additional divergence diagnostics are reported for the random-intercept and rank-two specifications. 
 
 \section{Prior sensitivity analysis}
 \label{app:prior_sensitivity}
@@ -8986,7 +8601,7 @@ Role-specific dependence
 \label{app:prior_sensitivity_diagnostics}
 
 Table~\ref{tab:prior_sensitivity_diagnostics} reports the maximum rank-normalised $\widehat{R}$ and minimum bulk and tail effective sample sizes for the original (ORG) and response-specific precision (RS) prior specifications of the rank-one models. 
-All four fits were obtained using four chains, each with 1,500 burn-in iterations and 2,000 retained draws, providing comparable sampling configurations.
+All four fits were obtained using four chains, each with 1,500 warm-up iterations and 2,000 retained draws, providing comparable sampling configurations.
 
 For terminals, the minimum bulk ESS was associated with the lagged exporter coefficient under both specifications, while the minimum tail ESS concerned the HHI boundary loading under ORG and a latent factor mean under RS. 
 For chokepoints, the betweenness precision parameter exhibited the lowest bulk ESS under both specifications, decreasing from 472 under ORG to 359 under RS. 
@@ -9049,10 +8664,10 @@ values are reported to two decimal places.
 
 \end{table}
 
-\section{Rank-one MCMC convergence diagnostics}
+\section{Baseline rank-one specification}
 \label{app:mcmc_diagnostics}
 
-\subsection{R-hat and Effective Sample Sizes}
+\subsection{R-hat and effective sample sizes}
 
 Table~\ref{tab:baseline_detailed_mixing}
 reports the maximum rank-normalised $\widehat{R}$
@@ -9119,7 +8734,7 @@ Node type & Diagnostic & Value & Parameter \\
 \vspace{0.2cm}
 \footnotesize
 \textit{Note:} Both models were estimated using
-four chains, each with 20,000 burn-in iterations
+four chains, each with 20,000 warm-up iterations
 and 30,000 retained draws. Maximum $\widehat{R}$
 values are reported to three decimal places.
 \end{minipage}
@@ -9128,11 +8743,6 @@ values are reported to three decimal places.
 
 \subsection{Geweke diagnostic}
 
-The Geweke diagnostic compares estimates obtained
-from the first 10\% and last 50\% of each chain.
-The reference criterion was $|Z|\leq 1.96$,
-corresponding to a two-sided significance level
-of 0.05.
 For terminals, 98 out of 104 parameter-chain
 tests (94.2\%) satisfied this criterion, while
 6 tests (5.8\%) exceeded the reference value.
@@ -9177,9 +8787,6 @@ Node type & Parameter & Chain & $Z$ \\
 
 \subsection{Heidelberger--Welch diagnostic}
 
-The Heidelberger--Welch procedure assesses
-stationarity and the Monte Carlo precision
-of posterior mean estimates.
 All 104 terminal and 76 chokepoint
 parameter-chain tests satisfied the
 stationarity criterion.
@@ -9224,11 +8831,6 @@ Node type & Parameter & Chain & Excluded draws \\
 
 \end{table}
 
-The half-width test assesses the precision
-of posterior mean estimates by requiring
-the half-width of the 95\% Monte Carlo
-confidence interval to be less than 10\%
-of the absolute estimated mean.
 All 76 chokepoint tests satisfied this
 criterion. For terminals, 100 out of 104
 tests passed, while the remaining four
@@ -9362,7 +8964,7 @@ sample size statistics.
 The figures presented in this section show within-chain autocorrelation
 functions for selected global parameters from the baseline
 models estimated using four chains, each with 20,000
-burn-in iterations and 30,000 retained draws.
+warm-up iterations and 30,000 retained draws.
 Parameters were selected based on the lowest bulk ESS among
 regression coefficients and response loadings, the lowest
 bulk and tail ESS among all global parameters, and the
@@ -9474,10 +9076,11 @@ substantial, effective sample sizes.
     \label{fig:chokepoint_acf_appendix}
 \end{figure}
 
-\section{Random-intercept rank-one MCMC convergence diagnostics}
+
+\section{Random-intercept rank-one specification}
 \label{app:node_intercept_mcmc_diagnostics}
 
-This subsection provides additional convergence and mixing diagnostics for the random-intercept rank-one specifications complementing the discussion in Chapter~\ref{chap:results}.
+This section provides additional convergence and mixing diagnostics for the random-intercept rank-one specifications complementing the discussion in Chapter~\ref{chap:results}.
 The tables report rank-normalised $\widehat{R}$ statistics and bulk and tail effective sample sizes (ESS) for selected global parameters and node-specific intercepts.
 For the terminal model, the reported global parameters include those exhibiting the least favourable mixing diagnostics, together with the standard deviation 
 of the node-specific intercepts. For the chokepoint model, particular attention is given to the response intercepts and node-specific effects, for which convergence difficulties were identified.
@@ -9486,6 +9089,8 @@ The additional diagnostics confirm substantial differences in sampling performan
 For terminals, the least favourable diagnostics are associated primarily with response intercepts, while the node-specific effects exhibit comparatively satisfactory mixing.
 For chokepoints, the continuous-response and several node-specific intercepts exhibit low effective sample sizes, whereas the node-effect standard deviation exhibits substantially better mixing diagnostics. 
 These results indicate that the posterior summaries of individual chokepoint effects should be interpreted cautiously, as the available samples may not adequately characterise their posterior distributions.
+
+\subsection{R-hat and effective sample sizes}
 
 \begin{table}[H]
 \centering
@@ -9584,6 +9189,115 @@ CP027 & 1.036 & 124 & 253 \\
 \end{tabular}
 \end{table}
 
+\subsection{Geweke diagnostic}
+
+For terminals, 103 of 108 tests (95.4\%) satisfied the reference criterion. For chokepoints, 73 of 80 tests (91.2\%) satisfied the reference criterion. Table~\ref{tab:ri_geweke_details} reports the exceedances.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Parameter-chain combinations with absolute Geweke Z-scores exceeding 1.96.}
+\label{tab:ri_geweke_details}
+\begin{tabular}{llrr}
+\toprule
+Node type & Parameter & Chain & $Z$ \\
+\midrule
+Terminal & Capacity coefficient & 4 & 2.091 \\
+Terminal & HHI boundary loading & 2 & 2.152 \\
+Terminal & Node-effect SD ($\sigma_\mu$) & 2 & 2.173 \\
+Terminal & HHI precision & 3 & 2.209 \\
+Terminal & Dependence precision & 3 & -2.716 \\
+Chokepoint & toAP loading & 3 & 2.225 \\
+Chokepoint & Betweenness boundary intercept & 3 & -2.459 \\
+Chokepoint & Betweenness boundary intercept & 4 & -2.699 \\
+Chokepoint & Betweenness boundary loading & 1 & 2.470 \\
+Chokepoint & Betweenness boundary loading & 4 & 3.324 \\
+Chokepoint & Node-effect SD ($\sigma_\mu$) & 3 & -2.412 \\
+Chokepoint & Node-effect SD ($\sigma_\mu$) & 4 & -2.355 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Heidelberger--Welch diagnostic}
+
+For terminals, 108 of 108 tests satisfied the stationarity criterion, including 12 requiring additional initial-draw exclusions. The half-width criterion was satisfied in 101 of 108 tests. For chokepoints, 80 of 80 tests satisfied the stationarity criterion, including 9 requiring additional initial-draw exclusions. The half-width criterion was satisfied in 80 of 80 tests. These exclusions apply only to the diagnostic procedure.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Parameter-chain combinations requiring additional initial-draw exclusions.}
+\label{tab:ri_heidel_stationarity}
+\begin{tabular}{llrr}
+\toprule
+Node type & Parameter & Chain & Excluded draws \\
+\midrule
+Terminal & Voyage distance coefficient & 2 & 6,000 \\
+Terminal & Lagged exporter coefficient & 3 & 3,000 \\
+Terminal & AP loading & 2 & 9,000 \\
+Terminal & GB loading & 2 & 9,000 \\
+Terminal & toAP intercept & 1 & 6,000 \\
+Terminal & HHI boundary loading & 2 & 6,000 \\
+Terminal & Node-effect SD ($\sigma_\mu$) & 2 & 9,000 \\
+Terminal & PageRank precision & 2 & 12,000 \\
+Terminal & HHI precision & 2 & 15,000 \\
+Terminal & PageRank interior loading & 2 & 12,000 \\
+Terminal & HHI interior loading & 2 & 9,000 \\
+Terminal & Dependence interior loading & 2 & 12,000 \\
+Chokepoint & Neighbour activity coefficient & 2 & 12,000 \\
+Chokepoint & Month cosine coefficient & 1 & 3,000 \\
+Chokepoint & Month cosine coefficient & 4 & 3,000 \\
+Chokepoint & Betweenness boundary loading & 1 & 3,000 \\
+Chokepoint & Betweenness boundary loading & 2 & 9,000 \\
+Chokepoint & Betweenness boundary loading & 4 & 3,000 \\
+Chokepoint & Node-effect SD ($\sigma_\mu$) & 2 & 15,000 \\
+Chokepoint & Node-effect SD ($\sigma_\mu$) & 3 & 6,000 \\
+Chokepoint & Node-effect SD ($\sigma_\mu$) & 4 & 3,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Parameter-chain combinations failing the half-width criterion. Relative half-widths are reported as ratios.}
+\label{tab:ri_heidel_halfwidth}
+\begin{tabular}{llrr}
+\toprule
+Node type & Parameter & Chain & Relative half-width \\
+\midrule
+Terminal & HHI interior intercept & 1 & 0.202 \\
+Terminal & HHI interior intercept & 2 & 0.206 \\
+Terminal & HHI interior intercept & 3 & 0.165 \\
+Terminal & HHI interior intercept & 4 & 0.212 \\
+Terminal & HHI boundary intercept & 1 & 0.108 \\
+Terminal & HHI boundary intercept & 2 & 0.103 \\
+Terminal & HHI boundary intercept & 4 & 0.105 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Trace plots}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/terminal_node_int_trace_01.png}
+    \caption{Posterior density estimates and trace plots for selected factor-regression coefficients in the terminal random-intercept rank-one model. Different colours represent the four MCMC chains.}
+    \label{fig:terminal_node_trace_01}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/chokepoint_node_int_trace_03.png}
+    \caption{Posterior density estimates and trace plots for the PageRank, betweenness centrality, and monthly flow-share intercepts in the chokepoint random-intercept rank-one model. The traces illustrate persistent fluctuations and slow mixing.}
+    \label{fig:chokepoint_node_trace_03}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/terminal_node_int_trace_04.png}
+    \caption{Posterior density estimates and trace plots for selected response-specific parameters in the terminal random-intercept rank-one model, including the connected-to-articulation-point loading and continuous-response intercepts.}
+    \label{fig:terminal_node_trace_04}
+\end{figure}
+
+\clearpage
+\subsection{Autocorrelation diagnostics}
 
 \begin{figure}[p]
     \centering
@@ -9599,20 +9313,6 @@ CP027 & 1.036 & 124 & 253 \\
     plot shows the PageRank continuous-response intercept.
     The four curves in each plot represent the individual MCMC chains.}
     \label{fig:terminal_node_acf}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{images/terminal_node_int_trace_01.png}
-    \caption{Posterior density estimates and trace plots for selected factor-regression coefficients in the terminal random-intercept rank-one model. Different colours represent the four MCMC chains.}
-    \label{fig:terminal_node_trace_01}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{images/terminal_node_int_trace_04.png}
-    \caption{Posterior density estimates and trace plots for selected response-specific parameters in the terminal random-intercept rank-one model, including the connected-to-articulation-point loading and continuous-response intercepts.}
-    \label{fig:terminal_node_trace_04}
 \end{figure}
 
 \begin{figure}[p]
@@ -9637,23 +9337,359 @@ CP027 & 1.036 & 124 & 253 \\
     \label{fig:chokepoint_node_acf}
 \end{figure}
 
+\clearpage
+\subsection{Divergence diagnostics}
+
+The terminal model exhibits no post-warm-up divergences. For chokepoints, 183 divergent transitions are recorded, predominantly in the second chain.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Post-warm-up divergent transitions by chain.}
+\label{tab:ri_divergences}
+\begin{tabular}{llrrr}
+\toprule
+Node type & Chain & Draws & Divergences & Rate (\%) \\
+\midrule
+Terminal & 1 & 30,000 & 0 & 0.000 \\
+Terminal & 2 & 30,000 & 0 & 0.000 \\
+Terminal & 3 & 30,000 & 0 & 0.000 \\
+Terminal & 4 & 30,000 & 0 & 0.000 \\
+Chokepoint & 1 & 30,000 & 15 & 0.050 \\
+Chokepoint & 2 & 30,000 & 168 & 0.560 \\
+Chokepoint & 3 & 30,000 & 0 & 0.000 \\
+Chokepoint & 4 & 30,000 & 0 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Rank-two specification}
+\label{app:rank_two_mcmc_diagnostics}
+
+\subsection{R-hat and effective sample sizes}
+
+Both models were estimated using four chains with 5,000 warm-up iterations and 10,000 retained draws per chain. The flow-share precision parameter exhibits the least favourable mixing diagnostics for chokepoints.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Detailed global-parameter convergence and mixing diagnostics for the rank-two models.}
+\label{tab:rank_two_detailed_mixing}
+\begin{tabular}{llrl}
+\toprule
+Node type & Diagnostic & Value & Parameter \\
+\midrule
+Terminal & Maximum $\widehat{R}$ & 1.002 & Lagged exporter coefficient (F1) \\
+Terminal & Minimum bulk ESS & 2,070 & PageRank precision \\
+Terminal & Minimum tail ESS & 3,979 & PageRank precision \\
+Chokepoint & Maximum $\widehat{R}$ & 1.005 & Flow share precision \\
+Chokepoint & Minimum bulk ESS & 622 & Flow share precision \\
+Chokepoint & Minimum tail ESS & 909 & Flow share precision \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Geweke diagnostic}
+
+For terminals, 157 of 160 tests (98.1\%) satisfied the reference criterion. For chokepoints, 99 of 112 tests (88.4\%) satisfied the reference criterion. Table~\ref{tab:r2_geweke_details} reports the exceedances.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Parameter-chain combinations with absolute Geweke Z-scores exceeding 1.96.}
+\label{tab:r2_geweke_details}
+\begin{tabular}{llrr}
+\toprule
+Node type & Parameter & Chain & $Z$ \\
+\midrule
+Terminal & Voyage distance coefficient (F2) & 4 & 2.940 \\
+Terminal & Month cosine coefficient (F1) & 3 & -3.150 \\
+Terminal & toAP loading (F2) & 4 & 2.810 \\
+Chokepoint & Voyage distance coefficient (F1) & 1 & 2.236 \\
+Chokepoint & Voyage distance coefficient (F2) & 3 & -3.006 \\
+Chokepoint & Month cosine coefficient (F2) & 3 & 2.035 \\
+Chokepoint & AP loading (F1) & 1 & -3.106 \\
+Chokepoint & AP loading (F2) & 1 & -2.691 \\
+Chokepoint & AP loading (F2) & 3 & -1.996 \\
+Chokepoint & toAP loading (F1) & 2 & -2.208 \\
+Chokepoint & toAP loading (F2) & 3 & -2.714 \\
+Chokepoint & toAP intercept & 2 & -2.015 \\
+Chokepoint & toAP intercept & 3 & -2.434 \\
+Chokepoint & Betweenness interior loading (F2) & 1 & -2.583 \\
+Chokepoint & Flow share interior loading (F2) & 1 & -2.219 \\
+Chokepoint & Flow share interior loading (F2) & 3 & -2.345 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Heidelberger--Welch diagnostic}
+
+For terminals, 160 of 160 tests satisfied the stationarity criterion, including 6 requiring additional initial-draw exclusions. The half-width criterion was satisfied in 153 of 160 tests. For chokepoints, 112 of 112 tests satisfied the stationarity criterion, including 14 requiring additional initial-draw exclusions. The half-width criterion was satisfied in 112 of 112 tests. These exclusions apply only to the diagnostic procedure.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Parameter-chain combinations requiring additional initial-draw exclusions.}
+\label{tab:r2_heidel_stationarity}
+\begin{tabular}{llrr}
+\toprule
+Node type & Parameter & Chain & Excluded draws \\
+\midrule
+Terminal & Month cosine coefficient (F1) & 2 & 2,000 \\
+Terminal & Month cosine coefficient (F2) & 4 & 2,000 \\
+Terminal & Lagged exporter coefficient (F1) & 3 & 1,000 \\
+Terminal & toAP loading (F2) & 3 & 2,000 \\
+Terminal & PageRank interior intercept & 3 & 1,000 \\
+Terminal & HHI boundary loading (F1) & 3 & 1,000 \\
+Chokepoint & Neighbour activity coefficient (F1) & 1 & 4,000 \\
+Chokepoint & Neighbour activity coefficient (F1) & 2 & 3,000 \\
+Chokepoint & Month sine coefficient (F1) & 1 & 3,000 \\
+Chokepoint & Month sine coefficient (F1) & 4 & 1,000 \\
+Chokepoint & Month sine coefficient (F2) & 2 & 4,000 \\
+Chokepoint & Month cosine coefficient (F2) & 2 & 3,000 \\
+Chokepoint & AP loading (F1) & 1 & 1,000 \\
+Chokepoint & AP loading (F2) & 1 & 3,000 \\
+Chokepoint & toAP intercept & 2 & 1,000 \\
+Chokepoint & PageRank precision & 1 & 3,000 \\
+Chokepoint & Flow share precision & 2 & 3,000 \\
+Chokepoint & Betweenness interior loading (F2) & 1 & 2,000 \\
+Chokepoint & Flow share interior loading (F1) & 1 & 3,000 \\
+Chokepoint & Flow share interior loading (F2) & 1 & 1,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Parameter-chain combinations failing the half-width criterion. Relative half-widths are reported as ratios.}
+\label{tab:r2_heidel_halfwidth}
+\begin{tabular}{llrr}
+\toprule
+Node type & Parameter & Chain & Relative half-width \\
+\midrule
+Terminal & Lagged exporter coefficient (F2) & 1 & 0.856 \\
+Terminal & Lagged exporter coefficient (F2) & 2 & 0.867 \\
+Terminal & Lagged exporter coefficient (F2) & 3 & 0.559 \\
+Terminal & Lagged exporter coefficient (F2) & 4 & 1.313 \\
+Terminal & HHI interior intercept & 2 & 0.124 \\
+Terminal & HHI interior intercept & 3 & 0.136 \\
+Terminal & HHI interior intercept & 4 & 0.110 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The lagged exporter coefficient on the second factor has a posterior mean close to zero, making the relative half-width criterion particularly demanding for this parameter.
+
+\subsection{Trace plots}
+
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{images/chokepoint_node_int_trace_01.png}
-    \caption{Posterior density estimates and trace plots for the four factor-regression coefficients in the chokepoint random-intercept rank-one model.}
-    \label{fig:chokepoint_node_trace_01}
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_01.png}
+\caption{Trace plots for the terminal rank-two model (panel 1).}
+\label{fig:terminal_rank_two_trace_01}
 \end{figure}
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{images/chokepoint_node_int_trace_03.png}
-    \caption{Posterior density estimates and trace plots for the PageRank, betweenness centrality, and monthly flow-share intercepts in the chokepoint random-intercept rank-one model. The traces illustrate persistent fluctuations and slow mixing.}
-    \label{fig:chokepoint_node_trace_03}
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_02.png}
+\caption{Trace plots for the terminal rank-two model (panel 2).}
+\label{fig:terminal_rank_two_trace_02}
 \end{figure}
 
-%
-%           BIBLIOGRAPHY
-%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_03.png}
+\caption{Trace plots for the terminal rank-two model (panel 3).}
+\label{fig:terminal_rank_two_trace_03}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_04.png}
+\caption{Trace plots for the terminal rank-two model (panel 4).}
+\label{fig:terminal_rank_two_trace_04}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_05.png}
+\caption{Trace plots for the terminal rank-two model (panel 5).}
+\label{fig:terminal_rank_two_trace_05}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_06.png}
+\caption{Trace plots for the terminal rank-two model (panel 6).}
+\label{fig:terminal_rank_two_trace_06}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_07.png}
+\caption{Trace plots for the terminal rank-two model (panel 7).}
+\label{fig:terminal_rank_two_trace_07}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_08.png}
+\caption{Trace plots for the terminal rank-two model (panel 8).}
+\label{fig:terminal_rank_two_trace_08}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_09.png}
+\caption{Trace plots for the terminal rank-two model (panel 9).}
+\label{fig:terminal_rank_two_trace_09}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_10.png}
+\caption{Trace plots for the terminal rank-two model (panel 10).}
+\label{fig:terminal_rank_two_trace_10}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/terminal_rank_two_trace_11.png}
+\caption{Trace plots for the terminal rank-two model (panel 11).}
+\label{fig:terminal_rank_two_trace_11}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_01.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 1).}
+\label{fig:chokepoint_rank_two_trace_01}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_02.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 2).}
+\label{fig:chokepoint_rank_two_trace_02}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_03.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 3).}
+\label{fig:chokepoint_rank_two_trace_03}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_04.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 4).}
+\label{fig:chokepoint_rank_two_trace_04}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_05.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 5).}
+\label{fig:chokepoint_rank_two_trace_05}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_06.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 6).}
+\label{fig:chokepoint_rank_two_trace_06}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_07.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 7).}
+\label{fig:chokepoint_rank_two_trace_07}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/chokepoint_rank_two_trace_08.png}
+\caption{Trace plots for the chokepoint rank-two model (panel 8).}
+\label{fig:chokepoint_rank_two_trace_08}
+\end{figure}
+
+\clearpage
+\subsection{Autocorrelation diagnostics}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/terminal_rank_two_acf_01.png}
+\caption{Autocorrelation plot for a selected parameter of the terminal rank-two model (panel 1).}
+\label{fig:terminal_rank_two_acf_01}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/terminal_rank_two_acf_02.png}
+\caption{Autocorrelation plot for a selected parameter of the terminal rank-two model (panel 2).}
+\label{fig:terminal_rank_two_acf_02}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/terminal_rank_two_acf_03.png}
+\caption{Autocorrelation plot for a selected parameter of the terminal rank-two model (panel 3).}
+\label{fig:terminal_rank_two_acf_03}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_01.png}
+\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 1).}
+\label{fig:chokepoint_rank_two_acf_01}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_02.png}
+\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 2).}
+\label{fig:chokepoint_rank_two_acf_02}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_03.png}
+\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 3).}
+\label{fig:chokepoint_rank_two_acf_03}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/chokepoint_rank_two_acf_04.png}
+\caption{Autocorrelation plot for a selected parameter of the chokepoint rank-two model (panel 4).}
+\label{fig:chokepoint_rank_two_acf_04}
+\end{figure}
+
+\clearpage
+\subsection{Divergence diagnostics}
+
+Divergences are infrequent but concentrated predominantly in the second chain for chokepoints. Their low frequency does not establish that posterior exploration is unaffected.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Post-warm-up divergent transitions by chain.}
+\label{tab:r2_divergences}\label{tab:terminal_rank_two_divergences}\label{tab:chokepoint_rank_two_divergences}
+\begin{tabular}{llrrr}
+\toprule
+Node type & Chain & Draws & Divergences & Rate (\%) \\
+\midrule
+Terminal & 1 & 10,000 & 9 & 0.090 \\
+Terminal & 2 & 10,000 & 21 & 0.210 \\
+Terminal & 3 & 10,000 & 21 & 0.210 \\
+Terminal & 4 & 10,000 & 20 & 0.200 \\
+Chokepoint & 1 & 10,000 & 0 & 0.000 \\
+Chokepoint & 2 & 10,000 & 41 & 0.410 \\
+Chokepoint & 3 & 10,000 & 2 & 0.020 \\
+Chokepoint & 4 & 10,000 & 0 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \printbibliography
 
 \end{document}
