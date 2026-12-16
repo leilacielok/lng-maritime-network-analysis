@@ -3127,32 +3127,27 @@ Lagged exporter indicator & 1.395 & $[1.303,1.489]$ \\
 
 From an economic perspective, these findings suggest that the structural position of LNG terminals is closely associated with their commercial function and infrastructure characteristics. 
 In particular, the strong positive association with exporter status is consistent with the asymmetric organisation of global LNG trade, in which supply is concentrated among a relatively limited number of exporting countries, while importing markets are more geographically dispersed \citep{ief2026lng}. 
-This asymmetry may contribute to the prominence of exporting facilities within the maritime network, consistent with previous research documenting the uneven distribution of connectivity and the importance of major trading hubs in global LNG transportation \citep{peng2021mappinglng}. 
-The positive association with terminal capacity further suggests that infrastructure scale is related to network importance, even after accounting for the terminal's commercial role. 
-Larger facilities may support more extensive shipping connections, although the estimated relationship does not establish a causal effect of capacity on network position.
-The weaker positive associations with lagged neighbour activity and voyage distance suggest that within this specification, the terminal's position is also related to the characteristics of its trading connections. 
-Greater activity among neighbouring nodes may reflect participation in more active trading relationships, while longer average voyages may be associated with connections across geographically distant markets. 
+This asymmetry may contribute to the prominence of exporting facilities within the maritime network, consistent with previous research documenting the uneven distribution of connectivity and the importance of major trading hubs \citep{peng2021mappinglng}.
+The positive association with terminal capacity further suggests that infrastructure scale is related to network importance, even after accounting for the terminal's commercial role. Larger facilities may support more extensive shipping connections, although the estimated relationship does not establish a causal effect of capacity on network position.
+Furthermore, the weaker positive associations with lagged neighbour activity and voyage distance suggest that network importance is also related to the characteristics of a terminal's trading connections, potentially reflecting its integration into more active trading environments and its participation in geographically extensive shipping routes.
 
-The response loadings in Table~\ref{tab:simple_loadings}
-provide further insight into the interpretation of the
-terminal factor by describing associations with the
-interior means of bounded responses, the probabilities
-of binary outcomes, and the boundary probabilities.
+The response loadings in Table~\ref{tab:simple_loadings} provide further insight into the interpretation of the
+terminal factor by describing associations with the interior means of bounded responses, the probabilities of binary outcomes, and the boundary probabilities.
 
-The clearest pattern combines increasing PageRank with decreasing counterparty concentration. In particular, higher factor values correspond to both a lower interior
-mean for HHI and a reduced probability that HHI equals one. From an economic perspective, this suggests that terminals occupying more central positions in the LNG maritime network tend to maintain more diversified trading relationships,
-consistently with the uneven distribution of connectivity and the presence of major trading hubs in the global LNG network discussed by \textcite{peng2021mappinglng}. 
-Diversification has long been recognised as a relevant dimension of energy security, as it can reduce exposure to disruptions affecting individual sources or trading partners (Stirling, 1994). 
-The magnitude of the HHI relationship becomes clearer when expressed in the original response units. As the factor increases
-from 0 to 1, the posterior median of the expected HHI decreases from approximately 0.66 to 0.38, with
-a median difference of $-0.289$ (95\% equal-tailed credible interval: $[-0.311,-0.266]$), incorporating both the interior Beta component and the point mass at one.
-This substantial reduction in concentration reinforces the interpretation of the factor as being associated with more diversified trading relationships, although diversification alone does not establish resilience to disruptions.
+The clearest pattern combines increasing PageRank with decreasing counterparty concentration. 
+In particular, higher factor values correspond to both a lower interior mean for HHI and a reduced probability that HHI equals one.
+The magnitude of this relationship becomes clearer when expressed in the original response units. 
+As the factor increases from zero to one, the posterior median of expected HHI decreases from approximately 0.66 to 0.38, with a median difference of $-0.289$ (95\% equal-tailed credible interval: $[-0.311,-0.266]$), incorporating both the interior Beta component and the point mass at one.
+This substantial reduction in concentration suggests that terminals occupying more central positions in the LNG maritime network tend to maintain more diversified trading relationships. 
+Diversification has long been recognised as a means of managing risk and uncertainty in energy supply systems \citep{stirling1994diversity}. 
+In the context of LNG trade, more diversified trading relationships may reduce exposure to disruptions affecting individual counterparties. 
+Nevertheless, diversification alone does not establish resilience to disruptions.
 
-The structural indicators show contrasting relationships:the probability of being an articulation point increases
-with the factor, while the probability of being incident to a global
-bridge decreases. These findings suggest that different dimensions of structural importance do not necessarily coincide. 
-In particular, terminals with higher factor values may occupy positions that are important for maintaining overall network connectivity, while terminals incident to global bridges may instead be associated with individual connections for which no alternative path exists in the observed network, 
+The structural indicators show contrasting relationships: the probability of being an articulation point increases with the factor, while the probability of being incident to a global bridge decreases. 
+These findings suggest that different dimensions of structural importance do not necessarily coincide. 
+In particular, terminals with higher factor values may occupy positions that are important for maintaining overall network connectivity, while terminals incident to global bridges may instead be associated with individual connections for which no alternative path exists in the observed network.
 suggesting that centrality and topological vulnerability capture complementary aspects of the maritime trading system. 
+Centrality and topological vulnerability therefore capture complementary aspects of the maritime trading system.
 For the indicator of adjacency to an articulation point, the posterior interval includes zero, providing no clear evidence of a directional association.
 
 \begin{table}[htbp]
@@ -3205,31 +3200,33 @@ Mugardos LNG Terminal, located in Galicia, Spain, has an estimated latent factor
 compared with $2.73$ for Sabine Pass LNG Terminal, located in Cameron Parish, Louisiana, in June 2024. 
 Their observed PageRank values are 0.011 and 0.039, respectively, while their counterparty HHI values are 1.00 and 0.17. 
 Mugardos is classified as an importer and has an incident global bridge, whereas Sabine Pass is an exporter without one. 
-These observations were selected to illustrate contrasting positions along the latent dimension 
-while avoiding the most extreme cases, and display differences which are broadly consistent with the estimated relationships between the latent factor and the terminal 
-responses presented above, although the two observations also differ in commercial role.
+The relatively high factor score and low counterparty concentration observed for Sabine Pass are consistent with its extensive participation in international LNG trade: 
+during the first nine months of 2024, the terminal exported 338 LNG cargoes to 35 countries, recording the largest export volume among US LNG terminals \citep{doe2024lngseptember}.
 
-An additional case of interest is Rasgas LNG Terminal 3, Qatar, which exhibits the highest posterior mean latent factor 
-score in the estimation sample, approximately $6.38$ in June 2020. Its posterior mean factor score can be decomposed into a systematic 
-component $\mathbf{x}_n^\top\boldsymbol{\beta}\approx 1.84$
-and a residual component $z_n\approx 4.55$, indicating a substantial deviation from the 
-position explained by the observed covariates. 
-Importantly, this deviation is not confined to a single observation: across its 59 terminal-month observations, Rasgas exhibits a positive posterior 
-mean residual in every month, with an average of approximately $3.13$. Similar, although less pronounced, patterns are 
-observed for other terminals, including Fos Tonkin, Yamal and Sabine Pass, whose residual components remain predominantly 
-positive over time. Conversely, terminals such as Cameroon FLNG and Sakhalin II exhibit consistently negative posterior 
-mean residuals. Table~\ref{tab:baseline_terminal_residuals} in the Appendix provides descriptive summaries of these 
-patterns. 
+An additional case of interest is Rasgas LNG Terminal 3, Qatar, which exhibits the highest posterior mean latent factor score in the estimation sample, approximately $6.38$ in June 2020. 
+The terminal forms part of the Ras Laffan liquefaction complex, a major centre of global LNG production with an aggregate capacity of 77 million tonnes per annum \citep{iea2026gasmarket}. 
+Its high factor score should therefore be considered in the broader context of Qatar's role in global LNG supply, accounting for nearly 20\% of worldwide LNG exports in 2024 \citep{eia2025qatar}.
+However, its posterior mean factor score can be decomposed 
+into a systematic component $\mathbf{x}_n^\top\boldsymbol{\beta}\approx 1.84$ and a residual component $z_n\approx 4.55$, indicating 
+a substantial deviation from the position explained by the observed covariates.
+Importantly, this deviation is not confined to a single 
+observation: across its 59 terminal-month observations, 
+Rasgas exhibits a positive posterior mean residual in every 
+month, with an average of approximately $3.13$. 
+Similar, although less pronounced, patterns are observed 
+for other terminals, including Fos Tonkin, Yamal and 
+Sabine Pass, whose residual components remain predominantly 
+positive over time. Conversely, terminals such as Cameroon 
+FLNG and Sakhalin II exhibit consistently negative posterior 
+mean residuals. Table~\ref{tab:baseline_terminal_residuals} 
+in the Appendix provides descriptive summaries of these patterns.
 
-To complement the observation-level examples, Figure~\ref{fig:terminal_factor_map} illustrates the geographical distribution 
-of posterior mean latent factor scores averaged over time for each terminal in the estimation sample. 
-The highest average factor scores are observed among major LNG export terminals located in geographically distinct regions, 
-including the Middle East, North America, Russia and West Africa. This pattern is consistent with the strong positive association 
-between lagged exporter status and the latent factor identified in Table~\ref{tab:simple_beta}. Conversely, terminals with the 
-lowest average scores are also distributed across different geographical areas, with several located in East and Southeast Asia. 
-Overall, the spatial distribution does not suggest that high or low factor values are confined to a single geographical region. 
-Rather, the geographical representation reinforces the interpretation of the latent factor as a network-related dimension associated 
-with terminal characteristics and commercial roles, rather than geographical location alone.
+To complement the observation-level examples, Figure~\ref{fig:terminal_factor_map} illustrates the geographical distribution of posterior mean latent factor scores averaged over time for each terminal in the estimation sample. 
+The highest average factor scores are observed among major LNG export terminals located in geographically distinct regions, including the Middle East, North America, Russia and West Africa. 
+This pattern is consistent with the strong positive association between lagged exporter status and the latent factor identified in Table~\ref{tab:simple_beta}. 
+It is also worth noting that the United States, Australia, Qatar and Russia ranked among the world's largest LNG exporters in 2024 \citep{eia2025lngexports}. 
+Conversely, terminals with the lowest average scores are also distributed across different geographical areas, with several located in East and Southeast Asia. 
+Overall, neither high nor low factor scores appear to be confined to a specific geographical region.
 
 \begin{figure}[htbp]
 \centering
@@ -3375,6 +3372,8 @@ unlike the terminal specification, where the latter association is not clearly e
 The negative loading on the probability that betweenness equals zero is consistent with
 this pattern, as higher factor values are associated with a lower probability of zero betweenness, further reinforcing
 the positive relationship between the factor and its overall conditional expectation.
+From an economic perspective, this combination is particularly relevant because disruptions affecting high-scoring chokepoints may simultaneously interfere with substantial LNG flows and compromise connectivity between different parts of the maritime network. 
+The latent factor therefore provides a synthetic measure of overall chokepoint importance, rather than a measure based exclusively on traffic volumes.
 
 \begin{table}[htbp]
 \centering
@@ -3424,6 +3423,10 @@ Appendix~\ref{app:chokepoint_residuals}, Table~\ref{tab:chokepoint_residual_summ
 The five highest and five lowest time-averaged scores are highlighted  in Figure ~\ref{fig:chokepoint_factor_map} to illustrate the spatial persistent variations in the estimated latent dimension.
 The highest average factor scores are associated with Gibraltar Strait, Taiwan Strait, Suez Canal, Malacca Strait, and Bab el-Mandeb Strait, 
 all located along major maritime corridors connecting Europe, the Middle East, and Asia. 
+The geographical position of these passages helps contextualise their estimated network importance. 
+The Strait of Gibraltar connects the Atlantic Ocean with the Mediterranean Sea, while the Taiwan Strait lies along major shipping routes serving East Asian markets. 
+Their high factor scores illustrate the importance of passages connecting major maritime corridors and geographically dispersed LNG markets.
+
 Conversely, the lowest average scores are observed for Mona Passage and Windward Passage in the Caribbean, Magellan Strait at the 
 southern tip of South America, and Torres Strait and Sunda Strait in the Indo-Pacific region.
 Notably, the coexistence of relatively high and low factor scores among geographically proximate chokepoints in Southeast Asia suggests 
@@ -3678,38 +3681,14 @@ Lagged exporter indicator
 \hline
 \end{tabular}
 \end{table}
-Compared with the baseline specification,
-the coefficient associated with lagged
-neighbour activity decreases from 0.096
-to 0.016, and its posterior interval
-now includes zero. The coefficient for
-lagged voyage distance remains positive
-but is less precisely estimated, with
-its interval also including zero.
-These changes suggest that some of the
-associations identified under the baseline
-model may have reflected persistent
-differences between terminals that are
-now represented by the random intercepts.
-In contrast, terminal capacity and lagged exporter
-status remain positively associated with the latent
-factor even after accounting for unobserved
-terminal-specific heterogeneity.
-However, their posterior intervals
-are considerably wider than under
-the baseline specification, indicating
-greater uncertainty in separating
-covariate associations from persistent
-node-specific differences.
+Compared with the baseline specification, the coefficient associated with lagged neighbour activity decreases from 0.096 to 0.016, and its posterior interval now includes zero. 
+The coefficient for lagged voyage distance remains positive but is less precisely estimated, with its interval also including zero.
+These changes suggest that some of the associations identified under the baseline model may have reflected persistent differences between terminals that are now represented by the random intercepts.
+In contrast, terminal capacity and lagged exporter status remain positively associated with the latent factor even after accounting for unobserved terminal-specific heterogeneity.
+However, their posterior intervals are considerably wider than under the baseline specification, indicating greater uncertainty in separating covariate associations from persistent node-specific differences.
 A further change concerns terminal age:
-whereas its posterior interval included
-zero under the baseline specification,
-the random-intercept model yields a
-negative posterior mean of $-0.326$,
-with a 94\% HDI of $[-0.558,-0.089]$,
-indicating a negative conditional
-association between terminal age and
-the latent factor.
+whereas its posterior interval included zero under the baseline specification, the random-intercept model yields a negative posterior mean of $-0.326$, with a 94\% HDI of $[-0.558,-0.089]$, indicating a negative conditional association between terminal age and the latent factor.
+One possible interpretation is that more recently developed LNG infrastructure may be better aligned with the evolving geographical distribution of global LNG demand and supply. 
 
 The response loadings reported in Table~\ref{tab:node_terminal_loadings} 
 preserve the main directional relationships identified
@@ -3781,6 +3760,10 @@ At the opposite end, Sakhalin II LNG Terminal and Cameroon FLNG Terminal exhibit
 consistent with the predominantly negative residuals identified in the baseline analysis. 
 Oman Qalhat LNG Terminal, Punta Europa LNG Terminal, and Elba Island LNG Terminal also display negative node-specific intercepts, indicating
 that their latent factor values tend to be lower than those predicted by the observed covariates alone.
+
+From an economic perspective, one possible source of this persistent heterogeneity lies in the contractual organisation of LNG trade. 
+Differences in contract duration, destination flexibility and participation in international LNG trading portfolios may influence the stability and geographical extent of a terminal's trading relationships \citep{iea2024gassecurity,iea2025gas}. 
+Such characteristics are not explicitly represented by the observed covariates and may therefore contribute to the heterogeneity captured by the node-specific intercepts. 
 
 \begin{figure}[htbp]
     \centering
@@ -3988,8 +3971,7 @@ the directions observed under the baseline model.
 \caption{Posterior estimates of response
 loadings for the chokepoint random-intercept
 model. Bounded interior means and
-probabilities use logit links.
-Intervals are 94\% HDIs.}
+probabilities use logit links.}
 \label{tab:node_chokepoint_loadings}
 \small
 \begin{tabular}{lrr}
@@ -4026,6 +4008,7 @@ to represent a dimension associated
 with chokepoint centrality, flow
 exposure, and structural importance.
 
+
 The node-specific intercepts provide further evidence of persistent heterogeneity across chokepoints. 
 Figure~\ref{fig:node_chokepoint_effects} presents their posterior distributions for all 24 chokepoints, ordered by posterior mean.
 The estimates reveal considerable heterogeneity across maritime passages, with both positive and negative effects 
@@ -4038,6 +4021,17 @@ Conversely, Torres Strait exhibits the most negative effect (approximately $-4.0
 Magellan Strait ($-3.73$), Mona Passage ($-3.17$), and Sunda Strait ($-2.25$). These negative intercepts indicate systematically 
 lower latent factor values relative to the covariate-based predictions, a pattern which is broadly consistent with the lower factor 
 scores observed for several of these passages in the baseline specification.
+
+The particularly large positive effect estimated for 
+the Strait of Hormuz is consistent with its geographical 
+position and the concentration of LNG export infrastructure 
+within the Persian Gulf. In 2024, approximately 20\% of 
+global LNG trade passed through this strait, with limited 
+alternative routes available for supplying these volumes 
+to international markets \citep{eia2025hormuz,iea2026hormuz}. 
+Such persistent geographical constraints may contribute 
+to differences in chokepoint importance that are not 
+fully captured by the observed covariates.
 
 \begin{figure}[htbp]
     \centering
@@ -4501,7 +4495,7 @@ Its criticality may therefore be more strongly associated with its substantial e
 A particularly informative contrast emerges between the Strait of Hormuz and the Suez Canal. 
 The former, which exhibited the largest node-specific intercept under the random-intercept specification, combines a relatively high first-factor score with the lowest average score on the second dimension. 
 The Suez Canal, by contrast, exhibits positive scores on both factors. In light of the estimated response loadings, these contrasting positions suggest that the importance of the Strait of Hormuz is more strongly characterised by its exposure to LNG traffic, whereas the Suez Canal exhibits a profile relatively more oriented towards topological intermediation.
-This distinction is consistent with the geographical and economic functions of the two passages. The Strait of Hormuz accommodates substantial LNG exports from the Persian Gulf, with daily LNG flows remaining between 10.5 and 11.0 billion cubic feet throughout the period under investigation. 
+Consistent with the economic role discussed under the random-intercept specification, LNG flows through the Strait of Hormuz remained substantial and relatively stable throughout the period under investigation, ranging between 10.5 and 11.0 billion cubic feet per day.
 The Suez Canal, instead, provides a strategic connection between the Mediterranean Sea and the Red Sea, facilitating trade between geographically distant markets. The economic relevance of this geographical function became particularly evident following the disruptions in the Red Sea in late 2023, which led vessels to adopt longer and more costly routes around the Cape of Good Hope. Consequently, LNG flows through the Suez Canal declined from 4.1 billion cubic feet per day in 2023 to 0.5 in 2024, while those through the Strait of Hormuz remained relatively stable \citep{eia2026chokepoints}.
 
 The second dimension also provides additional insights into passages characterised by low factor scores under the baseline specification. The Mona Passage, the Strait of Magellan, the Windward Passage, the Torres Strait and the Sunda Strait retain negative scores along the first dimension but exhibit positive scores along the second. The Torres Strait represents a particularly notable example: despite exhibiting the most negative node-specific intercept under the random-intercept specification, it records the highest time-averaged score on the second latent factor. This suggests that passages with relatively limited overall importance within the LNG maritime network may nevertheless exhibit a profile in which topological relevance is more pronounced relative to traffic exposure. 
