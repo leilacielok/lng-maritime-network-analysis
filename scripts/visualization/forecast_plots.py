@@ -9,8 +9,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
-MODELS = ['baseline','node_effects','rank_two','naive_persistence','historical_mean']
-LABEL = dict(zip(MODELS,['Baseline','Node-specific intercept','Rank-two','Naive persistence','Historical mean']))
+MODELS = ['baseline','node_effects','rank_two']
+LABEL = dict(zip(MODELS,['Baseline','Node-specific intercept','Rank-two']))
 RESP = {'chokepoint':['pagerank','betweenness','share_monthly_network_flow','is_articulation_point','connected_to_articulation_point'], 'terminal':['role_specific_pagerank','counterparty_hhi_terminal','role_specific_dependence','is_articulation_point','has_incident_global_bridge','connected_to_articulation_point']}
 NAMES = dict(zip(['pagerank','role_specific_pagerank','betweenness','share_monthly_network_flow','counterparty_hhi_terminal','role_specific_dependence','is_articulation_point','has_incident_global_bridge','connected_to_articulation_point'],['PageRank','PageRank','Betweenness','Flow share','HHI','Dependence','AP','GB','toAP']))
 BINARY = set(RESP['terminal'][3:])
@@ -33,13 +33,21 @@ def load(base,kind,run,file):
     return {m:pd.read_csv(base/kind/m/run/file) for m in MODELS}
 
 def legend(fig,ax):
-    h,l=ax.get_legend_handles_labels(); fig.legend(h,l,loc='upper center',ncol=min(5,len(l)),fontsize=9)
+    entries = {}
+    for axis in fig.axes:
+        handles, labels = axis.get_legend_handles_labels()
+        for handle, label in zip(handles, labels):
+            entries.setdefault(label, handle)
+    if entries:
+        fig.legend(list(entries.values()), list(entries), loc='upper center',
+                   ncol=min(5, len(entries)), fontsize=9)
 
 def horizon_plots(data, responses,out):
-    for metric in ['rmse','mae','proper_score']:
-        fig,axes=grid(len(responses))
-        for ax,r in zip(axes,responses):
-            col=('brier' if r in BINARY else 'crps') if metric=='proper_score' else metric
+    for metric in ['rmse','crps']:
+        selected = [r for r in responses if r not in BINARY] if metric == 'crps' else responses
+        fig,axes=grid(len(selected))
+        for ax,r in zip(axes,selected):
+            col=metric
             for m,d in data.items():
                 g=d[d.response.eq(r)].copy()
                 if 'period_month' in g: g['horizon']=pd.to_datetime(g.period_month).dt.month
@@ -67,13 +75,15 @@ def calibration(data,responses,out):
         ax.set(title=NAMES[r],xlabel='Mean predicted probability',ylabel='Observed frequency',xlim=(-.02,1.02),ylim=(-.02,1.02)); ax.set_aspect('equal')
     legend(fig,axes[0]); save(fig,out,'calibration'); pd.concat(rows).to_csv(out/'calibration_bins.csv',index=False)
 
-def skill(data,responses,out):
-    for benchmark in MODELS[3:]:
-        fig,ax=plt.subplots(figsize=(9,5)); y=np.arange(len(responses)); width=.24
-        ref=data[benchmark].set_index('response').rmse.reindex(responses)
-        for j,m in enumerate(MODELS[:3]):
-            val=1-data[m].set_index('response').rmse.reindex(responses)/ref.replace(0,np.nan); ax.barh(y+(j-1)*width,val,height=width,label=LABEL[m])
-        ax.axvline(0,color='black',lw=1); ax.set(yticks=y,yticklabels=[NAMES[r] for r in responses],xlabel=f'RMSE skill relative to {LABEL[benchmark]}'); ax.invert_yaxis(); ax.legend(); save(fig,out,'skill_'+benchmark)
+def ratios(base,run,kind,responses,out):
+    t=pd.read_csv(base/'summary'/run/'cumulative_rmse_ratios.csv')
+    t=t[t.node_type.eq(kind)].copy(); t['month']=pd.to_datetime(t.period_month).dt.month
+    fig,axes=grid(len(responses))
+    for ax,r in zip(axes,responses):
+        g=t[t.response.eq(r)].sort_values('month')
+        for m in MODELS[1:]: ax.plot(g.month,g[m+'_ratio'],marker='o',ms=3,label=LABEL[m])
+        ax.axhline(1,color='black',ls='--',lw=1); ax.set(title=NAMES[r],xlabel='Evaluation month (2024)',ylabel='Cumulative RMSE ratio',xticks=[1,3,6,9,12]); ax.grid(alpha=.2)
+    legend(fig,axes[0]); save(fig,out,'cumulative_rmse_ratios')
 
 def selected_nodes(panel, data, kind, responses, origin, out, count, automatic=False, models=None):
     key='node_id' if kind=='chokepoint' else 'terminal_id'; pr=responses[0]
@@ -86,7 +96,7 @@ def selected_nodes(panel, data, kind, responses, origin, out, count, automatic=F
         ids = CUSTOM_NODES[kind]
         missing = [node for node in ids if node not in ranks.index]
         if missing:
-            raise ValueError(f'Selected nodes lack eligible training or test data: {missing}')
+            ids = [node for node in ids if node in ranks.index]
     if not len(ids): raise ValueError('No eligible nodes for selected forecasts')
     pd.DataFrame({'node_id':ids,'historical_mean_pagerank':ranks.loc[ids].values}).to_csv(out/'selected_nodes.csv',index=False)
     for m in (models or MODELS[:3]):
@@ -99,12 +109,12 @@ def selected_nodes(panel, data, kind, responses, origin, out, count, automatic=F
             legend(fig,axes[0]); save(fig,out,f'node_forecasts_{m}_{r}')
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--run-name',default='forecast_5000_10000'); p.add_argument('--forecast-dir',type=Path,default=ROOT/'outputs/forecasting'); p.add_argument('--panel-dir',type=Path,default=ROOT/'data/processed/model_ready'); p.add_argument('--output-dir',type=Path); p.add_argument('--node-type',choices=['all','terminal','chokepoint'],default='all'); p.add_argument('--n-nodes',type=int,default=6); p.add_argument('--skip-node-forecasts',action='store_true'); p.add_argument('--only-node-forecasts',action='store_true'); p.add_argument('--auto-nodes',action='store_true'); p.add_argument('--forecast-model',choices=['all']+MODELS[:3],default='all'); a=p.parse_args(); plt.rcParams.update({'font.size':10,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False})
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--run-name',default='expanding_window'); p.add_argument('--forecast-dir',type=Path,default=ROOT/'outputs/forecasting'); p.add_argument('--panel-dir',type=Path,default=ROOT/'data/processed/model_ready'); p.add_argument('--output-dir',type=Path); p.add_argument('--node-type',choices=['all','terminal','chokepoint'],default='all'); p.add_argument('--n-nodes',type=int,default=6); p.add_argument('--skip-node-forecasts',action='store_true'); p.add_argument('--only-node-forecasts',action='store_true'); p.add_argument('--auto-nodes',action='store_true'); p.add_argument('--forecast-model',choices=['all']+MODELS[:3],default='all'); a=p.parse_args(); plt.rcParams.update({'font.size':10,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False})
     for kind in RESP if a.node_type=='all' else [a.node_type]:
         out=(a.output_dir or a.forecast_dir/'figures'/a.run_name)/kind; out.mkdir(parents=True,exist_ok=True); r=RESP[kind]
         d=load(a.forecast_dir,kind,a.run_name,'scored_predictions.csv')
         if not a.only_node_forecasts:
-            h=load(a.forecast_dir,kind,a.run_name,'metrics_by_month.csv' if (a.forecast_dir/kind/'baseline'/a.run_name/'metrics_by_month.csv').exists() else 'metrics_by_horizon.csv'); s=load(a.forecast_dir,kind,a.run_name,'metrics_by_response.csv'); horizon_plots(h,r,out); scatter(d,r,out); calibration(d,r,out); skill(s,r,out)
+            h=load(a.forecast_dir,kind,a.run_name,'metrics_by_month.csv' if (a.forecast_dir/kind/'baseline'/a.run_name/'metrics_by_month.csv').exists() else 'metrics_by_horizon.csv'); s=load(a.forecast_dir,kind,a.run_name,'metrics_by_response.csv'); horizon_plots(h,r,out); scatter(d,r,out); calibration(d,r,out); ratios(a.forecast_dir,a.run_name,kind,r,out)
         if not a.skip_node_forecasts:
             path=a.panel_dir/f'{kind}_criticality_model_panel.csv'; config=json.loads((a.forecast_dir/kind/'baseline'/a.run_name/'run_config.json').read_text()); selected_nodes(pd.read_csv(path),d,kind,r,pd.Timestamp(config['origin']),out,a.n_nodes,a.auto_nodes,None if a.forecast_model=='all' else [a.forecast_model])
         print(f'Figures saved to {out}')
