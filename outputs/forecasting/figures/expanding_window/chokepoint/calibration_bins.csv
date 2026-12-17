@@ -1,0 +1,23 @@
+bin,p,freq,n,model,response
+"(0.6, 0.7]",0.690492919752878,0.8695652173913043,23,baseline,is_articulation_point
+"(0.7, 0.8]",0.7241905168366111,0.775,200,baseline,is_articulation_point
+"(0.3, 0.4]",0.3613955827526866,1.0,2,node_effects,is_articulation_point
+"(0.4, 0.5]",0.47317501236655896,0.6,5,node_effects,is_articulation_point
+"(0.5, 0.6]",0.5454148640372336,0.7142857142857143,28,node_effects,is_articulation_point
+"(0.6, 0.7]",0.6425499019749543,0.8,70,node_effects,is_articulation_point
+"(0.7, 0.8]",0.7427319524558634,0.6176470588235294,34,node_effects,is_articulation_point
+"(0.8, 0.9]",0.8645564249217946,0.8589743589743589,78,node_effects,is_articulation_point
+"(0.9, 1.0]",0.9047162036789453,1.0,6,node_effects,is_articulation_point
+"(0.6, 0.7]",0.6989526224184242,1.0,2,rank_two,is_articulation_point
+"(0.7, 0.8]",0.7251337739346823,0.7828054298642534,221,rank_two,is_articulation_point
+"(0.8, 0.9]",0.8798913855881506,0.945,200,baseline,connected_to_articulation_point
+"(0.9, 1.0]",0.9039994688973184,0.9565217391304348,23,baseline,connected_to_articulation_point
+"(0.4, 0.5]",0.4575355713103526,0.5,2,node_effects,connected_to_articulation_point
+"(0.5, 0.6]",0.5877554119487985,0.5,2,node_effects,connected_to_articulation_point
+"(0.6, 0.7]",0.6783726759189084,1.0,9,node_effects,connected_to_articulation_point
+"(0.7, 0.8]",0.7612200636045068,0.84,25,node_effects,connected_to_articulation_point
+"(0.8, 0.9]",0.8479538235715295,0.9466666666666667,75,node_effects,connected_to_articulation_point
+"(0.9, 1.0]",0.9638739952707669,0.9818181818181818,110,node_effects,connected_to_articulation_point
+"(0.7, 0.8]",0.776155398114458,0.8125,16,rank_two,connected_to_articulation_point
+"(0.8, 0.9]",0.8594005703618643,0.9507042253521126,142,rank_two,connected_to_articulation_point
+"(0.9, 1.0]",0.9141327590894291,0.9692307692307692,65,rank_two,connected_to_articulation_point

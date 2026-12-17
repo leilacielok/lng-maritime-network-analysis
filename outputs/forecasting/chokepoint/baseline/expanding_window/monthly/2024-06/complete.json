@@ -1,0 +1,19 @@
+{
+  "period_month": "2024-06-01",
+  "train_rows": 1037,
+  "train_nodes": 24,
+  "forecast_nodes": 20,
+  "eligible_test_rows": 18,
+  "scored_nodes": 18,
+  "elapsed_seconds": 1355.107769299997,
+  "divergences": 0,
+  "max_rhat": 1.0,
+  "min_ess_bulk": 2199.0,
+  "min_ess_tail": 4633.0,
+  "global_max_rhat": 1.0024562735435227,
+  "global_min_ess_bulk": 2199.124635943785,
+  "global_min_ess_tail": 4633.475894462551,
+  "local_max_rhat": 1.0007661502913636,
+  "local_min_ess_bulk": 14237.673053576455,
+  "local_min_ess_tail": 18275.84594974277
+}
