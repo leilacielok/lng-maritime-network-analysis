@@ -4868,36 +4868,40 @@ The response-specific precision specification (RS) therefore serves as a sensiti
 indicating that the main posterior findings are reasonably robust under the alternative 
 prior specifications considered, while the identified predictive limitations remain largely unresolved.
 
-\section{Model comparison: out-of-sample predictive performance}
+\section{Model comparison}
 \label{sec:model_comparison}
 
-The preceding sections have examined the ability of the three model specifications to characterise the dependence structure among the observed network criticality indicators and to capture heterogeneity across nodes. To complement this analysis, their predictive performance is compared through an out-of-sample forecasting exercise. This comparison provides an additional perspective on the extent to which introducing persistent node-specific heterogeneity or increasing the dimensionality of the latent space contributes to the prediction of future network criticality indicators.
+The preceding sections have examined the ability of the three model specifications to characterise the dependence structure among the observed network criticality indicators and to capture heterogeneity across nodes. To complement this analysis, their predictive performance is compared through an out-of-sample forecasting exercise, which provides an additional perspective on the extent to which introducing persistent node-specific heterogeneity or increasing the dimensionality of the latent space contributes to the prediction of future network criticality indicators.
 
-The comparison is conducted separately for the terminal and chokepoint networks, using the baseline specification as a benchmark against which the predictive performance of the two extended specifications is assessed. Particular attention is devoted to both the overall predictive accuracy and the evolution of relative predictive performance throughout the evaluation period.
+The comparison is conducted separately for the terminal and chokepoint networks, using the baseline specification as a benchmark against which the predictive performance of the two extended specifications is assessed. 
+Particular attention is devoted to both the overall predictive accuracy and the evolution of relative predictive performance throughout the evaluation period.
 
 \subsection{Expanding-window forecasting strategy}
 \label{subsec:forecasting_methodology}
 
-The predictive performance of the three model specifications is evaluated through a rolling one-step-ahead forecasting exercise with an expanding estimation window. The period from January 2020 to December 2023 constitutes the initial training sample, while the twelve months of 2024 are used for out-of-sample evaluation.
+The predictive performance of the three model specifications is evaluated through a rolling one-step-ahead forecasting exercise with an expanding estimation window. 
+The period from January 2020 to December 2023 constitutes the initial training sample, while the twelve months of 2024 are used for out-of-sample evaluation.
 
 Let \(t=1,\ldots,60\) denote the monthly periods from January 2020 to December 2024, and let \(\mathcal{D}_t\) denote the set of eligible node-month observations available up to and including month \(t\). The initial training sample is therefore given by \(\mathcal{D}_{48}\). At each forecast origin \(t=48,\ldots,59\), the models are estimated conditional on \(\mathcal{D}_t\), and predictions are generated for month \(t+1\).
-
 Once the observations for month \(t+1\) become available, they are incorporated into the estimation sample, such that
 
-\begin{equation}
+\begin{equation*}
 \mathcal{D}_{t+1}
 =
 \mathcal{D}_t \cup \mathcal{O}_{t+1},
-\end{equation}
+\end{equation*}
 where \(\mathcal{O}_{t+1}\) denotes the set of eligible observations associated with month \(t+1\). The models are subsequently re-estimated using the expanded training sample. This procedure is repeated until predictions for December 2024 are obtained, progressively increasing the amount of information available for estimation while maintaining a constant forecasting horizon of one month.
 
 At each iteration, the lagged covariates are updated using the information available at the forecast origin, and the standardisation of the numerical covariates is performed using the corresponding training sample. Covariates whose evolution is known in advance, such as the seasonal terms and terminal age, are updated accordingly.
+Consistently with the construction of the estimation sample, only node-month observations characterised by consecutive monthly activity and the availability of the required lagged covariates are eligible for estimation. 
+Out-of-sample predictive performance is evaluated on observations satisfying the same eligibility criteria and corresponding to nodes already included in the training sample used to generate the predictions for that month.
+To ensure comparability, all three specifications are evaluated on the same set of eligible out-of-sample observations.
 
 Let \(\boldsymbol{\theta}_m\) denote the model parameters associated with specification \(m\), including the node-specific intercepts where applicable. At each forecast origin, posterior inference is performed through MCMC sampling, yielding draws from
 
-\begin{equation}
+\begin{equation*}
 p_m(\boldsymbol{\theta}_m \mid \mathcal{D}_t).
-\end{equation}
+\end{equation*}
 
 For node \(i\), the one-step-ahead posterior predictive distribution of the response vector \(\mathbf{y}_{i,t+1}\), conditional on the corresponding covariate vector \(\mathbf{x}_{i,t+1}\), is given by
 
@@ -4910,8 +4914,6 @@ For node \(i\), the one-step-ahead posterior predictive distribution of the resp
 \int \int
 p_m(\mathbf{y}_{i,t+1}
 \mid \mathbf{f}_{i,t+1},\boldsymbol{\theta}_m)
-\\
-&\qquad \times
 p_m(\mathbf{f}_{i,t+1}
 \mid \mathbf{x}_{i,t+1},\boldsymbol{\theta}_m)
 p_m(\boldsymbol{\theta}_m \mid \mathcal{D}_t)
@@ -4920,7 +4922,6 @@ p_m(\boldsymbol{\theta}_m \mid \mathcal{D}_t)
 \label{eq:forecast_posterior_predictive}
 \end{equation}
 where \(\mathbf{f}_{i,t+1}\) denotes the future latent factor, which is scalar under the baseline and node-specific intercept specifications and two-dimensional under the rank-two specification.
-
 The posterior predictive distribution thus accounts for uncertainty in both the model parameters and the future latent factors, as well as the variability associated with the observation models.
 
 Point forecasts for response \(j\) are obtained as the corresponding posterior predictive means,
@@ -4936,7 +4937,6 @@ Y_{i,t+1,j}
 \right].
 \label{eq:forecast_predictive_mean}
 \end{equation}
-
 For the binary responses, the posterior predictive mean corresponds to the predicted probability of observing the event of interest.
 
 In practice, the posterior predictive means are approximated through Monte Carlo integration. For each posterior draw \(\boldsymbol{\theta}_m^{(s)}\), a future latent factor is generated from its conditional distribution,
@@ -4967,9 +4967,11 @@ Y_{i,t+1,j}
 \right],
 \label{eq:forecast_monte_carlo_mean}
 \end{equation}
-where \(S\) denotes the number of posterior draws used for prediction. Posterior predictive samples are additionally generated from the corresponding observation models to evaluate the predictive distributions and construct posterior predictive intervals.
+where \(S=4000\) denotes the number of posterior draws used for prediction, obtained by selecting 1000 draws from each of the four MCMC chains.
+Posterior predictive samples are additionally generated from the corresponding observation models to evaluate the predictive distributions and construct posterior predictive intervals.
 
-Predictive accuracy is assessed separately for each response using the root mean squared error (RMSE). Let \(\mathcal{E}_{j,t}\) denote the set of nodes for which an eligible out-of-sample observation of response \(j\) is available and evaluated in month \(t\), and let \(N_{j,t}=|\mathcal{E}_{j,t}|\). The RMSE of specification \(m\) over the entire evaluation period is defined as
+Predictive accuracy is assessed separately for each response using the root mean squared error (RMSE), a widely used measure of point forecast accuracy \citep{hyndman2006}.
+Let \(\mathcal{E}_{j,t}\) denote the set of nodes for which an eligible out-of-sample observation of response \(j\) is available and evaluated in month \(t\), and let \(N_{j,t}=|\mathcal{E}_{j,t}|\). The RMSE of specification \(m\) over the entire evaluation period is defined as
 
 \begin{equation}
 \operatorname{RMSE}_{m,j}
@@ -4990,7 +4992,8 @@ y_{i,t,j}-\widehat{y}_{i,t,j}^{(m)}
 \label{eq:forecast_rmse}
 \end{equation}
 
-While the RMSE evaluates the accuracy of point forecasts, the continuous ranked probability score (CRPS) provides a complementary assessment of the posterior predictive distributions for the continuous responses. For a predictive cumulative distribution function \(F\) and a corresponding observed value \(y\), the CRPS is defined as
+While the RMSE evaluates the accuracy of point forecasts, the continuous ranked probability score (CRPS) provides a complementary assessment of the posterior predictive distributions for the continuous responses \citep{gneiting2007}. 
+For a predictive cumulative distribution function $F$ and a corresponding observed value $y$, the CRPS is defined as
 
 \begin{equation}
 \operatorname{CRPS}(F,y)
@@ -5002,21 +5005,20 @@ F(z)-\mathbb{I}\{y\leq z\}
 \,dz.
 \label{eq:forecast_crps}
 \end{equation}
-
 The overall CRPS for each continuous response is obtained by averaging the individual scores over the evaluation sample. Lower values of both RMSE and CRPS indicate better predictive performance.
 
-To facilitate the comparison across specifications and responses, the absolute RMSE and CRPS values are reported for the baseline model, whereas those of the two extended specifications are expressed relative to the corresponding baseline values. For a predictive performance measure \(S\), the relative score is defined as
+To facilitate the comparison across specifications and responses, the absolute RMSE and CRPS values are reported for the baseline model, whereas those of the two extended specifications are expressed relative to the corresponding baseline values. 
+For a predictive performance measure \(P\), the relative score is defined as
 
 \begin{equation}
-R_{m,j}^{(S)}
+R_{m,j}^{(P)}
 =
 100
-\frac{S_{m,j}}{S_{\mathrm{baseline},j}},
+\frac{P_{m,j}}{P_{\mathrm{baseline},j}},
 \qquad
-S\in\{\operatorname{RMSE},\operatorname{CRPS}\}.
+P\in\{\operatorname{RMSE},\operatorname{CRPS}\}.
 \label{eq:forecast_relative_score}
 \end{equation}
-
 Values below 100 indicate an improvement in predictive performance relative to the baseline, while values above 100 indicate a deterioration.
 
 To examine how relative predictive performance evolves throughout the evaluation period, the cumulative RMSE is additionally computed at each evaluation month \(T=49,\ldots,60\) as
@@ -5039,7 +5041,6 @@ y_{i,t,j}-\widehat{y}_{i,t,j}^{(m)}
 }.
 \label{eq:forecast_cumulative_rmse}
 \end{equation}
-
 The cumulative RMSE ratio relative to the baseline specification is then given by
 
 \begin{equation}
@@ -5052,7 +5053,6 @@ R_{m,j}(T)
 }.
 \label{eq:forecast_cumulative_rmse_ratio}
 \end{equation}
-
 Values below one indicate that specification \(m\) achieves a lower cumulative RMSE than the baseline model up to month \(T\). This measure allows the persistence of relative predictive improvements to be examined as new out-of-sample observations become available.
 
 Finally, for the continuous responses, the empirical coverage and average width of the 95\% posterior predictive intervals are examined to complement the assessment of predictive uncertainty.
@@ -5060,36 +5060,7 @@ Finally, for the continuous responses, the empirical coverage and average width 
 \subsection{Chokepoint forecasting results}
 \label{subsec:forecasting_chokepoints}
 
-For the chokepoint network, the forecasting exercise comprises 223 out-of-sample node-month observations for each response, with all three specifications evaluated on the same set of observations. Table \ref{tab:forecasting_chokepoints_rmse} reports the RMSE obtained over the entire evaluation period.
-
-The results indicate that introducing node-specific intercepts substantially improves the predictive accuracy of the continuous responses. Relative to the baseline specification, the RMSE decreases by approximately 17.5\% for PageRank, 29.0\% for betweenness, and 34.2\% for flow share. These improvements suggest that persistent differences across chokepoints contain relevant predictive information that is not fully captured by the observed covariates. Accounting for such heterogeneity allows the model to better distinguish between passages characterised by systematically different levels of structural importance and involvement in global LNG transportation.
-
-In contrast, introducing a second latent factor does not substantially improve marginal predictive accuracy. For all three continuous responses, the RMSE of the rank-two specification remains close to that of the baseline model. Although the additional latent dimension provides greater flexibility in representing the dependence structure among the responses, this flexibility does not necessarily translate into more accurate predictions of individual indicators.
-
-The differences between the three specifications are considerably smaller for the binary responses. The rank-two model achieves the lowest RMSE for articulation point status, whereas the node-specific intercept specification performs marginally better in predicting whether a chokepoint is connected to an articulation point. In both cases, however, the improvements relative to the baseline are below 1\%, suggesting that neither extension provides a substantial predictive advantage for these structural indicators.
-
-Figure \ref{fig:chokepoint_cumulative_rmse_ratios} illustrates the evolution of relative predictive performance throughout the evaluation period. For betweenness and flow share, the cumulative RMSE ratios of the node-specific intercept specification remain substantially below one throughout 2024, indicating a persistent cumulative predictive advantage over the baseline model. For PageRank, this advantage becomes progressively more pronounced as the evaluation period advances.
-
-In contrast, the cumulative RMSE ratios of the rank-two specification remain close to one for all three continuous responses, suggesting that increasing the dimensionality of the latent space provides limited benefits in terms of marginal predictive accuracy.
-
-For the binary responses, the differences between specifications are considerably smaller. While the rank-two model maintains a slight cumulative predictive advantage for AP, the ratios for toAP progressively approach one under both extended specifications. Overall, neither extension provides a substantial improvement in the prediction of the binary indicators.
-
-For betweenness and flow share, the cumulative RMSE ratios of the node-specific intercept model remain consistently below one throughout 2024, indicating that the improvements observed over the entire evaluation period are not attributable to a limited number of months. For PageRank, the relative predictive advantage becomes progressively more pronounced as the evaluation period advances. Conversely, the cumulative RMSE ratios associated with the rank-two specification remain close to one for all three continuous responses. For the binary indicators, neither extension exhibits a consistent and substantial improvement over the baseline.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]
-    {images/chokepoint_cumulative_rmse_ratios.pdf}
-    \caption{Evolution of cumulative RMSE ratios relative to
-    the baseline model for the chokepoint network.
-    The horizontal dashed line at one represents the predictive
-    performance of the baseline specification.
-    Values below one indicate an improvement in cumulative
-    predictive accuracy.}
-    \label{fig:chokepoint_cumulative_rmse_ratios}
-\end{figure}
-
-For the chokepoint network, the forecasting exercise comprises 223 out-of-sample node-month observations for each response, with all three specifications evaluated on the same set of observations. Table \ref{tab:forecasting_chokepoints_rmse} reports the RMSE of the baseline model and the relative predictive performance of the two extended specifications over the entire evaluation period.
+For the chokepoint network, all three specifications are evaluated on the same set of 223 out-of-sample node-month observations for each response. Table~\ref{tab:forecasting_chokepoints_rmse} reports the predictive performance over the entire evaluation period.
 
 \begin{table}[htbp]
 \centering
@@ -5110,16 +5081,29 @@ toAP        & 0.234157 & \textbf{99.32} & 101.92 \\
 \end{tabular}
 \begin{flushleft}
 \footnotesize
-\textit{Notes:} Predictive performance is evaluated over
-January--December 2024 using 223 node-month observations
-per response. Relative RMSE is computed as the ratio of
-the RMSE of each extended specification to that of the
-baseline model, expressed as a percentage. Values below
-100 indicate an improvement over the baseline.
-Bold values indicate the best-performing specification
-for each response.
+\textit{Notes:} Bold values indicate the 
+best-performing specification for each response.
 \end{flushleft}
 \end{table}
+
+Introducing node-specific intercepts substantially improves the predictive accuracy of the continuous responses, with reductions in RMSE ranging from 17.5\% for PageRank to 34.2\% for flow share. These improvements suggest that persistent differences across chokepoints contain relevant predictive information beyond that captured by the observed covariates.
+
+In contrast, the rank-two specification performs similarly to the baseline across all responses, indicating that greater flexibility in representing the dependence structure among the indicators does not necessarily translate into more accurate marginal predictions. For the binary responses, neither extension provides a substantial predictive advantage.
+
+Figure~\ref{fig:chokepoint_cumulative_rmse_ratios} complements the overall comparison by illustrating the evolution of relative predictive performance throughout the evaluation period. For betweenness and flow share, the node-specific intercept specification maintains a considerable cumulative predictive advantage over the baseline throughout 2024, whereas for PageRank this advantage generally increases as the evaluation period advances. The ratios associated with the rank-two specification remain close to one for the continuous responses and AP. For toAP, both extended specifications initially perform worse than the baseline, but the differences gradually diminish over the evaluation period.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {images/chokepoint_cumulative_rmse_ratios.pdf}
+    \caption{Evolution of cumulative RMSE ratios relative to
+    the baseline model for the chokepoint network.
+    The horizontal dashed line at one represents the predictive
+    performance of the baseline specification.}
+    \label{fig:chokepoint_cumulative_rmse_ratios}
+\end{figure}
+
+The CRPS results reported in Table~\ref{tab:forecasting_chokepoints_crps} are consistent with those obtained using the RMSE. The node-specific intercept specification achieves the lowest CRPS for all three continuous responses, indicating that the improvements in point forecast accuracy are accompanied by better probabilistic predictive performance.
 
 \begin{table}[htbp]
 \centering
@@ -5138,17 +5122,12 @@ Flow share  & 0.010812 & \textbf{61.54} & 99.74 \\
 \end{tabular}
 \begin{flushleft}
 \footnotesize
-\textit{Notes:} The CRPS is averaged over 223 out-of-sample
-node-month observations per response. Relative CRPS is
-computed as the ratio of the CRPS of each extended
-specification to that of the baseline model, expressed
-as a percentage. Values below 100 indicate an improvement
-over the baseline. Bold values indicate the best-performing
-specification for each response.
+\textit{Notes:} Bold values indicate the 
+best-performing specification for each response.
 \end{flushleft}
 \end{table}
 
-Nevertheless, the predictive intervals obtained under the node-specific intercept specification are narrower than those of the baseline model and exhibit lower empirical coverage, particularly for betweenness. This highlights a trade-off between predictive sharpness and calibration. Furthermore, convergence difficulties encountered in several monthly estimations of the node-specific intercept model warrant caution when interpreting the magnitude of its predictive improvements.
+Despite these improvements, the posterior predictive intervals obtained under the node-specific intercept specification are narrower than those of the baseline model and exhibit lower empirical coverage, particularly for betweenness (see Table~\ref{tab:chokepoint_predictive_intervals} in Appendix~\ref{app:forecasting_results}). Thus, the predictive gains associated with accounting for persistent node-specific heterogeneity are not accompanied by improvements in interval calibration.
 
 \section{Comparative discussion and limitations}
 \subsection{Model limitations and implications}
@@ -9965,6 +9944,49 @@ Chokepoint & 4 & 10,000 & 0 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\chapter{Additional forecasting results}
+\label{app:forecasting_results}
+
+\section{Chokepoints}
+\label{app:forecasting_chokepoints}
+
+Table~\ref{tab:chokepoint_predictive_intervals} reports the empirical coverage and average width of the 95\% posterior predictive intervals for the continuous responses across the three model specifications. These measures complement the RMSE and CRPS results presented in Section~\ref{subsec:forecasting_chokepoints} by providing additional information on the calibration and sharpness of the predictive intervals.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical coverage and average width of the 95\% posterior 
+predictive intervals for the continuous responses in the 
+chokepoint network.}
+\label{tab:chokepoint_predictive_intervals}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Empirical coverage (\%)} 
+& \multicolumn{3}{c}{Average interval width} \\
+\cmidrule(lr){2-4}
+\cmidrule(lr){5-7}
+Response & Baseline & Node-spec. & Rank-two
+         & Baseline & Node-spec. & Rank-two \\
+\midrule
+PageRank    & 95.52 & 92.38 & 94.62 & 0.02482 & 0.01972 & 0.02489 \\
+Betweenness & 88.79 & 82.06 & 89.24 & 0.05179 & 0.02678 & 0.05110 \\
+Flow share  & 95.07 & 94.62 & 97.76 & 0.06871 & 0.04456 & 0.08529 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Notes:} Empirical coverage denotes the percentage of 
+observed values falling within the corresponding 95\% posterior 
+predictive intervals. Average interval width is computed as 
+the mean difference between the upper and lower interval bounds.
+Both measures are evaluated over 223 out-of-sample node-month 
+observations per response. Node-spec.\ denotes the node-specific 
+intercept specification.
+\end{flushleft}
+\end{table}
+
+\section{Terminals}
+\label{app:forecasting_terminals}
 
 \printbibliography
 
