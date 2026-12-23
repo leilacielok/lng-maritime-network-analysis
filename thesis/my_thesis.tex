@@ -139,9 +139,17 @@ ACKNOWLEDGMENTS
 
 \chapter*{Abstract}
 \label{chap:abstract}
-ABSTRACT.
-% 
-% 
+
+Liquefied natural gas (LNG) plays an increasingly important role in global energy trade, relying on a maritime network of terminals and strategic chokepoints. Understanding the structural importance of these nodes is particularly relevant given the exposure of maritime supply chains to geopolitical tensions, infrastructure constraints and trade disruptions. This thesis investigates node criticality from a multidimensional perspective within a Bayesian statistical framework.
+
+Monthly directed networks were reconstructed from January 2020 to December 2024 by integrating voyage-level data with geographical and infrastructure information, covering 159 LNG terminals and 24 maritime chokepoints. Multiple network indicators were derived to capture complementary aspects of node criticality. Bayesian latent factor models accommodating continuous and binary responses were specified separately for the two node categories. Three specifications were considered: a baseline rank-one model, an extension incorporating node-specific random intercepts, and a rank-two model. Posterior inference was performed using the No-U-Turn Sampler (NUTS), and predictive performance was evaluated through an expanding-window forecasting exercise.
+
+The results revealed distinct patterns of node criticality, with the baseline latent factor primarily reflecting centrality and counterparty diversification for terminals, and centrality, flow exposure and structural position for chokepoints. The node-specific intercept specification highlighted persistent heterogeneity beyond observed covariates and improved the predictive accuracy of several continuous indicators. The rank-two specification provided additional flexibility in representing the dependence structure among indicators, particularly for terminals, although its improvements in marginal predictive accuracy were more limited.
+
+These findings highlight the complementary contributions of accounting for persistent node-specific heterogeneity and representing node criticality through multiple latent dimensions. The proposed framework provides a statistically interpretable approach to integrating heterogeneous network indicators, quantifying uncertainty and characterising different aspects of structural importance within the global LNG maritime network.
+
+\noindent\textbf{Keywords:} liquefied natural gas (LNG); maritime trade networks; node criticality; Bayesian latent factor models; network analysis; maritime chokepoints; LNG terminals.
+%
 %			CHAPTER 1: Introduction
 \chapter{Introduction}
 \label{chap:introduction}
@@ -560,7 +568,6 @@ with a unique origin and destination node.
 As an initial validation step, voyage dates, LNG volumes, terminal
 capacities, and unit counts were parsed into consistent formats. No
 invalid or missing values were found in these fields.
-
 The LNG-T3 terminal inventory contains 545 records corresponding to
 471 unique terminal names. Sixty-five names occur more than once,
 generally because the same facility has multiple infrastructure-status
@@ -653,7 +660,6 @@ The edge weight from node \(i\) to node \(j\) at month \(t\) is defined as
     \mathbb{I} \left\{ (i,j)\in\mathcal{E}(P_r) \right\}, 
     \label{eq:monthly_edge_weight} 
 \end{equation}
-where \(\mathbb{I}\{\cdot\}\) is the indicator function. 
 Thus, the full volume of a shipment was assigned to every segment traversed by its route.
 Because shipments crossing multiple segments would consequently be counted more than once in the sum of all edge weights, aggregate monthly trade volume was calculated directly from the original voyage observations.
 
@@ -1065,53 +1071,36 @@ Together, these measures distinguish connections whose removal would disconnect 
 
 \section{Construction of the model-ready panels}
 \label{sec:model_ready_panels}
-Three model-ready panels were constructed from the monthly network data described above: a node activity panel, a terminal criticality panel, and a chokepoint criticality panel. 
-Each panel has a balanced structure in which every unit is represented in every month from January 2020 to December 2024, including months with no observed activity. This preserves transitions between active and inactive states and provides a consistent temporal basis for the subsequent models.
 
-For each node, one-month lags of activity, throughput, and voyage count were calculated from the corresponding values in the preceding month. 
-Variables with strongly right-skewed distributions were also included in logarithmic form using the transformation \(\log(1+x)\), which retains zero-valued observations. 
-Depending on the panel, these variables comprise lagged throughput, lagged voyage count, terminal processing capacity, and lagged mean voyage distance.
+Two model-ready panels were constructed from the monthly network data described above: one for the terminals and one for the chokepoints. 
+Both have a balanced structure covering the 60 months from January 2020 to December 2024, yielding \(159 \times 60 = 9{,}540\) terminal--month observations and \(24 \times 60 = 1{,}440\) chokepoint--month observations. 
+Each node is represented in every month, including periods with no observed activity, thereby preserving transitions between active and inactive states and providing a consistent temporal basis for the subsequent analyses.
 
-Given the temporal coverage of the data, lagged variables are unavailable for January 2020. The binary indicator \texttt{lag\_available} identifies observations for which the required preceding-month information can be calculated.
+The terminal panel includes the criticality measures defined in Section~\ref{subsec:terminal_measures}, namely role-specific PageRank, role-specific counterparty concentration at the terminal and country levels, and role-specific dependence. 
+Additional terminal characteristics comprise country, infrastructure type, annual processing capacity, number of infrastructure units, start year, and terminal age.
 
-Lagged neighbourhood activity was constructed using an undirected historical neighbourhood: for each month \(t\), the neighbours of a node are those connected to it by at least one directed edge observed up to and including month \(t-1\). 
-The resulting variables record the number of historical neighbours, the number that were active in \(t-1\), and the corresponding active share.
-Historical neighbourhoods were used because defining a node's neighbourhood exclusively from edges observed in \(t-1\) would make every identified neighbour active by construction, causing the active-neighbour share to be mechanically equal to one. 
-The cumulative definition instead retains previously observed neighbours regardless of whether they were active in \(t-1\), thereby capturing variation in the recent activity of a node's established connections. 
-Connections first observed after \(t-1\) are excluded to prevent the use of future information: neighbourhood-activity measures remain unavailable until a node has acquired at least one historical neighbour.
-
-Finally, the common set of model covariates included seasonal terms, represented through sine and cosine transformations of the calendar month. This cyclical representation allows December and January to be treated as adjacent rather than as the endpoints of a linear sequence.
-
-A complete description of the variables included in each model-ready panel, together with their transformations and availability, is provided in Appendix~\ref{app:model_ready_variables}.
-
-\subsection{Node activity panel}
-\label{subsec:activity_panel}
-The node activity panel contains all 183 network nodes, comprising 159 LNG terminals and 24 maritime chokepoints, observed over 60 months, resulting in \(183 \times 60 = 10{,}980\) node--month observations.
-
-The response variable is the binary indicator of current node activity. 
-The model covariates comprise preceding-month activity, throughput, voyage count, historical-neighbour activity, and the seasonal terms defined above. 
-Time-invariant or slowly varying node characteristics were obtained from the consolidated node inventory and include node type and, where applicable, country, infrastructure type, start year, and annual processing capacity. 
-Months without observed participation were retained with \texttt{active} equal to zero and the corresponding flow and voyage measures set to zero.
-
-\subsection{Terminal criticality panel}
-\label{subsec:terminal_panel}
-The terminal criticality panel is restricted to the 159 LNG terminals, producing \(159 \times 60 = 9{,}540\) terminal--month observations.
-
-Its outcomes comprise the terminal criticality measures defined in Section~\ref{subsec:terminal_measures}, namely role-specific PageRank, role-specific counterparty concentration at the terminal and country levels, and role-specific dependence. They also include the common structural indicators defined in Section~\ref{subsec:structural_indicators}, which identify whether a terminal is an articulation point, is incident to a global bridge, or is directly connected to an articulation point.
-
-Criticality measures based on realised commercial activity are defined only for active terminal--months and remain unavailable for inactive observations. Structural indicators, by contrast, are retained for every terminal--month and are equal to zero when the terminal does not belong to the active monthly network.
-
-The terminal panel additionally includes the preceding-month terminal role and role-relevant mean voyage distance, together with country, infrastructure type, annual processing capacity, number of infrastructure units, start year, and terminal age.
-Continuous covariates are retained in both their original and, where appropriate, log-transformed forms.
-
-\subsection{Chokepoint criticality panel}
-\label{subsec:chokepoint_panel}
-The chokepoint criticality panel contains the 24 chokepoints included in the final network over the same 60-month period, yielding \(24 \times 60 = 1{,}440\) chokepoint--month observations.
-
-The outcomes comprise weighted betweenness centrality, PageRank, and the share of monthly network flow defined in Section~\ref{subsec:chokepoint_measures}, together with the common structural indicators introduced in Section~\ref{subsec:structural_indicators}. 
+The chokepoint panel includes weighted betweenness centrality, PageRank, and the share of monthly network flow, as defined in Section~\ref{subsec:chokepoint_measures}. 
 Additional measures of degree, route exposure, and voyage traversals were retained as supplementary network characteristics.
 
-Finally, the panel includes the common lagged and seasonal covariates described above, together with lagged mean voyage distance for voyages traversing each chokepoint.
+Both panels also include the common structural indicators defined in Section~\ref{subsec:structural_indicators}. 
+While criticality measures based on realised activity are defined only for active node--months, structural indicators are retained for all observations and are equal to zero when the node does not belong to the active monthly network.
+
+Lagged covariates were constructed using information from the preceding month. 
+These include neighbourhood activity and mean voyage distance, calculated over role-relevant voyages for terminals and over traversing voyages for chokepoints. 
+The terminal panel additionally includes lagged terminal role. 
+Given the temporal coverage of the data, lagged variables are unavailable for January 2020. 
+The binary indicator \texttt{lag\_available} identifies observations for which the required preceding-month information can be calculated.
+Lagged neighbourhood activity was constructed using an undirected historical neighbourhood: for each month \(t\), the neighbours of a node are those connected to it by at least one directed edge observed up to and including month \(t-1\). 
+The resulting variables record the number of historical neighbours, the number that were active in \(t-1\), and the corresponding active share. 
+Defining neighbourhoods exclusively from edges observed in \(t-1\) would make the active-neighbour share mechanically equal to one. 
+The cumulative definition instead retains previously observed neighbours regardless of their activity in \(t-1\), thereby capturing variation in the recent activity of established connections. 
+Connections first observed after \(t-1\) are excluded to prevent the use of future information, and neighbourhood-activity measures remain unavailable until a node has acquired at least one historical neighbour.
+
+Variables with strongly right-skewed distributions, including terminal processing capacity and lagged mean voyage distance, were retained in both their original and logarithmic forms using the transformation \(\log(1+x)\), which accommodates zero-valued observations. 
+Both panels also include seasonal covariates represented through sine and cosine transformations of the calendar month, preserving the cyclical nature of seasonality.
+
+The estimation samples are subsequently obtained by restricting each panel according to the availability of the required responses and covariates. 
+A complete description of the variables included in the two model-ready panels, together with their transformations and availability, is provided in Appendix~\ref{app:model_ready_variables}.
 
 \section{Data and methodological limitations}
 \label{sec:data_limitations}
@@ -2757,10 +2746,10 @@ The conditional distribution of the latent factors is specified as
 \mathbf I_2
 \right),
 \end{equation}
-where \(\mathbf B\in\mathbb R^{q\times 2}\) is the matrix of factor-regression coefficients and \(\mathbf I_2\) denotes the two-dimensional identity matrix. This specification assumes independent, unit-variance Gaussian residuals across the two latent dimensions, conditional on the observed covariates and regression coefficients. The elements of \(\mathbf B\) are assigned independent Gaussian priors, consistent with the baseline specification,
+where \(\mathbf B\in\mathbb R^{q\times 2}\) is the matrix of factor-regression coefficients, and \(\mathbf I_2\) denotes the two-dimensional identity matrix. This specification assumes independent, unit-variance Gaussian residuals across the two latent dimensions, conditional on the observed covariates and regression coefficients. The elements of \(\mathbf B\) are assigned independent Gaussian priors, consistent with the baseline specification,
 
 \[
-B_{kh}\sim\mathcal N(0,0.5^2),
+\beta_{kh}\sim\mathcal N(0,0.5^2),
 \qquad k=1,\ldots,q,\quad h=1,2.
 \]
 
@@ -2784,7 +2773,7 @@ a_k+
 \]
 where \(\boldsymbol\ell_k\in\mathbb R^2\) denotes the corresponding loading vector. The linear predictors governing the boundary probabilities of the inflated Beta distributions are extended analogously, with a separate two-dimensional loading vector for each boundary component.
 
-To address the rotational indeterminacy associated with multiple latent factors, a lower-triangular structure with positive diagonal elements is imposed on the loading matrix associated with the interior means of the continuous responses, following the identification approach discussed by \textcite{gewekezhou1996}. 
+To address the rotational indeterminacy associated with multiple latent factors, a lower-triangular structure with positive diagonal elements is imposed on the loading matrix associated with the interior means of the continuous responses \textcite{gewekezhou1996}. 
 Specifically, the loading matrix is defined as
 
 \begin{equation}
@@ -2797,7 +2786,8 @@ Specifically, the loading matrix is defined as
 \qquad
 \lambda_{11}>0,\quad\lambda_{22}>0.
 \end{equation}
-Under this parameterisation, PageRank, which is the first continuous response for both terminals and chokepoints, loads only on the first latent factor. The second continuous response, corresponding to HHI for terminals and betweenness for chokepoints, is allowed to load on both factors, with a positive loading on the second dimension. The third continuous response is allowed to load freely on both factors.
+Under this parameterisation, PageRank, which is the first continuous response for both terminals and chokepoints, loads only on the first latent factor. 
+The second continuous response, HHI for terminals and betweenness for chokepoints, is allowed to load on both factors, with a positive loading on the second dimension. The third continuous response is allowed to load freely on both factors.
 The positive diagonal elements are assigned half-normal priors, $\lambda_{11},\lambda_{22}
 \sim\operatorname{HalfNormal}(1)$, while the remaining unrestricted continuous-response loadings follow independent Gaussian priors,
 $\lambda_{21},\lambda_{31},\lambda_{32}\sim\mathcal N(0,1)$.
@@ -3068,7 +3058,7 @@ indicating more efficient sampling
 \chapter{Results and discussion}
 \label{chap:results}
 
-\section{Rank-one model results}
+\section{Baseline rank-one model results}
 \label{sec: rank-one model}
 This section presents the posterior results for the terminal
 model and the chokepoint model, under the rank-one factor
@@ -3076,8 +3066,7 @@ specification. Covariate associations, relationships among
 responses, and the interpretation of the latent factor in each
 case are discussed. Furthermore, posterior predictive checks
 are performed for each type of node to assess how well the
-model reproduces the observed responses distributions and
-associations.
+model reproduces the observed response distributions and associations.
 
 \subsection{Terminal posterior analysis}
 \label{sec:terminal_results}
@@ -3114,13 +3103,13 @@ zero--one indicator.}
 \hline
 Predictor & Posterior mean & 95\% HDI \\
 \hline
-Lagged neighbour activity share & 0.096 & $[0.058,0.134]$ \\
-$\log(1+\text{lagged voyage distance})$ & 0.062 & $[0.022,0.102]$ \\
-Month sine & $-0.032$ & $[-0.068,0.003]$ \\
-Month cosine & $-0.003$ & $[-0.038,0.033]$ \\
-$\log(1+\text{capacity})$ & 0.409 & $[0.367,0.452]$ \\
-Terminal age & $-0.019$ & $[-0.057,0.019]$ \\
-Lagged exporter indicator & 1.395 & $[1.303,1.489]$ \\
+Lagged neighbour activity share & 0.096 & $[0.057,0.137]$ \\
+$\log(1+\text{lagged voyage distance})$ & 0.062 & $[0.020,0.104]$ \\
+Month sine & $-0.032$ & $[-0.069,0.005]$ \\
+Month cosine & $-0.003$ & $[-0.040,0.033]$ \\
+$\log(1+\text{capacity})$ & 0.409 & $[0.365,0.454]$ \\
+Terminal age & $-0.019$ & $[-0.058,0.022]$ \\
+Lagged exporter indicator & 1.395 & $[1.297,1.491]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -3146,7 +3135,6 @@ Nevertheless, diversification alone does not establish resilience to disruptions
 The structural indicators show contrasting relationships: the probability of being an articulation point increases with the factor, while the probability of being incident to a global bridge decreases. 
 These findings suggest that different dimensions of structural importance do not necessarily coincide. 
 In particular, terminals with higher factor values may occupy positions that are important for maintaining overall network connectivity, while terminals incident to global bridges may instead be associated with individual connections for which no alternative path exists in the observed network.
-suggesting that centrality and topological vulnerability capture complementary aspects of the maritime trading system. 
 Centrality and topological vulnerability therefore capture complementary aspects of the maritime trading system.
 For the indicator of adjacency to an articulation point, the posterior interval includes zero, providing no clear evidence of a directional association.
 
@@ -3160,13 +3148,13 @@ means and all probabilities use logit links.}
 Response component & Posterior mean & 95\% HDI \\
 \hline
 PageRank interior mean & 0.359 & $[0.348,0.370]$ \\
-HHI interior mean & $-0.535$ & $[-0.567,-0.503]$ \\
-Dependence interior mean & 0.420 & $[0.395,0.445]$ \\
-Articulation-point probability & 0.770 & $[0.684,0.858]$ \\
-Incident-global-bridge probability & $-0.638$ & $[-0.713,-0.563]$ \\
-Connected-to-articulation probability & 0.109 & $[-0.014,0.235]$ \\
-Probability of HHI equal to one & $-3.985$ & $[-4.699,-3.303]$ \\
-Probability of dependence equal to one & $-0.545$ & $[-0.636,-0.451]$ \\
+HHI interior mean & $-0.535$ & $[-0.568,-0.502]$ \\
+Dependence interior mean & 0.420 & $[0.394,0.446]$ \\
+Articulation-point probability & 0.770 & $[0.681,0.861]$ \\
+Incident-global-bridge probability & $-0.638$ & $[-0.718,-0.561]$ \\
+Connected-to-articulation probability & 0.109 & $[-0.019,0.240]$ \\
+Probability of HHI equal to one & $-3.985$ & $[-4.735,-3.280]$ \\
+Probability of dependence equal to one & $-0.545$ & $[-0.641,-0.449]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -3264,8 +3252,8 @@ For PageRank, the model overestimates dispersion among lagged importers and unde
 This difference is also reflected in the tails of the distributions: among importers, the observed 5th percentile (0.0089) exceeds the replicated 95\% 
 interval of $[0.0062,0.0068]$, indicating that the model generates excessively low values, whereas among exporters, the observed 95th percentile (0.0714) 
 exceeds the corresponding replicated interval of $[0.0587,0.0648]$, indicating an underestimation in the upper tail.
-For HHI, the model underestimates both the frequency of values equal to one (14.86\%, included in a 95\% interval of $[13.48\%,16.23\%]$, 
-compared with an observed 18.00\%) and the overall dispersion among exporters, where the observed mean 0.3103 exceeds its replicated interval $[0.2818,0.2993]$.
+For HHI, the model underestimates both the frequency of values equal to one among exporters (14.86\%, with a 95\% replicated interval of $[13.48\%,16.23\%]$, 
+compared with an observed 18.00\%) and the dispersion within this group, where the observed standard deviation of 0.3103 exceeds its replicated interval $[0.2818,0.2993]$.
 For dependence, the discrepancies differ between terminal roles. The observed frequency of dependence equal to one among importers (26.45\%) 
 slightly exceeds the replicated interval of $[21.72\%,26.07\%]$, whereas the corresponding frequency among exporters (9.04\%) 
 falls below the replicated interval of $[11.79\%,16.14\%]$. 
@@ -3339,31 +3327,28 @@ This section examines how the latent factor relates to network characteristics a
 flow exposure, and structural importance for the chokepoint specification. The adequacy of the 
 fitted model is subsequently evaluated through posterior predictive checks.
 
-For chokepoints, the factor-regression results in Table~\ref{tab:chokepoint_beta} indicate relatively
-weak associations with the available predictors. 
-Greater neighbour activity and longer average voyage distances in the preceding month are associated with higher factor values; 
-both posterior intervals exclude zero, although the lower bound for voyage distance is close to zero, suggesting 
-greater uncertainty about this association. 
-The seasonal coefficients provide limited evidence of seasonal variation in the conditional factor mean: 
-the interval for the negative cosine coefficient excludes zero, whereas the interval for the sine coefficient includes zero.
+For chokepoints, the factor-regression results in Table~\ref{tab:chokepoint_beta} indicate relatively weak associations with the available predictors. 
+Greater neighbour activity and longer average voyage distances in the preceding month are associated with higher factor values. 
+Both 95\% HDIs exclude zero, although the lower bound for voyage distance is particularly close to zero, suggesting greater uncertainty about this association. 
+The seasonal coefficients provide limited evidence of seasonal variation in the conditional factor mean: the interval for the negative cosine coefficient narrowly excludes zero, whereas the interval for the sine coefficient includes zero.
 
 \begin{table}[htbp]
 \centering
-\caption{Factor-regression coefficients for the chokepoint model. Numeric predictors are standardised. Intervals are 94\% highest-density intervals (HDIs), as exported by ArviZ.}
+\caption{Factor-regression coefficients for the chokepoint model. Numeric predictors are standardised.}
 \label{tab:chokepoint_beta}
 \begin{tabular}{lrr}
 \hline
-Predictor & Posterior mean & 94\% HDI \\
+Predictor & Posterior mean & 95\% HDI \\
 \hline
-Lagged neighbour activity share & 0.103 & $[0.042,0.162]$ \\
-$\log(1+\text{lagged voyage distance})$ & 0.065 & $[0.004,0.123]$ \\
-Month sine & $-0.036$ & $[-0.096,0.021]$ \\
-Month cosine & $-0.065$ & $[-0.123,-0.007]$ \\
+Lagged neighbour activity share & 0.103 & $[0.040,0.165]$ \\
+$\log(1+\text{lagged voyage distance})$ & 0.065 & $[0.002,0.126]$ \\
+Month sine & $-0.036$ & $[-0.096,0.025]$ \\
+Month cosine & $-0.065$ & $[-0.125,-0.004]$ \\
 \hline
 \end{tabular}
 \end{table}
 
-With respect to the responses, Table~\ref{tab:chokepoint_loadings} shows positive loadings across the interior means and binary structural probabilities, with all reported HDIs excluding zero. These relationships are further illustrated by the fitted response curves in Figure~\ref{fig:chokepoint_response_curves}.
+With respect to the responses, Table~\ref{tab:chokepoint_loadings} shows positive loadings across the interior means and binary structural probabilities, with all reported 95\% HDIs excluding zero. These relationships are further illustrated by the fitted response curves in Figure~\ref{fig:chokepoint_response_curves}.
 
 The factor is positively associated with PageRank, betweenness, and flow share, indicating that 
 higher scores correspond to chokepoints occupying more central positions and carrying larger proportions of the network's LNG flows. 
@@ -3377,18 +3362,19 @@ The latent factor therefore provides a synthetic measure of overall chokepoint i
 
 \begin{table}[htbp]
 \centering
-\caption{Loadings on the latent factor for the chokepoint model. Bounded interior means and all probabilities use logit links. Intervals are 94\% HDIs, as exported by ArviZ.}
+\caption{Loadings on the latent factor for the chokepoint model.
+Bounded interior means and all probabilities use logit links.}
 \label{tab:chokepoint_loadings}
 \begin{tabular}{lrr}
 \hline
-Response component & Posterior mean & 94\% HDI \\
+Response component & Posterior mean & 95\% HDI \\
 \hline
-PageRank interior mean & 0.263 & $[0.244,0.281]$ \\
-Betweenness interior mean & 1.024 & $[0.971,1.079]$ \\
-Flow-share interior mean & 0.619 & $[0.580,0.658]$ \\
-Articulation-point probability & 0.719 & $[0.566,0.876]$ \\
-Connected-to-articulation probability & 1.206 & $[0.945,1.461]$ \\
-Probability of betweenness equal to zero & $-1.658$ & $[-2.536,-0.797]$ \\
+PageRank interior mean & 0.263 & $[0.243,0.282]$ \\
+Betweenness interior mean & 1.024 & $[0.969,1.082]$ \\
+Flow-share interior mean & 0.619 & $[0.579,0.660]$ \\
+Articulation-point probability & 0.719 & $[0.556,0.879]$ \\
+Connected-to-articulation probability & 1.206 & $[0.944,1.482]$ \\
+Probability of betweenness equal to zero & $-1.658$ & $[-2.562,-0.751]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -3588,13 +3574,11 @@ Minimum tail ESS & 6,726 & 3,698 \\
 \multicolumn{3}{l}{\textit{Geweke diagnostic}} \\
 Total tests & 104 & 76 \\
 Passed & 92 (88.5\%) & 71 (93.4\%) \\
-Failed & 12 (11.5\%) & 5 (6.6\%) \\
 Maximum $|Z|$ & 3.07 & 2.46 \\
 \hline
 \multicolumn{3}{l}{\textit{Heidelberger--Welch diagnostic}} \\
 Stationarity passed & 104 (100\%) & 76 (100\%) \\
 Half-width passed & 96 (92.3\%) & 76 (100\%) \\
-Half-width failed & 8 (7.7\%) & 0 (0\%) \\
 \hline
 \end{tabular}
 \end{table}
@@ -3631,25 +3615,12 @@ chokepoints are presented separately, as in the baseline analysis.
 \subsection{Terminal posterior analysis}
 \label{subsec:node_terminal_results}
 
-The posterior distribution of the random-effect
-scale parameter provides evidence of substantial
-persistent heterogeneity across terminals.
-The posterior mean of $\sigma_\mu$ is 1.373,
-with a 94\% highest-density interval (HDI) of
-$[1.193,1.565]$.
-Since the residual variance of the latent factor
-remains fixed at one, this estimate indicates
-that persistent between-terminal differences
-represent an important component of the
-variation in latent factor scores, beyond
-that explained by the observed covariates.
+The posterior distribution of the random-effect scale parameter provides evidence of substantial persistent heterogeneity across terminals.
+The posterior mean of $\sigma_\mu$ is 1.373, with a 95\% highest-density interval (HDI) of $[1.184,1.573]$.
+Since the residual variance of the latent factor remains fixed at one, this estimate indicates that persistent between-terminal differences represent an important component of the variation in latent factor scores, beyond that explained by the observed covariates.
 
-The introduction of node-specific intercepts
-also changes the estimated associations between
-the covariates and the latent factor.
-Table~\ref{tab:node_terminal_beta} reports
-the posterior estimates alongside those
-obtained under the baseline specification.
+The introduction of node-specific intercepts also changes the estimated associations between the covariates and the latent factor.
+Table~\ref{tab:node_terminal_beta} reports the posterior estimates alongside those obtained under the baseline specification.
 
 \begin{table}[htbp]
 \centering
@@ -3662,96 +3633,80 @@ exporter status is a zero--one indicator.}
 \small
 \begin{tabular}{lrrr}
 \hline
-Predictor & Baseline mean & Node mean & Node 94\% HDI \\
+Predictor & Baseline mean & Node mean & Node 95\% HDI \\
 \hline
 Lagged neighbour activity
-& 0.096 & 0.016 & $[-0.039,0.072]$ \\
+& 0.096 & 0.016 & $[-0.042,0.074]$ \\
 $\log(1+\text{lagged voyage distance})$
-& 0.062 & 0.053 & $[-0.022,0.129]$ \\
+& 0.062 & 0.053 & $[-0.027,0.131]$ \\
 Month sine
-& $-0.032$ & $-0.038$ & $[-0.080,0.004]$ \\
+& $-0.032$ & $-0.038$ & $[-0.083,0.005]$ \\
 Month cosine
-& $-0.003$ & 0.004 & $[-0.038,0.045]$ \\
+& $-0.003$ & 0.004 & $[-0.041,0.047]$ \\
 $\log(1+\text{capacity})$
-& 0.409 & 0.725 & $[0.493,0.957]$ \\
+& 0.409 & 0.725 & $[0.483,0.967]$ \\
 Terminal age
-& $-0.019$ & $-0.326$ & $[-0.558,-0.089]$ \\
+& $-0.019$ & $-0.326$ & $[-0.576,-0.086]$ \\
 Lagged exporter indicator
-& 1.395 & 1.309 & $[0.823,1.783]$ \\
+& 1.395 & 1.309 & $[0.812,1.812]$ \\
 \hline
 \end{tabular}
 \end{table}
+
 Compared with the baseline specification, the coefficient associated with lagged neighbour activity decreases from 0.096 to 0.016, and its posterior interval now includes zero. 
 The coefficient for lagged voyage distance remains positive but is less precisely estimated, with its interval also including zero.
 These changes suggest that some of the associations identified under the baseline model may have reflected persistent differences between terminals that are now represented by the random intercepts.
 In contrast, terminal capacity and lagged exporter status remain positively associated with the latent factor even after accounting for unobserved terminal-specific heterogeneity.
 However, their posterior intervals are considerably wider than under the baseline specification, indicating greater uncertainty in separating covariate associations from persistent node-specific differences.
-A further change concerns terminal age:
-whereas its posterior interval included zero under the baseline specification, the random-intercept model yields a negative posterior mean of $-0.326$, with a 94\% HDI of $[-0.558,-0.089]$, indicating a negative conditional association between terminal age and the latent factor.
-One possible interpretation is that more recently developed LNG infrastructure may be better aligned with the evolving geographical distribution of global LNG demand and supply. 
+A further change concerns terminal age: whereas its posterior interval included zero under the baseline specification, the random-intercept model yields 
+a negative posterior mean of $-0.326$, with a 95\% HDI of $[-0.576,-0.086]$, indicating a negative conditional association between terminal age and the latent factor.
+One possible interpretation is that more recently developed LNG infrastructure may be better aligned with the evolving geographical distribution of global LNG demand and supply.
 
-The response loadings reported in Table~\ref{tab:node_terminal_loadings} 
-preserve the main directional relationships identified
-under the baseline specification, although the magnitudes of several estimates
-are smaller.
+The response loadings reported in Table~\ref{tab:node_terminal_loadings} preserve the main directional relationships identified under the baseline specification, although the magnitudes of several estimates are smaller.
 
 \begin{table}[htbp]
 \centering
 \caption{Posterior estimates of response
 loadings for the terminal random-intercept
 model. Bounded interior means and
-probabilities use logit links.
-Intervals are 94\% HDIs.}
+probabilities use logit links.}
 \label{tab:node_terminal_loadings}
 \small
 \begin{tabular}{lrr}
 \hline
-Response component & Posterior mean & 94\% HDI \\
+Response component & Posterior mean & 95\% HDI \\
 \hline
 PageRank interior mean
 & 0.197 & $[0.189,0.206]$ \\
 HHI interior mean
-& $-0.283$ & $[-0.301,-0.266]$ \\
+& $-0.283$ & $[-0.302,-0.265]$ \\
 Dependence interior mean
-& 0.232 & $[0.217,0.248]$ \\
+& 0.232 & $[0.216,0.249]$ \\
 Articulation-point probability
-& 0.394 & $[0.347,0.441]$ \\
+& 0.394 & $[0.346,0.444]$ \\
 Incident-global-bridge probability
-& $-0.311$ & $[-0.351,-0.271]$ \\
+& $-0.311$ & $[-0.353,-0.269]$ \\
 Connected-to-articulation probability
-& 0.096 & $[0.021,0.172]$ \\
+& 0.096 & $[0.017,0.175]$ \\
 Probability of HHI equal to one
-& $-1.872$ & $[-2.141,-1.618]$ \\
+& $-1.872$ & $[-2.157,-1.611]$ \\
 Probability of dependence equal to one
-& $-0.318$ & $[-0.378,-0.262]$ \\
+& $-0.318$ & $[-0.379,-0.259]$ \\
 \hline
 \end{tabular}
 \end{table}
-Higher factor values remain associated
-with higher PageRank, lower counterparty
-concentration, and a greater probability
-of being an articulation point.
-The probability of having an incident
-global bridge continues to decrease
-as the factor increases.
-As in the baseline model, dependence
-exhibits opposing relationships between
-its interior and boundary components:
-the interior mean increases with the
-factor, whereas the probability of
-dependence equal to one decreases.
-One difference concerns connection to an articulation point: 
-its loading remains positive and its
-94\% HDI now excludes zero, whereas
-the corresponding interval included
-zero under the baseline specification.
+
+Higher factor values remain associated with higher PageRank, lower counterparty concentration, and a greater probability of being an articulation point.
+The probability of having an incident global bridge continues to decrease as the factor increases.
+As in the baseline model, dependence exhibits opposing relationships between its interior and boundary components: the interior mean increases with the factor, whereas the probability of dependence equal to one decreases.
+One difference concerns connection to an articulation point: its loading remains positive and its 95\% HDI now excludes zero, whereas the corresponding interval included zero under the baseline specification.
 
 To illustrate persistent terminal-level heterogeneity, Figure~\ref{fig:node_terminal_effects} 
 illustrates the posterior distributions of the node-specific intercepts for the five terminals with the highest and the five with the lowest posterior mean effects, 
 restricting the selection to terminals with at least 20 observations in the estimation sample. 
 Findings are generally consistent with the persistent residual patterns identified under the baseline model: 
 the largest positive posterior mean effect is associated with Rasgas LNG Terminal 3, approximately 7.615,
-with a 95\% equal-tailed credible interval of $[6.942,8.320]$.
+with a 95\% HDI of $[6.927,8.302]$.
 Other terminals exhibiting substantial positive effects include Fos Tonkin LNG Terminal (3.69), Yamal LNG Terminal (3.18), Sabine Pass LNG Terminal (3.11), and 
 Pluto LNG Terminal (3.10), all of which also exhibited predominantly positive latent-factor residuals under the baseline specification.
 Their positive random intercepts therefore suggest that the systematic deviations observed under the baseline specification can, at least partly, 
@@ -3768,8 +3723,14 @@ Such characteristics are not explicitly represented by the observed covariates a
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{images/terminal_node_effects_selected.pdf}
-    \caption{Posterior distributions of selected terminal-specific random intercepts under the rank-one model. The five largest and five smallest posterior mean effects are shown among terminals with at least 20 observations in the estimation sample. Points represent posterior means, and horizontal bars indicate 95\% equal-tailed credible intervals. The dashed vertical line denotes zero.}
-    \label{fig:node_terminal_effects}
+    \caption{Posterior distributions of selected terminal-specific 
+    random intercepts under the rank-one model. The five largest 
+    and five smallest posterior mean effects are shown among 
+    terminals with at least 20 observations in the estimation 
+    sample. Points represent posterior means, and horizontal bars 
+    indicate 95\% highest-density intervals. The dashed vertical 
+    line denotes zero.}
+\label{fig:node_terminal_effects}
 \end{figure}
 
 \subsubsection{Posterior predictive assessment}
@@ -3777,14 +3738,8 @@ Such characteristics are not explicitly represented by the observed covariates a
 Posterior predictive checks were conducted to examine whether the
 introduction of node-specific intercepts
 improves the reproduction of marginal
-response distributions and associations
-between responses.
-The same conditional, in-sample
-approach adopted for the baseline model was used:
-observed response statistics were compared
-with those obtained from 200 replicated
-datasets generated conditional on posterior
-latent factor values.
+response distributions and associations between responses.
+The same conditional, in-sample approach adopted for the baseline model was used: observed response statistics were compared with those obtained from 200 replicated datasets generated conditional on posterior latent factor values.
 Table~\ref{tab:node_terminal_marginal_ppc} shows that the random-intercept model closely reproduces the overall means of the observed terminal responses.
 
 \begin{table}[htbp]
@@ -3902,46 +3857,37 @@ The random-intercept extension also
 identifies substantial persistent
 heterogeneity across chokepoints.
 The posterior mean of the random-effect
-scale parameter is 2.377, with a 94\%
-HDI of $[1.806,2.973]$.
+scale parameter is 2.377, with a 95\%
+HDI of $[1.786,3.005]$.
 As for terminals, the estimated
 random-effect scale suggests that
 persistent differences between
 chokepoints contribute substantially
 to variation in the latent factor
-beyond that associated with the
-observed covariates.
+beyond that associated with the observed covariates.
 The posterior estimates of the
 factor-regression coefficients
-are reported in
-Table~\ref{tab:node_chokepoint_beta} and suggest that the
-introduction of node-specific effects
-changes the relative contributions
-of the observed covariates.
+are reported in Table~\ref{tab:node_chokepoint_beta} and suggest that the
+introduction of node-specific effects changes the relative contributions of the observed covariates.
 
 \begin{table}[htbp]
 \centering
-\caption{Factor-regression coefficients
-for the chokepoint random-intercept
-model, compared with the baseline
-rank-one specification.
-Numeric predictors are standardised.
-Intervals for the random-intercept
-model are 94\% HDIs.}
+\caption{Factor-regression coefficients for the chokepoint random-intercept model, compared with the baseline rank-one specification.
+Numeric predictors are standardised.}
 \label{tab:node_chokepoint_beta}
 \small
 \begin{tabular}{lrrr}
 \hline
-Predictor & Baseline mean & Node mean & Node 94\% HDI \\
+Predictor & Baseline mean & Node mean & Node 95\% HDI \\
 \hline
 Lagged neighbour activity
-& 0.103 & 0.316 & $[0.229,0.401]$ \\
+& 0.103 & 0.316 & $[0.227,0.406]$ \\
 $\log(1+\text{lagged voyage distance})$
-& 0.065 & 0.088 & $[-0.067,0.244]$ \\
+& 0.065 & 0.088 & $[-0.073,0.251]$ \\
 Month sine
-& $-0.036$ & $-0.107$ & $[-0.175,-0.040]$ \\
+& $-0.036$ & $-0.107$ & $[-0.177,-0.036]$ \\
 Month cosine
-& $-0.065$ & $-0.085$ & $[-0.152,-0.018]$ \\
+& $-0.065$ & $-0.085$ & $[-0.156,-0.016]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -3964,8 +3910,8 @@ cosine coefficient had an interval excluding zero.
 Given the sinusoidal encoding of calendar months, the combination of these negative coefficients implies 
 a cyclical pattern in the expected latent factor, with lower values around February and higher values around August.
 
-Turning to the response loadings, Table~\ref{tab:node_chokepoint_loadings} shows that the estimated relationships between the latent factor and the response loadings retain
-the directions observed under the baseline model.
+Turning to the response loadings, Table~\ref{tab:node_chokepoint_loadings} shows that the estimated relationships between the latent factor and the responses retain the directions observed under the baseline model.
+
 \begin{table}[htbp]
 \centering
 \caption{Posterior estimates of response
@@ -3976,23 +3922,24 @@ probabilities use logit links.}
 \small
 \begin{tabular}{lrr}
 \hline
-Response component & Posterior mean & 94\% HDI \\
+Response component & Posterior mean & 95\% HDI \\
 \hline
 PageRank interior mean
-& 0.107 & $[0.097,0.117]$ \\
+& 0.107 & $[0.096,0.117]$ \\
 Betweenness interior mean
-& 0.303 & $[0.280,0.327]$ \\
+& 0.303 & $[0.279,0.328]$ \\
 Flow-share interior mean
-& 0.382 & $[0.350,0.414]$ \\
+& 0.382 & $[0.348,0.415]$ \\
 Articulation-point probability
-& 0.362 & $[0.289,0.435]$ \\
+& 0.362 & $[0.287,0.440]$ \\
 Connected-to-articulation probability
-& 0.354 & $[0.253,0.457]$ \\
+& 0.354 & $[0.247,0.460]$ \\
 Probability of betweenness equal to zero
-& $-1.048$ & $[-1.576,-0.532]$ \\
+& $-1.048$ & $[-1.607,-0.518]$ \\
 \hline
 \end{tabular}
 \end{table}
+
 Higher latent factor values correspond
 to higher interior means for PageRank,
 betweenness, and flow share, as well
@@ -4036,7 +3983,11 @@ fully captured by the observed covariates.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{images/chokepoint_node_effects_all.pdf}
-    \caption{Posterior distributions of the node-specific random intercepts for all 24 chokepoints under the rank-one model. Points represent posterior means, and horizontal bars indicate 95\% equal-tailed credible intervals. The dashed vertical line denotes zero. Estimates are preliminary due to unresolved sampling diagnostics.}
+    \caption{Posterior distributions of the node-specific random 
+    intercepts for all 24 chokepoints under the rank-one model. 
+    Points represent posterior means, and horizontal bars indicate 
+    95\% highest-density intervals. The dashed vertical line 
+    denotes zero.}
     \label{fig:node_chokepoint_effects}
 \end{figure}
 
@@ -4081,7 +4032,7 @@ PageRank--betweenness
 PageRank--flow share
 & 0.672 & 0.609 & $[0.562,0.644]$ \\
 Betweenness--flow share
-& 0.800 & 0.700 & $[0.659,0.739]$ \\
+& 0.800 & 0.701 & $[0.662,0.736]$ \\
 PageRank--articulation
 & 0.287 & 0.201 & $[0.140,0.271]$ \\
 \hline
@@ -4127,12 +4078,10 @@ Minimum tail ESS & 1,734 & 202 \\
 \multicolumn{3}{l}{\textit{Geweke diagnostic}} \\
 Total tests & 108 & 80 \\
 Passed & 103 (95.4\%) & 73 (91.3\%) \\
-Failed & 5 (4.6\%) & 7 (8.8\%) \\
 \hline
 \multicolumn{3}{l}{\textit{Heidelberger--Welch diagnostic}} \\
 Stationarity passed & 108 (100\%) & 80 (100\%) \\
 Half-width passed & 101 (93.5\%) & 80 (100\%) \\
-Half-width failed & 7 (6.5\%) & 0 (0\%) \\
 \hline
 \end{tabular}
 \end{table}
@@ -4182,7 +4131,7 @@ interpretation of the two latent dimensions and assesses
 whether the additional factor addresses the limitations
 identified under the preceding rank-one specifications.
 Both the terminal and chokepoint models were estimated
-using four MCMC chains, each with 5,000 warm-up iterations
+using four MCMC chains, each with 5,000 burn-in iterations
 and 10,000 retained draws, with a target acceptance
 probability of 0.80.
 
@@ -4210,29 +4159,29 @@ terminal model.}
 \hline
 & \multicolumn{2}{c}{Factor 1} 
 & \multicolumn{2}{c}{Factor 2} \\
-Predictor & Mean & 94\% HDI & Mean & 94\% HDI \\
+Predictor & Mean & 95\% HDI & Mean & 95\% HDI \\
 \hline
 Lagged neighbour activity
-& 0.061 & $[0.024,0.100]$
-& $-0.155$ & $[-0.199,-0.111]$ \\
+& 0.061 & $[0.021,0.100]$
+& $-0.155$ & $[-0.201,-0.109]$ \\
 $\log(1+\text{lagged voyage distance})$
-& 0.017 & $[-0.023,0.057]$
-& $-0.127$ & $[-0.174,-0.081]$ \\
+& 0.017 & $[-0.024,0.059]$
+& $-0.127$ & $[-0.175,-0.078]$ \\
 Month sine
-& $-0.046$ & $[-0.082,-0.011]$
-& $-0.008$ & $[-0.048,0.032]$ \\
+& $-0.046$ & $[-0.083,-0.009]$
+& $-0.008$ & $[-0.050,0.034]$ \\
 Month cosine
-& $-0.019$ & $[-0.053,0.017]$
-& $-0.048$ & $[-0.088,-0.007]$ \\
+& $-0.019$ & $[-0.056,0.017]$
+& $-0.048$ & $[-0.089,-0.006]$ \\
 $\log(1+\text{capacity})$
-& 0.351 & $[0.309,0.393]$
-& $-0.228$ & $[-0.278,-0.178]$ \\
+& 0.351 & $[0.306,0.394]$
+& $-0.228$ & $[-0.280,-0.176]$ \\
 Terminal age
-& $-0.062$ & $[-0.100,-0.024]$
-& $-0.130$ & $[-0.173,-0.086]$ \\
+& $-0.062$ & $[-0.102,-0.023]$
+& $-0.130$ & $[-0.175,-0.084]$ \\
 Lagged exporter indicator
-& 1.385 & $[1.287,1.483]$
-& $-0.005$ & $[-0.128,0.120]$ \\
+& 1.385 & $[1.284,1.489]$
+& $-0.005$ & $[-0.133,0.127]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -4241,7 +4190,7 @@ The second factor exhibits a partly contrasting pattern of covariate association
 These results suggest that the two dimensions capture different profiles of terminals within the LNG maritime network. While the first is more strongly associated with large-scale infrastructure and export-oriented activity, the second is associated with terminals operating on a smaller scale and within less active network environments. Although such terminals may play a less prominent role in the global distribution of LNG, their criticality may arise from the limited availability of alternative trading relationships and network connections rather than from the scale of their operations.
 
 Furthermore, the coefficient associated with lagged exporter status is close to zero, suggesting that this second profile is not specific to either importing or exporting terminals. 
-The extent to which these contrasting covariate associations translate into different forms of network criticality becomes clearer when examining the corresponding response loadings, illustrated in Table~\ref{tab:rank_two_terminal_loadings}.
+The extent to which these contrasting covariate associations translate into different forms of network criticality becomes clearer when examining the corresponding response loadings, reported in Table~\ref{tab:rank_two_terminal_loadings}.
 The fitted response curves for both latent dimensions, obtained by varying one factor while holding the other at zero, are provided in Appendix~\ref{app:ppc_rank_two}.
 
 \begin{table}[htbp]
@@ -4255,32 +4204,32 @@ rank-two terminal model.}
 \hline
 & \multicolumn{2}{c}{Factor 1} 
 & \multicolumn{2}{c}{Factor 2} \\
-Response component & Mean & 94\% HDI & Mean & 94\% HDI \\
+Response component & Mean & 95\% HDI & Mean & 95\% HDI \\
 \hline
 PageRank interior mean
 & 0.371 & $[0.360,0.382]$
 & 0.000 & Fixed \\
 HHI interior mean
-& $-0.516$ & $[-0.546,-0.486]$
-& 0.208 & $[0.178,0.239]$ \\
+& $-0.516$ & $[-0.548,-0.485]$
+& 0.208 & $[0.176,0.239]$ \\
 Dependence interior mean
-& 0.429 & $[0.404,0.456]$
-& $-0.013$ & $[-0.048,0.021]$ \\
+& 0.429 & $[0.403,0.456]$
+& $-0.013$ & $[-0.049,0.023]$ \\
 Articulation-point probability
-& 1.216 & $[1.065,1.378]$
-& 1.601 & $[1.319,1.884]$ \\
+& 1.216 & $[1.052,1.379]$
+& 1.601 & $[1.306,1.894]$ \\
 Incident-global-bridge probability
-& $-1.104$ & $[-1.443,-0.767]$
-& 6.205 & $[5.260,7.154]$ \\
+& $-1.104$ & $[-1.457,-0.754]$
+& 6.205 & $[5.238,7.213]$ \\
 Connected-to-articulation probability
-& 0.081 & $[-0.041,0.209]$
-& $-0.055$ & $[-0.215,0.102]$ \\
+& 0.081 & $[-0.053,0.208]$
+& $-0.055$ & $[-0.216,0.115]$ \\
 Probability of HHI equal to one
-& $-4.889$ & $[-5.637,-4.151]$
-& 4.341 & $[3.675,5.029]$ \\
+& $-4.889$ & $[-5.665,-4.118]$
+& 4.341 & $[3.651,5.061]$ \\
 Probability of dependence equal to one
-& $-0.403$ & $[-0.496,-0.310]$
-& 0.275 & $[0.172,0.377]$ \\
+& $-0.403$ & $[-0.498,-0.304]$
+& 0.275 & $[0.166,0.381]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -4301,7 +4250,7 @@ The two latent dimensions therefore distinguish between centrality and trading d
 
 To examine how these two dimensions characterise individual terminals, Figure~\ref{fig:terminal_rank_two_scatter} illustrates their position in the two-dimensional latent space using time-averaged posterior mean factor scores. 
 While the first dimension largely reflects the distinction between importing and exporting terminals, the second reveals additional heterogeneity within these groups. 
-Selected terminals, including those highlighted in the preceding rank-one analyses, are labelled to facilitate the comparison of their estimated criticality profiles across model specifications.
+Selected terminals, including those highlighted in the preceding rank-one analyses in Chapters \ref{sec: rank-one model} and \ref{sec:node_specific_model}, are labelled to facilitate the comparison of their estimated criticality profiles across model specifications.
 
 Several patterns identified under the baseline specification are preserved along the first latent dimension. 
 Rasgas LNG Terminal 3, which exhibited both the highest average factor score under the baseline model and the largest node-specific intercept, remains clearly separated from the other terminals along the first dimension (4.97), while exhibiting a considerably more moderate score on the second (0.17). 
@@ -4332,7 +4281,7 @@ From an economic perspective, these contrasting profiles suggest that the import
 \subsubsection{Terminal posterior predictive assessment}
 \label{subsubsec:rank_two_terminal_ppc}
 
-Following the same conditional in-sample procedure adopted for the preceding specifications, posterior predictive checks were conducted using 200 replicated datasets. 
+Following the same conditional in-sample procedure adopted for the previous specifications, posterior predictive checks were conducted using 200 replicated datasets. 
 The complete results of the marginal and joint posterior predictive checks are reported in Appendix~\ref{app:rank_two_terminal_posterior}.
 
 At the marginal level, the rank-two model continues to reproduce the overall response means closely. 
@@ -4417,20 +4366,20 @@ chokepoint model.}
 \hline
 & \multicolumn{2}{c}{Factor 1} 
 & \multicolumn{2}{c}{Factor 2} \\
-Predictor & Mean & 94\% HDI & Mean & 94\% HDI \\
+Predictor & Mean & 95\% HDI & Mean & 95\% HDI \\
 \hline
 Lagged neighbour activity
-& 0.085 & $[0.025,0.142]$
-& 0.014 & $[-0.055,0.084]$ \\
+& 0.085 & $[0.025,0.146]$
+& 0.014 & $[-0.059,0.085]$ \\
 $\log(1+\text{lagged voyage distance})$
-& 0.058 & $[-0.002,0.117]$
-& 0.213 & $[0.139,0.288]$ \\
+& 0.058 & $[-0.004,0.120]$
+& 0.213 & $[0.138,0.293]$ \\
 Month sine
-& $-0.039$ & $[-0.097,0.017]$
-& 0.033 & $[-0.032,0.099]$ \\
+& $-0.039$ & $[-0.098,0.021]$
+& 0.033 & $[-0.035,0.102]$ \\
 Month cosine
-& $-0.055$ & $[-0.112,0.001]$
-& $-0.078$ & $[-0.145,-0.012]$ \\
+& $-0.055$ & $[-0.113,0.004]$
+& $-0.078$ & $[-0.147,-0.008]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -4449,26 +4398,26 @@ rank-two chokepoint model.}
 \hline
 & \multicolumn{2}{c}{Factor 1} 
 & \multicolumn{2}{c}{Factor 2} \\
-Response component & Mean & 94\% HDI & Mean & 94\% HDI \\
+Response component & Mean & 95\% HDI & Mean & 95\% HDI \\
 \hline
 PageRank interior mean
-& 0.264 & $[0.246,0.283]$
+& 0.264 & $[0.246,0.284]$
 & 0.000 & Fixed \\
 Betweenness interior mean
-& 0.999 & $[0.945,1.053]$
-& 0.208 & $[0.144,0.270]$ \\
+& 0.999 & $[0.941,1.054]$
+& 0.208 & $[0.142,0.274]$ \\
 Flow-share interior mean
-& 0.851 & $[0.806,0.896]$
-& $-0.319$ & $[-0.372,-0.268]$ \\
+& 0.851 & $[0.804,0.899]$
+& $-0.319$ & $[-0.374,-0.265]$ \\
 Articulation-point probability
-& 0.734 & $[0.587,0.882]$
-& $-0.152$ & $[-0.323,0.019]$ \\
+& 0.734 & $[0.581,0.889]$
+& $-0.152$ & $[-0.332,0.023]$ \\
 Connected-to-articulation probability
-& 1.518 & $[1.095,1.952]$
-& 1.475 & $[0.990,1.971]$ \\
+& 1.518 & $[1.090,1.984]$
+& 1.475 & $[0.985,2.012]$ \\
 Probability of betweenness equal to zero
-& $-1.403$ & $[-2.270,-0.564]$
-& 1.243 & $[0.200,2.278]$ \\
+& $-1.403$ & $[-2.274,-0.495]$
+& 1.243 & $[0.166,2.332]$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -4478,7 +4427,7 @@ The second factor, in contrast, introduces a distinction between topological pos
 The interpretation of betweenness requires consideration of both components of its distribution, since the positive loading on the probability of zero betweenness partially counteracts the positive interior loading. 
 Nevertheless, increasing the second factor from zero to one while holding the first factor fixed at zero leads to an increase in the posterior median of expected betweenness from approximately 0.00825 to 0.01012, with a median difference of 0.00186 (95\% equal-tailed credible interval: $[0.00123,0.00255]$). 
 Over the same factor contrast, the posterior median of expected flow share decreases from approximately 1.64\% to 1.20\%, corresponding to a median reduction of 0.44 percentage points (95\% equal-tailed credible interval for the difference: $[-0.51,-0.37]$ percentage points).
-Taken together, these results suggest that the second dimension captures a profile of chokepoint criticality in which topological intermediation is more pronounced relative to traffic exposure. 
+Collectively, these results suggest that the second dimension captures a profile of chokepoint criticality in which topological intermediation is more pronounced relative to traffic exposure. 
 From an economic and geographical perspective, this distinction is particularly relevant because the structural importance of a maritime passage is not necessarily proportional to the volume of LNG transported through it:
 a chokepoint may play an intermediary role in connecting different parts of the network even when its share of observed LNG flows is comparatively low.
 The positive association between the second factor and lagged voyage distance further suggests that this profile of structural importance is particularly relevant to long-distance maritime connectivity, highlighting the potential role of these passages in connecting geographically distant parts of the LNG maritime network.
@@ -4555,10 +4504,9 @@ The additional latent dimension therefore appears particularly useful for reprod
 \subsection{Sampling diagnostics}
 \label{subsec:rank_two_sampling_diagnostics}
 
-Sampling performance was assessed using the same 
-diagnostic procedures adopted for the preceding 
-specifications. Table~\ref{tab:rank_two_sampling_diagnostics} 
-summarises the main results for both rank-two models.
+Sampling performance of the rank-two models was assessed using the same 
+diagnostic procedures adopted for the former specifications. Table~\ref{tab:rank_two_sampling_diagnostics} 
+summarises the main results for both terminals and chokepoints.
 
 \begin{table}[htbp]
 \centering
@@ -4583,12 +4531,10 @@ Minimum tail ESS & 3,979 & 909 \\
 \multicolumn{3}{l}{\textit{Geweke diagnostic}} \\
 Total tests & 160 & 112 \\
 Passed & 157 (98.1\%) & 99 (88.4\%) \\
-Failed & 3 (1.9\%) & 13 (11.6\%) \\
 \hline
 \multicolumn{3}{l}{\textit{Heidelberger--Welch diagnostic}} \\
 Stationarity passed & 160 (100\%) & 112 (100\%) \\
 Half-width passed & 153 (95.6\%) & 112 (100\%) \\
-Half-width failed & 7 (4.4\%) & 0 (0\%) \\
 \hline
 \end{tabular}
 \end{table}
@@ -4596,44 +4542,28 @@ Half-width failed & 7 (4.4\%) & 0 (0\%) \\
 Both models exhibit favourable convergence and mixing diagnostics. 
 The maximum rank-normalised $\widehat{R}$ remains below 
 the recommended threshold of 1.01, while the minimum 
-bulk and tail effective sample sizes exceed 400 in both 
-specifications \citep{vehtari2021rank}. 
-The classical convergence diagnostics are also generally 
-satisfactory, although a higher proportion of Geweke test 
-failures is observed for chokepoints and some 
-Heidelberger--Welch half-width failures occur for terminals.
-The latter partly concern parameters with posterior means 
-close to zero, for which the relative precision criterion 
+bulk and tail effective sample sizes exceed 400 in both specifications. 
+The Geweke and Heidelberger--Welch convergence diagnostics are also generally 
+satisfactory. The half-width criteria fails for a small number of terminal parameters with posterior means 
+close to zero, and for which the relative precision criterion 
 is particularly restrictive.
 
-A small proportion of post-warm-up divergent transitions 
-is recorded for both specifications, accounting for less 
-than 0.2\% of the 40,000 retained draws in each model. 
-For chokepoints, 41 of the 43 divergences are concentrated 
-in a single chain. 
-Although the otherwise favourable convergence and mixing 
-diagnostics are encouraging, the remaining divergences 
-indicate local difficulties in posterior exploration 
-\citep{stan_diagnostics}. 
-The possibility of residual sampling bias cannot therefore 
-be entirely excluded.
+A small proportion of post-burn-in divergent transitions is recorded for both specifications, accounting for less than 0.2\% of the 40,000 retained draws in each model. 
+For chokepoints, 41 of the 43 divergences are concentrated in a single chain. 
+Although the otherwise favourable convergence and mixing diagnostics are encouraging, the remaining divergences indicate local difficulties in posterior exploration \citep{stan_diagnostics}. 
+The possibility of residual sampling bias cannot therefore be entirely excluded.
 
-Additional trace plots, autocorrelation functions, 
-divergence diagnostics, and detailed results of 
-the classical convergence tests are provided in 
-Appendix~\ref{app:rank_two_mcmc_diagnostics}.
+Additional trace plots, autocorrelation functions, divergence diagnostics, and detailed results of the classical convergence tests are provided in Appendix~\ref{app:rank_two_mcmc_diagnostics}.
 
-\section{Prior sensitivity results}
+\section{Prior sensitivity analysis}
 \label{sec:prior_sensitivity}
-To assess the implications of the prior assumptions and the sensitivity of posterior
-findings, two alternative prior specifications were investigated using the same estimation samples.
-The analysis considers both the prior predictive distributions and the sensitivity
-of posterior inference to these modifications.
+To assess the implications of the prior assumptions and the robustness of the posterior findings obtained under the baseline rank-one model, two alternative prior specifications were investigated using the same estimation samples for terminals and chokepoints. 
+The analysis focuses on the baseline specification, examining both the prior predictive distributions and the sensitivity of posterior inference to modifications of the original prior distributions.
 
 \subsection{Alternative prior specifications}
-Three prior specifications were considered: the original specification (ORG), described above; 
+Three prior specifications were considered: the original prior specification (ORG), described above; 
 a concentrated specification (CON), with more concentrated priors for selected parameters; and a response-specific precision specification (RS), 
-allowing prior distributions to vary across response variables.
+allowing the prior distributions of the Beta precision parameters to vary across responses.
 The alternative specifications were informed by the observed response distributions and prior predictive
 simulations, rather than independently elicited prior information.
 
@@ -4687,8 +4617,7 @@ Chokepoint
 \end{tabular}
 \end{table}
 
-For both node types, the original specification (ORG) generated substantially greater PageRank dispersion than those observed. 
-The concentrated specification (CON) reduced this discrepancy, while the response-specific precision specification (RS) produced further improvements. 
+For both node types, the ORG specification generated substantially greater PageRank dispersion than observed. CON reduced this discrepancy, while RS yielded further improvements. 
 For chokepoints, similar reductions were observed for betweenness and flow share, with RS yielding prior predictive standard deviations closer to their empirical counterparts.
 
 For terminals, the prior predictive standard deviations of counterparty HHI and role-specific dependence remained relatively stable across specifications and were slightly below their observed values. 
@@ -4698,7 +4627,7 @@ However, the prior predictive distributions continued to assign excessive probab
 These discrepancies remained largely unchanged across the three specifications, indicating that the alternative priors did not adequately address the excessive prior predictive boundary mass. 
 The corresponding results are reported in Appendix~\ref{app:prior_sensitivity}.
 
-\subsection{Posterior sensitivity and predictive robustness}
+\subsection{Sensitivity of posterior inference and model fit}
 \label{subsec:posterior_sensitivity}
 
 To assess the sensitivity of posterior inference to the alternative prior assumptions, 
@@ -4805,12 +4734,8 @@ changed from $-1.659$ to $-0.980$.
 Both retained their negative directions, although
 their magnitudes changed.
 
-In-sample posterior predictive checks were also compared
-to examine whether the alternative specification
-improved the posterior estimation of selected observed statistics.
-Table~\ref{tab:prior_sensitivity_ppc}
-reports the corresponding replicated statistics
-under both specifications.
+In-sample posterior predictive checks were also compared to examine whether the alternative specification improved the model's ability to reproduce selected observed statistics.
+Table~\ref{tab:prior_sensitivity_ppc} reports the corresponding replicated statistics under both specifications.
 
 \begin{table}[htbp]
 \centering
@@ -4849,29 +4774,16 @@ Chokepoint
 \end{tabular}
 \end{table}
 
-The findings show that the alternative specification produced little
-change in the reported posterior predictive
-statistics, leaving the main discrepancies
-largely unresolved. For terminals, the replicated association between
-articulation-point and incident-global-bridge status
-remained negative, despite its positive observed
-correlation, and the boundary frequencies of HHI and
-dependence among exporters remained
-inaccurately reproduced; for chokepoints, both specifications underestimated
-the observed dispersion of flow share and
-overestimated its median.
+The findings show that the alternative specification produced little change in the reported posterior predictive statistics, leaving the main discrepancies largely unresolved. 
+For terminals, the replicated association between articulation-point and incident-global-bridge status remained negative, despite its positive observed correlation, and the boundary frequencies of HHI and dependence among exporters remained inaccurately reproduced; 
+for chokepoints, both specifications underestimated the observed dispersion of flow share and overestimated its median.
 
-Given the limited changes in posterior inference and predictive performance, together 
-with the minimum bulk ESS falling below the recommended threshold in the 
-alternative chokepoint fit, the original specification (ORG) was retained for the main analysis. 
-The response-specific precision specification (RS) therefore serves as a sensitivity analysis, 
-indicating that the main posterior findings are reasonably robust under the alternative 
-prior specifications considered, while the identified predictive limitations remain largely unresolved.
+Given the limited changes in posterior inference and posterior predictive fit, together with the minimum bulk ESS falling below the recommended threshold in the alternative chokepoint fit, the original prior specification (ORG) was retained. The sensitivity analysis therefore suggests that the main posterior findings of the baseline rank-one model are reasonably robust to the considered modification of the prior distributions, while the identified posterior predictive discrepancies remain largely unresolved.
 
 \section{Model comparison}
 \label{sec:model_comparison}
 
-The preceding sections have examined the ability of the three model specifications to characterise the dependence structure among the observed network criticality indicators and to capture heterogeneity across nodes. To complement this analysis, their predictive performance is compared through an out-of-sample forecasting exercise, which provides an additional perspective on the extent to which introducing persistent node-specific heterogeneity or increasing the dimensionality of the latent space contributes to the prediction of future network criticality indicators.
+The preceding sections have examined the ability of the three model specifications to characterise the dependence structure among the observed network criticality indicators and to capture heterogeneity across nodes. To complement this analysis, their posterior predictive fit is compared through an out-of-sample forecasting exercise, which provides an additional perspective on the extent to which introducing persistent node-specific heterogeneity or increasing the dimensionality of the latent space contributes to the prediction of future network criticality indicators.
 
 The comparison is conducted separately for the terminal and chokepoint networks, using the baseline specification as a benchmark against which the predictive performance of the two extended specifications is assessed. 
 Particular attention is devoted to both the overall predictive accuracy and the evolution of relative predictive performance throughout the evaluation period.
@@ -5072,9 +4984,9 @@ for the chokepoint network.}
 & Baseline & Node-specific intercept & Rank-two \\
 Response & RMSE & Relative RMSE (\%) & Relative RMSE (\%) \\
 \midrule
-PageRank    & 0.006928 & \textbf{82.52} & 100.02 \\
-Betweenness & 0.018495 & \textbf{71.03} & 99.83 \\
-Flow share  & 0.020744 & \textbf{65.80} & 100.29 \\
+PageRank    & 0.003871 & \textbf{81.78} & 100.07 \\
+Betweenness & 0.009816 & \textbf{63.50} & 99.86 \\
+Flow share  & 0.010812 & \textbf{61.54} & 99.74 \\
 AP          & 0.418910 & 100.53 & \textbf{99.46} \\
 toAP        & 0.234157 & \textbf{99.32} & 101.92 \\
 \bottomrule
@@ -5129,117 +5041,160 @@ best-performing specification for each response.
 
 Despite these improvements, the posterior predictive intervals obtained under the node-specific intercept specification are narrower than those of the baseline model and exhibit lower empirical coverage, particularly for betweenness (see Table~\ref{tab:chokepoint_predictive_intervals} in Appendix~\ref{app:forecasting_results}). Thus, the predictive gains associated with accounting for persistent node-specific heterogeneity are not accompanied by improvements in interval calibration.
 
-\section{Comparative discussion and limitations}
-\subsection{Model limitations and implications}
-\label{sec:limitations}
+\subsection{Terminal forecasting results}
+\label{subsec:forecasting_terminals}
 
-The bounded rank-one models provide an initial Bayesian
-framework for examining common patterns across multiple
-measures of node importance in the LNG maritime network.
-Both models accommodate the bounded nature of the responses
-and their observed boundary values, while the
-posterior estimates satisfy the MCMC diagnostic screening criteria considered.
+For the terminal network, the evaluation sample comprises 742 out-of-sample node-month observations for each response, common to all three model specifications. Table~\ref{tab:forecasting_terminals_rmse} reports the corresponding RMSE results.
 
-The terminal latent factor is associated with network
-centrality and counterparty diversification, whereas the
-chokepoint factor reflects centrality, flow exposure and
-structural position. These interpretations suggest that
-a shared latent dimension can summarise several aspects
-of network position, although its meaning differs
-between the two node types.
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample RMSE and relative predictive performance
+for the terminal network.}
+\label{tab:forecasting_terminals_rmse}
+\begin{tabular}{lrrr}
+\toprule
+& Baseline & Node-specific intercept & Rank-two \\
+Response & RMSE & Relative RMSE (\%) & Relative RMSE (\%) \\
+\midrule
+PR   & 0.010507 & \textbf{60.61} & 100.37 \\
+HHI  & 0.296205 & \textbf{85.43} & 98.52 \\
+DEP  & 0.323106 & 99.80 & \textbf{99.66} \\
+AP   & 0.310193 & 101.39 & \textbf{98.31} \\
+GB   & 0.490451 & \textbf{96.94} & 97.06 \\
+toAP & 0.200673 & \textbf{99.78} & 99.91 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Notes:} Bold values indicate the
+best-performing specification for each response.
+\end{flushleft}
+\end{table}
 
-Nevertheless, satisfactory sampling diagnostics do not
-guarantee an adequate representation of the observed
-response distributions. The posterior predictive checks
-identified limitations in the ability of the terminal
-model to reproduce role-specific distributions and
-associations between structural indicators. For
-chokepoints, the main discrepancies concern the
-distribution of flow share and its relationships
-with other centrality measures.
+As observed for the chokepoint network, introducing node-specific intercepts improves the predictive accuracy of several responses. The most pronounced improvements concern PageRank and counterparty concentration (HHI), for which the RMSE decreases by 39.4\% and 14.6\%, respectively, relative to the baseline. These results suggest that persistent terminal-specific heterogeneity is particularly informative for predicting the relative importance of terminals within the network and the concentration of their trading relationships.
 
-The prior sensitivity analysis further showed that,
-although the main regression coefficients were relatively
-stable, some response-specific parameters were more
-sensitive to prior choices. Moreover, the alternative
-specification did not substantially improve the
-posterior predictive results, highlighting that the limitations 
-identified remain relevant under the considered prior
-modifications.
+Unlike the results obtained for the continuous responses in the chokepoint network, however, the predictive gains are not equally pronounced across all continuous terminal indicators. In particular, the RMSE associated with role-specific dependence (DEP) remains virtually unchanged across the three specifications.
 
-These findings motivate several possible extensions.
-For terminals, allowing response-specific intercepts
-or factor loadings to vary by terminal role could help
-capture differences between importers and exporters
-that are not fully represented by the current model.
-This distinction may be particularly relevant for
-counterparty concentration: for importing terminals,
-a high HHI indicates dependence on a limited number
-of LNG suppliers, potentially increasing vulnerability
-to supply disruptions; for exporting terminals,
-by contrast, a low HHI indicates a more diversified
-set of destinations, potentially reflecting broader
-commercial reach within international LNG trade.
-The current specification imposes a common relationship between
-HHI and the latent factor across terminal roles,
-potentially overlooking such differences.
+The rank-two specification yields modest improvements for most responses, with the largest reduction in RMSE observed for GB (2.9\%). For the binary responses more generally, the differences in predictive accuracy across the three specifications remain limited.
 
-Another possible extension would be to relax the
-assumption of conditional independence between
-responses given the latent factor. This could allow
-the model to capture residual associations that
-are not adequately represented by the shared
-factor alone.
+Figure~\ref{fig:terminal_cumulative_rmse_ratios} illustrates the evolution of relative predictive performance throughout the evaluation period. The cumulative RMSE ratios associated with the node-specific intercept specification remain substantially below one for both PageRank and HHI throughout 2024. Although the magnitude of these improvements gradually decreases over the evaluation period, a considerable predictive advantage persists until December. For GB, both extended specifications maintain a modest cumulative advantage over the baseline, whereas the ratios for the remaining responses generally remain close to one.
 
-More flexible likelihood specifications could also
-improve the representation of bounded responses,
-especially where the observed dispersion or
-distributional shape is not adequately reproduced,
-as in the case of chokepoint flow share.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {images/terminal_cumulative_rmse_ratios.pdf}
+    \caption{Evolution of cumulative RMSE ratios relative to
+    the baseline model for the terminal network.
+    The horizontal dashed line at one represents the predictive
+    performance of the baseline specification.}
+    \label{fig:terminal_cumulative_rmse_ratios}
+\end{figure}
 
-Finally, node-specific random effects could account for
-persistent heterogeneity across terminals or
-chokepoints and introduce dependence among
-repeated observations of the same node.
-A further extension would be to develop a joint
-model for terminals and chokepoints, which are
-currently analysed separately despite belonging
-to the same maritime network. Such a framework
-could allow for dependencies between the two node
-types while retaining response specifications
-appropriate to their different characteristics.
+The CRPS results presented in Table~\ref{tab:forecasting_terminals_crps} further support the predictive advantages of introducing node-specific intercepts. This specification achieves the lowest CRPS for all three continuous responses, with particularly pronounced reductions for PageRank (31.2\%) and HHI (18.8\%). For DEP, the differences across specifications remain comparatively small.
 
-These extensions are not mutually exclusive, and
-the posterior predictive discrepancies do not
-establish which modelling assumptions are primarily
-responsible for the observed shortcomings.
-Their adequacy would therefore need to be evaluated
-through further model comparisons and predictive
-assessments.
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample CRPS and relative probabilistic
+predictive performance for the terminal network.}
+\label{tab:forecasting_terminals_crps}
+\begin{tabular}{lrrr}
+\toprule
+& Baseline & Node-specific intercept & Rank-two \\
+Response & CRPS & Relative CRPS (\%) & Relative CRPS (\%) \\
+\midrule
+PR  & 0.004761 & \textbf{68.77} & 100.08 \\
+HHI & 0.164089 & \textbf{81.17} & 98.16 \\
+DEP & 0.180300 & \textbf{98.79} & 99.69 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Notes:} Bold values indicate the
+best-performing specification for each response.
+\end{flushleft}
+\end{table}
 
-An additional limitation concerns the estimation
-sample. The models are fitted only to node-month
-observations corresponding to consecutive active
-months. Consequently, the latent factors describe
-network position conditional on sustained observed
-activity, without modelling the process determining
-whether a node is active. Incorporating an activity
-component would extend the analysis to both network
-participation and node importance conditional on
-participation.
-
-Taken together, these limitations suggest that the
-estimated latent factors should be interpreted as
-preliminary summaries of network position rather
-than comprehensive measures of node criticality.
-The present models therefore provide a baseline
-for subsequent methodological developments.
+As in the chokepoint network, the node-specific intercept specification produces narrower posterior predictive intervals for all continuous responses relative to the baseline (see Table~\ref{tab:terminal_predictive_intervals} in Appendix~\ref{app:forecasting_results}). However, the implications for interval calibration differ across responses. While the empirical coverage decreases for PageRank, the coverage for HHI moves closer to the nominal 95\% level. For DEP, empirical coverage remains substantially above the nominal level under all three specifications.
 %
-%			CHAPTER 7: Conclusions and future work
+%
+% CHAPTER 7: Conclusions and future work
 %
 \chapter{Conclusions and future work}
 \label{chap:conclusions}
-% 
+
+\section{Discussion of the main findings}
+\label{sec:comparative_discussion}
+
+This thesis has examined the structural importance of terminals and maritime chokepoints within the global LNG maritime network between January 2020 and December 2024. The main objective was to investigate the extent to which multiple indicators of network criticality can be represented through a reduced-dimensional latent structure, while accounting for observable node characteristics, persistent heterogeneity across nodes and uncertainty in the estimated quantities.
+
+A first contribution of this work lies in the construction of a dynamic representation of the global LNG maritime network that explicitly incorporates both terminals and maritime chokepoints. The integration of multiple data sources, the harmonisation of terminal information and the reconstruction of maritime routes made it possible to represent LNG trade not only in terms of its origin and destination terminals but also through the geographical passages connecting them. The resulting monthly networks provide the empirical basis for examining different aspects of node criticality and their evolution over time.
+
+From a methodological perspective, the Bayesian latent factor framework provides a means of jointly analysing multiple network indicators with different distributional characteristics. The three model specifications considered in this thesis offer complementary perspectives on node criticality. The baseline rank-one specification examines the extent to which the observed indicators can be summarised through a shared latent dimension, while the node-specific intercept and rank-two specifications address two distinct aspects of the underlying data structure: persistent heterogeneity across nodes and multidimensionality in the relationships among the observed indicators.
+
+The baseline results suggest that a shared latent dimension captures several relevant aspects of network position, although its interpretation differs between the two node types. For terminals, the latent factor is primarily associated with network centrality and counterparty diversification, whereas for chokepoints it reflects centrality, flow exposure and structural position. These differences highlight the importance of accounting for the distinct functions performed by terminals and chokepoints within the same maritime network.
+
+The factor regression results further indicate that observable node characteristics contribute to explaining variation in latent factor scores. For terminals, in particular, exporter status and infrastructure capacity emerge as relevant characteristics associated with network position. Nevertheless, the posterior estimates also reveal substantial differences across nodes that are not fully accounted for by the observed covariates.
+
+The introduction of node-specific intercepts provides a more explicit representation of this persistent heterogeneity. The estimated effects suggest that differences in network position cannot be attributed exclusively to the characteristics included in the factor regression. However, the model does not identify the particular economic, geographical or institutional mechanisms underlying these differences.
+
+The posterior predictive checks also reveal limitations in the ability of a single latent factor to reproduce the observed response distributions and dependence structures. For terminals, the main discrepancies concern role-specific distributions and associations between structural indicators, whereas for chokepoints they primarily involve the distribution of flow share and its relationships with other centrality measures.
+
+The rank-two specification addresses some of these limitations by allowing different aspects of node criticality to be represented through distinct latent dimensions. This is particularly relevant for terminals, where the relationships among centrality, counterparty concentration and structural indicators are not fully characterised along a single dimension. The results therefore support a multidimensional interpretation of node criticality, although the introduction of additional latent dimensions also increases the complexity of model interpretation.
+
+The forecasting exercise provides a complementary perspective on the relative merits of the three specifications. For both node types, accounting for persistent node-specific heterogeneity improves the predictive performance of several continuous responses. The improvements are particularly pronounced for PageRank in both networks, betweenness and flow share for chokepoints, and counterparty concentration for terminals. However, the magnitude of the predictive gains varies across indicators, with comparatively limited improvements for role-specific dependence and the binary responses.
+
+The rank-two specification generally yields more modest improvements in out-of-sample predictive accuracy. This distinction suggests that greater flexibility in representing the dependence structure among the observed indicators does not necessarily translate into more accurate marginal predictions. The relative merits of the two extensions therefore depend on the objective of the analysis: accounting for persistent node-specific heterogeneity appears particularly relevant for forecasting several individual indicators, whereas increasing the dimensionality of the latent space provides additional insight into the different aspects of node criticality.
+
+The assessment of the posterior predictive intervals further highlights the distinction between predictive accuracy, calibration and sharpness. Although the node-specific intercept specification generally produces narrower predictive intervals, the implications for empirical coverage differ across responses. Improvements in point and probabilistic forecast accuracy are accompanied by lower interval coverage for some indicators, while for terminal counterparty concentration the empirical coverage moves closer to the nominal level. Consequently, no single specification consistently outperforms the others across all dimensions of predictive performance.
+
+The prior sensitivity analysis provides additional support for the robustness of the main regression results under the considered prior modifications, although some response-specific parameters exhibit greater sensitivity. The persistence of several posterior predictive discrepancies under the alternative prior specification also suggests that these limitations cannot be readily addressed through modifications to the prior distributions alone.
+
+Taken together, the findings highlight the complementary contributions of the three specifications to the characterisation and prediction of node criticality. Rather than identifying a universally preferable model, the comparison illustrates the trade-offs between interpretability, flexibility in representing the dependence structure, persistent node-specific heterogeneity and predictive performance.
+
+\section{Limitations}
+\label{sec:limits}
+
+Several limitations concerning the construction of the network, the modelling assumptions and the predictive evaluation should be acknowledged.
+
+First, the representation of the maritime network depends on the availability and quality of the underlying LNG trade and geographical data. Maritime routes are reconstructed rather than directly observed along their entire trajectories, and the assignment of chokepoints to individual voyages depends on the geographical representation of these passages and the adopted assignment criteria. Although alternative spatial tolerances were examined, some uncertainty remains regarding the correspondence between reconstructed and actual vessel trajectories. This uncertainty may affect the resulting network structure and, consequently, the network indicators used in the statistical analysis.
+
+A further limitation concerns the interpretation of node criticality itself. The latent factors are inferred from a selected set of network indicators and therefore reflect the particular aspects of network position represented by those indicators. Structural importance within the observed network does not necessarily correspond to the economic consequences of a disruption at a given node. The estimated latent factors should consequently be interpreted as model-based summaries of selected aspects of network criticality rather than as direct measures of disruption risk or economic vulnerability.
+
+With regard to the modelling framework, the response-specific intercepts and factor loadings are assumed to be common across terminals, despite the different economic and structural functions performed by importers and exporters. This assumption may be particularly restrictive for counterparty concentration. For importing terminals, a high HHI indicates reliance on a limited number of suppliers, potentially increasing exposure to supply disruptions. For exporting terminals, a low HHI instead reflects a more diversified set of destinations, potentially indicating broader commercial reach within international LNG trade. A common relationship between HHI and the latent factors may therefore overlook differences in the economic interpretation of counterparty concentration across terminal roles.
+
+The models also assume conditional independence among the responses given the latent factors and model parameters. Although the rank-two specification relaxes the dimensionality restriction imposed by the baseline, residual associations may remain that are not adequately represented by the latent structure. Similarly, the discrepancies observed for some bounded responses, particularly chokepoint flow share, suggest that the adopted likelihood specifications may not fully capture their distributional characteristics.
+
+Another limitation is that terminals and chokepoints are modelled separately despite belonging to the same maritime network. While this approach accommodates their different characteristics and response definitions, it does not explicitly represent dependencies between their respective latent factors. Consequently, the models do not directly capture how changes in the network position of terminals may be associated with changes in the criticality of the chokepoints connecting them.
+
+The estimation and forecasting samples impose additional restrictions on the scope of the analysis. The models are fitted only to node-month observations corresponding to consecutive active months. Consequently, the estimated latent factors describe network position conditional on sustained observed activity, without modelling the process determining whether a node is active. The forecasting exercise is similarly restricted to eligible observations associated with nodes already represented in the corresponding training sample. The predictive results should therefore not be interpreted as an assessment of the ability of the models to anticipate changes in network participation or the emergence of previously unobserved nodes.
+
+The forecasting comparison is also subject to computational limitations. Some monthly estimations of the node-specific intercept specification for chokepoints exhibit elevated $\widehat{R}$ values and low effective sample sizes, indicating difficulties in posterior exploration. For terminals, divergent transitions are observed in the monthly estimations of the rank-two specification despite otherwise satisfactory values of $\widehat{R}$ and effective sample sizes. These issues limit the reliability of the corresponding posterior approximations and warrant caution when interpreting the relative predictive performance of the affected specifications.
+
+Finally, the forecasting assessment is restricted to a one-step-ahead horizon over the twelve months of 2024. Although the expanding-window strategy allows predictive performance to be evaluated under progressively updated information sets, the results do not establish whether the relative advantages of the specifications would persist over longer forecasting horizons or different evaluation periods.
+
+\section{Future research directions}
+\label{sec:future_work}
+
+The findings and limitations discussed above suggest several directions for further research, concerning both the statistical modelling framework and the empirical representation of the LNG maritime network.
+
+A natural extension would be to combine the rank-two latent structure with node-specific random effects. The two extensions considered separately in this thesis address different characteristics of the data, and their integration would make it possible to investigate whether persistent node-specific heterogeneity and multidimensionality can be accommodated simultaneously within a common framework. Further model comparisons would be required to determine whether their respective advantages are retained under such a specification.
+
+For terminals, allowing response-specific intercepts or factor loadings to vary according to terminal role could provide a more flexible representation of the differences between importers and exporters. This extension would be particularly relevant for indicators whose economic interpretation depends on the function performed by the terminal, such as counterparty concentration.
+
+Further methodological developments could also investigate alternative dependence structures and likelihood specifications. Relaxing the assumption of conditional independence among responses could help represent associations that remain unexplained by the latent factors, while more flexible distributions for bounded responses could improve the representation of their observed dispersion and distributional shape. These extensions are not mutually exclusive, and their adequacy would need to be assessed through posterior predictive checks and out-of-sample evaluation.
+
+Another direction would be to develop a joint modelling framework for terminals and chokepoints. Explicitly accounting for the relationships between the two node types could provide a more integrated representation of the LNG maritime network, while retaining response specifications appropriate to their different characteristics. Such a framework could support the investigation of how changes in the geographical organisation of LNG trade are associated with changes in the importance of the maritime passages through which these flows are transported.
+
+The inclusion of a component describing node activity would further broaden the scope of the analysis. Jointly modelling the probability of observing activity and the network position of active nodes would make it possible to distinguish changes in network participation from changes in criticality conditional on participation. This would also extend the forecasting exercise beyond the prediction of network indicators for already observed and active nodes.
+
+From an empirical perspective, future research could investigate the sensitivity of the estimated latent factors to alternative network construction procedures, additional indicators and a longer observation period. The integration of further information on terminal characteristics, commercial relationships and maritime transport conditions could also contribute to explaining some of the persistent heterogeneity identified in the present analysis.
+
+Extending the forecasting exercise to longer horizons and different evaluation periods would provide additional evidence on the predictive performance of the competing specifications. Alternative model parameterisations and sampling strategies could also be explored to address the computational difficulties encountered during the monthly estimations, particularly when considering more complex latent structures.
+
+Finally, a promising direction would be to complement the latent factor analysis with explicit assessments of the consequences of network disruptions. Combining the estimated measures of node criticality with disruption scenarios, alternative routing possibilities and information on infrastructure constraints could help investigate the relationship between structural importance and the potential economic consequences of disruptions in global LNG trade.
+
+Overall, this thesis provides an empirical and methodological foundation for investigating node criticality in the global LNG maritime network. By combining a dynamic network representation with Bayesian latent factor modelling, it offers a framework for examining multiple aspects of network position, their underlying heterogeneity and their predictive implications while explicitly accounting for statistical uncertainty. The proposed research directions could further develop this framework towards a more integrated understanding of the structure, dynamics and vulnerability of global LNG maritime trade.
+
 %			Appendix
 % 
 \appendix
@@ -5465,87 +5420,13 @@ procedure did not alter the reconstructed route geometries.
 \chapter{Model-ready panels variables}
 \label{app:model_ready_variables}
 
-This appendix documents the variables contained in the three model-ready panels described in Section~\ref{sec:model_ready_panels}. 
+This appendix documents the variables contained in the two model-ready panels described in Section~\ref{sec:model_ready_panels}. 
 Variables are grouped according to their analytical role rather than their physical order in the CSV files. 
 Flow variables are measured monthly, binary indicators take the value one when the stated condition is satisfied, and variables carrying the suffix \texttt{lag1} refer to month \(t-1\).
 Log-transformed variables were calculated using \(\log(1+x)\).
-
-The three panels cover January 2020--December 2024. Consequently, all one-month lagged variables are unavailable in January 2020. 
+The data cover January 2020--December 2024. Consequently, all one-month lagged variables are unavailable in January 2020. 
 Measures based on historical neighbours are additionally unavailable until a node has acquired at least one neighbour through a connection observed before the current month. 
 Commercial criticality measures that require realised trade are defined only for active terminal--months.
-
-\section{Node activity panel}
-
-\begingroup
-\small
-\setlength{\tabcolsep}{4pt}
-
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}
-                  >{\raggedright\arraybackslash}p{0.52\textwidth}
-                  >{\raggedright\arraybackslash}p{0.13\textwidth}}
-\caption{Variables in the node activity panel}\label{tab:activity_panel_variables}\\
-\toprule
-\textbf{Variable} & \textbf{Definition} & \textbf{Role} \\
-\midrule
-\endfirsthead
-
-\multicolumn{3}{l}{\tablename\ \thetable\ continued}\\
-\toprule
-\textbf{Variable} & \textbf{Definition} & \textbf{Role} \\
-\midrule
-\endhead
-
-\midrule
-\multicolumn{3}{r}{Continued on next page}\\
-\endfoot
-
-\bottomrule
-\endlastfoot
-
-\path{node_id} & Unique node identifier. & Identifier \\
-\path{period_month} & Calendar month of observation. & Identifier \\
-\path{node_name} & Node name. & Identifier \\
-\path{node_type} & Node category: terminal or chokepoint. & Covariate \\
-\path{country} & Country in which a terminal is located; not applicable to chokepoints. & Covariate \\
-\path{active} & Equals one when the node participates in the monthly network and zero otherwise. & Outcome \\
-\path{incoming_flow} & Total LNG volume entering the node in month (t). & Descriptive \\
-\path{outgoing_flow} & Total LNG volume leaving the node in month (t). & Descriptive \\
-\path{incident_flow} & Sum of incoming and outgoing LNG volume incident to the node. & Descriptive \\
-\path{node_throughput} & Node throughput, adjusted for double counting at chokepoints. & Descriptive \\
-\path{in_degree} & Number of distinct incoming neighbours in the monthly directed network. & Descriptive \\
-\path{out_degree} & Number of distinct outgoing neighbours in the monthly directed network. & Descriptive \\
-\path{total_degree} & Sum of monthly in-degree and out-degree. & Descriptive \\
-\path{in_voyages} & Number of incoming voyage movements associated with the node. & Descriptive \\
-\path{out_voyages} & Number of outgoing voyage movements associated with the node. & Descriptive \\
-\path{incident_voyage_traversals} & Sum of incoming and outgoing voyage traversals incident to the node. & Descriptive \\
-\path{total_voyages} & Number of voyages associated with the node, adjusted for double counting at chokepoints. & Descriptive \\
-\path{in_route_exposure} & Number of reconstructed routes entering the node. & Descriptive \\
-\path{out_route_exposure} & Number of reconstructed routes leaving the node. & Descriptive \\
-\path{total_route_exposure} & Total reconstructed-route exposure of the node. & Descriptive \\
-\path{betweenness} & Normalised weighted betweenness centrality in the monthly segment-level network. & Descriptive \\
-\path{pagerank} & Weighted PageRank in the monthly directed segment-level network. & Descriptive \\
-\path{share_monthly_network_flow} & Share of total monthly node throughput associated with the node. & Descriptive \\
-\path{months_since_last_active} & Number of months elapsed since the node was last active; unavailable before its first observed active month. & Supplementary \\
-\path{infrastructure_type} & Terminal infrastructure role, classified as import or export; not applicable to chokepoints. & Covariate \\
-\path{capacity_mtpa} & Annual terminal processing capacity in million tonnes per annum; not applicable to chokepoints. & Covariate \\
-\path{log1p_capacity_mtpa} & Log-transformed annual terminal processing capacity. & Covariate \\
-\path{start_year} & Year in which the terminal began operating; not applicable to chokepoints. & Covariate \\
-\path{activity_lag1} & Activity status in the preceding month. & Covariate \\
-\path{throughput_lag1} & Node throughput in the preceding month. & Covariate \\
-\path{log1p_throughput_lag1} & Log-transformed node throughput in the preceding month. & Covariate \\
-\path{voyage_count_lag1} & Number of voyages associated with the node in the preceding month. & Covariate \\
-\path{log1p_voyage_count_lag1} & Log-transformed voyage count in the preceding month. & Covariate \\
-\path{historical_neighbor_count_lag1} & Number of neighbours connected to the node by at least one edge observed up to (t-1). & Covariate \\
-\path{active_neighbor_count_lag1} & Number of historical neighbours active in (t-1). & Covariate \\
-\path{neighbor_activity_lag1} & Share of historical neighbours active in (t-1). & Covariate \\
-\path{lag_available} & Equals one when preceding-month values can be calculated and zero in January 2020. & Availability \\
-\path{year} & Calendar year. & Time index \\
-\path{month} & Calendar month, coded from 1 to 12. & Time index \\
-\path{month_sin} & Sine transformation of the calendar month. & Covariate \\
-\path{month_cos} & Cosine transformation of the calendar month. & Covariate \\
-
-\end{longtable}
-\endgroup
 
 \section{Terminal criticality panel}
 
@@ -7916,7 +7797,7 @@ complementing the posterior analysis presented in Section~\ref{sec: rank-one mod
 \subsection{Terminals}
 \label{app:terminals_add_posterior_results}
 
-\subsubsection{Terminals residuals heterogeneity}
+\subsubsection{Terminal-level residual heterogeneity}
 \label{app:terminal_residual_heterogeneity}
 
 The following table provides additional descriptive evidence
@@ -7964,14 +7845,16 @@ Wheatstone LNG Terminal & 50 & -0.542 & -0.537 & 14.0 \\
 \subsubsection{Terminals posterior predictive checks}
 \label{app:terminal_ppc}
 
-Table~\ref{tab:terminal_marginal_ppc_full} reports marginal posterior predictive checks for the terminal baseline rank-one model, separately for all observations, lagged importers and lagged exporters. The reported intervals describe the distribution of each statistic across 200 conditional in-sample replicated datasets.
+Table~\ref{tab:terminal_marginal_ppc_full} reports marginal posterior predictive checks for the terminal baseline rank-one model, separately for all observations, lagged importers and lagged exporters. 
+The reported 95\% equal-tailed intervals describe the distribution of each statistic across 200 conditional in-sample replicated datasets.
 
 \begingroup
 \small
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
 \begin{longtable}{llrrrr}
-\caption{Marginal posterior predictive checks for terminal responses under the baseline rank-one model. All statistics are on the original response scale; intervals are based on 200 conditional in-sample replicates.}
+\caption{Marginal posterior predictive checks for terminal responses under the baseline rank-one model. 
+All statistics are on the original response scale; 95\% equal-tailed intervals are based on 200 conditional in-sample replicates.}
 \label{tab:terminal_marginal_ppc_full}\\
 \toprule
 Response & Statistic & Observed & Rep. mean & 95\% lower & 95\% upper \\
@@ -8055,11 +7938,16 @@ Dependence & Proportion equal to one & 0.0904 & 0.1411 & 0.1179 & 0.1614 \\
 \end{longtable}
 \endgroup
 
-Table~\ref{tab:joint_ppc_full} presents the complete set of 45 pairwise Spearman correlation checks for the terminal baseline rank-one model, covering all 15 response pairs across the full estimation sample and the importer and exporter subsamples. 
-For each comparison, the observed correlation is reported alongside the median and the 95\% interval obtained from 200 conditional in-sample posterior predictive replicates. These results complement the selected discrepancies discussed in Section~\ref{subsubsec:simple_ppc}.
+Table~\ref{tab:joint_ppc_full} presents the complete set of 45 pairwise Spearman correlation checks for the terminal baseline rank-one model, covering all 15 response pairs across the full estimation sample and the importer and exporter subsamples.
+For each comparison, the observed correlation is reported alongside the median and the 95\% equal-tailed interval obtained from 200 conditional in-sample posterior predictive replicates. 
+These results complement the selected discrepancies discussed in Section~\ref{subsubsec:simple_ppc}.
 
 \begin{longtable}{lrrrr}
-\caption{Complete joint posterior predictive checks for the terminal baseline rank-one model. Entries are Spearman correlations. Replicated intervals use 200 conditional in-sample replicates. PR = PageRank; AP = articulation-point status; GB = incident-global-bridge status; toAP = adjacency to an articulation point; DEP = dependence.}
+\caption{Complete joint posterior predictive checks for the terminal baseline rank-one model. Entries are Spearman correlations. 
+The 95\% equal-tailed intervals are based on 200 conditional in-sample replicates.
+PR = PageRank; AP = articulation-point status;
+GB = incident-global-bridge status;
+toAP = adjacency to an articulation point; DEP = dependence.}
 \label{tab:joint_ppc_full}\\
 \toprule
 Response pair & Observed & Rep. median & 95\% lower & 95\% upper \\
@@ -8133,7 +8021,7 @@ GB--toAP & -0.047 & -0.013 & -0.081 & 0.042 \\
 
 \subsection{Chokepoints}
 
-\subsubsection{Chokepoints residuals heterogeneity}
+\subsubsection{Chokepoint-level residual heterogeneity}
 \label{app:chokepoint_residuals}
 
 This section provides additional descriptive evidence of persistent
@@ -8198,7 +8086,8 @@ of the replicated statistics. For the marginal checks, continuous responses are 
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
 \begin{longtable}{llrrrr}
-\caption{Marginal posterior predictive checks for terminal responses under the node-intercept rank-one model. All statistics are on the original response scale; intervals are based on 200 conditional in-sample replicates.}
+\caption{Marginal posterior predictive checks for terminal responses under the node-intercept rank-one model. 
+All statistics are on the original response scale; 95\% equal-tailed intervals are based on 200 conditional in-sample replicates.}
 \label{tab:node_terminal_marginal_ppc_full}\\
 \toprule
 Response & Statistic & Observed & Rep. mean & 95\% lower & 95\% upper \\
@@ -8378,7 +8267,7 @@ report the complete marginal and pairwise joint posterior predictive checks for 
 \setlength{\LTright}{0pt}
 \begin{longtable}{llrrrr}
 \caption{Marginal posterior predictive checks for chokepoint responses under the random-intercept rank-one model. 
-All statistics are on the original response scale; 95\% intervals are based on 200 conditional in-sample replicates.}
+All statistics are on the original response scale; 95\% equal-tailed intervals are based on 200 conditional in-sample replicates.}
 \label{tab:node_chokepoint_marginal_ppc_full}\\
 \toprule
 Response & Statistic & Observed & Rep. mean & 95\% lower & 95\% upper \\
@@ -8704,6 +8593,7 @@ GB--toAP & -0.047 & -0.020 & $[-0.077, 0.046]$ \\
 
 
 The fitted response functions for chokepoints are shown in Figures~\ref{fig:chokepoint_rank_two_curves_1} and~\ref{fig:chokepoint_rank_two_curves_2}, illustrating the response-specific contribution of each latent dimension while holding the other factor fixed at zero.
+Lines represent posterior medians and shaded bands represent equal-tailed 95\% credible intervals.
 
 \begin{figure}[htbp]
 \centering
@@ -9987,6 +9877,40 @@ intercept specification.
 
 \section{Terminals}
 \label{app:forecasting_terminals}
+
+Table~\ref{tab:terminal_predictive_intervals} reports the empirical coverage and average width of the 95\% posterior predictive intervals for the continuous responses in the terminal network, complementing the predictive performance results presented in Section~\ref{subsec:forecasting_terminals}.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical coverage and average width of the 95\% posterior
+predictive intervals for the continuous responses in the
+terminal network.}
+\label{tab:terminal_predictive_intervals}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Empirical coverage (\%)}
+& \multicolumn{3}{c}{Average interval width} \\
+\cmidrule(lr){2-4}
+\cmidrule(lr){5-7}
+Response & Baseline & Node-spec. & Rank-two
+         & Baseline & Node-spec. & Rank-two \\
+\midrule
+PR  & 94.47 & 92.32 & 93.40 & 0.02935 & 0.01923 & 0.02868 \\
+HHI & 98.65 & 96.63 & 98.65 & 0.83555 & 0.70406 & 0.84496 \\
+DEP & 99.87 & 99.87 & 99.73 & 0.94212 & 0.92925 & 0.94135 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Notes:} Empirical coverage denotes the percentage of
+observed values falling within the corresponding 95\% posterior
+predictive intervals. Average interval width is computed as
+the mean difference between the upper and lower interval bounds.
+Both measures are evaluated over 742 out-of-sample node-month
+observations per response. Node-spec.\ denotes the node-specific
+intercept specification.
+\end{flushleft}
+\end{table}
 
 \printbibliography
 

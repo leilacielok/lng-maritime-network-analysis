@@ -112,6 +112,60 @@ def find_column(df, candidates, override=None):
 
     return None
 
+def merge_node_hdi(df, hdi_csv_path):
+    """Match node-specific intercepts with their 95% HDIs."""
+
+    hdi = pd.read_csv(hdi_csv_path, index_col=0)
+
+    # Extract node IDs from ArviZ parameter labels
+    # Example: mu_node[LNGN0008] -> LNGN0008
+    hdi["node_id"] = hdi.index.str.extract(
+        r"^mu_node\[(.+)\]$",
+        expand=False,
+    )
+
+    if hdi["node_id"].isna().any():
+        raise ValueError(
+            "Could not extract some node IDs from the HDI summary."
+        )
+
+    hdi = hdi[
+        ["node_id", "mean", "hdi_2.5%", "hdi_97.5%"]
+    ].rename(
+        columns={"mean": "hdi_mean"}
+    )
+
+    # Match the original summaries and the new HDIs
+    merged = df.merge(
+        hdi,
+        on="node_id",
+        how="outer",
+        validate="one_to_one",
+        indicator=True,
+    )
+
+    # Check that all nodes match
+    if not (merged["_merge"] == "both").all():
+        raise ValueError(
+            "Node IDs do not match between the original "
+            "summary and the HDI summary."
+        )
+
+    # Check that both summaries refer to the same estimates
+    if not np.allclose(
+        merged["mean"],
+        merged["hdi_mean"],
+        atol=1e-6,
+        rtol=0,
+    ):
+        raise ValueError(
+            "Posterior means do not match between the original "
+            "summary and the HDI summary."
+        )
+
+    print(f"Successfully matched {len(merged)} node intercepts.")
+
+    return merged.drop(columns=["hdi_mean", "_merge"])
 
 def load_node_effects(
     csv_path,
@@ -119,6 +173,7 @@ def load_node_effects(
     mean_col=None,
     lower_col=None,
     upper_col=None,
+    hdi_csv_path=None,
 ):
     """Load posterior node-effect summaries."""
 
@@ -130,6 +185,14 @@ def load_node_effects(
         )
 
     df = pd.read_csv(csv_path)
+    
+        # Replace equal-tailed intervals with 95% HDIs
+    if hdi_csv_path is not None:
+
+        df = merge_node_hdi(df, hdi_csv_path)
+
+        lower_col = "hdi_2.5%"
+        upper_col = "hdi_97.5%"
 
     columns = {
         "name": find_column(
@@ -400,6 +463,18 @@ def main():
         default=None,
     )
 
+    parser.add_argument(
+        "--terminal-hdi-csv",
+        type=Path,
+        required=True,
+    )
+
+    parser.add_argument(
+        "--chokepoint-hdi-csv",
+        type=Path,
+        required=True,
+    )
+    
     args = parser.parse_args()
 
     # Load terminal results
@@ -409,6 +484,7 @@ def main():
         mean_col=args.mean_col,
         lower_col=args.lower_col,
         upper_col=args.upper_col,
+        hdi_csv_path=args.terminal_hdi_csv,
     )
 
     # Load chokepoint results
@@ -418,6 +494,7 @@ def main():
         mean_col=args.mean_col,
         lower_col=args.lower_col,
         upper_col=args.upper_col,
+        hdi_csv_path=args.chokepoint_hdi_csv,
     )
 
     # -----------------------------------------------------
