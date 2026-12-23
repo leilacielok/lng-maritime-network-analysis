@@ -136,7 +136,7 @@
 %			ACKNOWLEDGMENTS
 %
 \prefacesection{Aknowledgments}
-ACKNOWLEDGMENTS
+
 % \afterpage{\blankpage}
 
 \afterpreface
@@ -144,13 +144,21 @@ ACKNOWLEDGMENTS
 \chapter*{Abstract}
 \label{chap:abstract}
 
-Liquefied natural gas (LNG) plays an increasingly important role in global energy trade, relying on a maritime network of terminals and strategic chokepoints exposed to geopolitical tensions, infrastructure constraints and trade disruptions. This thesis investigates node criticality from a multidimensional perspective within a Bayesian statistical framework.
+Liquefied natural gas (LNG) plays an increasingly important role in global energy trade, with its maritime network shaped by geopolitical tensions, infrastructure constraints and trade disruptions. 
+Understanding the structural importance of terminals and strategic chokepoints within this network therefore requires considering multiple aspects of node criticality.
+While existing studies have predominantly examined these aspects through individual indicators, this thesis adopts a Bayesian latent factor framework to integrate heterogeneous indicators into a reduced-dimensional representation of node criticality while accounting for statistical uncertainty.
 
-Monthly directed networks were reconstructed from January 2020 to December 2024 by integrating voyage-level, geographical and infrastructure data, covering 159 LNG terminals and 24 maritime chokepoints. Multiple network indicators were jointly analysed using Bayesian latent factor models accommodating bounded continuous and binary responses. Three specifications were considered separately for the two node types: a baseline rank-one model, an extension incorporating node-specific random intercepts, and a rank-two model. Posterior inference was performed using the No-U-Turn Sampler (NUTS), and predictive performance was assessed through an expanding-window forecasting exercise.
+To this end, monthly directed networks covering 159 LNG terminals and 24 maritime chokepoints are reconstructed from January 2020 to December 2024 by integrating voyage-level, geographical and infrastructure data.
+The analysis employs Bayesian latent factor models to jointly model network-derived indicators as bounded continuous and binary responses, considering three specifications separately for the two node types: a baseline rank-one model, a node-specific random intercept model, and a rank-two model.
+Posterior inference relies on the No-U-Turn Sampler (NUTS), while an expanding-window forecasting exercise assesses predictive performance.
 
-The baseline latent factor primarily reflects centrality and counterparty diversification for terminals, and centrality, flow exposure and structural position for chokepoints. The node-specific intercept specification reveals persistent heterogeneity beyond observed covariates and improves the predictive accuracy of several continuous indicators. The rank-two specification better captures dependence among indicators, identifying additional dimensions associated with commercial concentration and topological vulnerability for terminals, and topological intermediation relative to flow exposure for chokepoints. However, its improvements in marginal predictive accuracy are more limited.
+The baseline latent factor captures network centrality and diversification of trading partners for terminals, and centrality, exposure to LNG flows and structural position for chokepoints. 
+However, the results reveal limitations in representing persistent node-specific heterogeneity and dependence among indicators.
+Accounting for the former through node-specific intercepts improves the predictive accuracy of several continuous indicators, while increasing latent dimensionality provides a richer representation of node criticality. 
+In particular, the rank-two specification identifies additional dimensions associated with the concentration of trading relationships and structural vulnerability for terminals, and distinguishes the connecting role of chokepoints from their exposure to LNG flows. 
+Nevertheless, its improved representation of the dependence structure does not translate into comparable gains in marginal predictive accuracy.
 
-These findings support a multidimensional interpretation of node criticality and highlight the complementary benefits of accounting for persistent heterogeneity and increasing latent dimensionality. The proposed framework integrates heterogeneous network indicators while quantifying statistical uncertainty, contributing to a better understanding of structural importance within the global LNG maritime network.
+Overall, the proposed framework offers a statistically interpretable basis for characterising the diverse roles of terminals and chokepoints within the global LNG maritime network.
 
 \begin{keywords}
 Liquefied natural gas (LNG); maritime trade networks;
@@ -521,7 +529,7 @@ reported in Appendix~\ref{app:chokepoint_sensitivity}.
 
 Table~\ref{tab:data_sources} summarises the principal data sources, their units of observation, the main variables retained, and their role in the construction of the network.
 
-\begin{table}[H] 
+\begin{table}[htbp] 
     \centering 
     \caption{Summary of data sources} 
     \label{tab:data_sources} 
@@ -2953,7 +2961,7 @@ target distribution \citep{hoffman2014no}.
 Algorithm~\ref{alg:baseline_sampling} summarises
 the sampling procedure for the rank-one baseline model.
 
-\begin{algorithm}[H]
+\begin{algorithm}[htbp]
 \caption{NUTS sampling for rank-one baseline model}
 \label{alg:baseline_sampling}
 \begin{algorithmic}[1]
@@ -4263,7 +4271,7 @@ Although these terminals occupy relatively less central positions within the net
 Beyond providing a more differentiated characterisation of terminals highlighted under the rank-one specifications, the second dimension also draws attention to terminals that were not among the previously identified extremes. Vysotsk and Tornio Manga, for instance, exhibit relatively high second-factor scores (1.33 and 1.22, respectively), despite occupying different positions along the first dimension (1.28 and $-0.32$, respectively).
 From an economic perspective, these contrasting profiles suggest that the importance of a terminal cannot be assessed exclusively through its overall centrality. While disruptions affecting highly central terminals may have implications for a broad set of trading partners, disruptions affecting less central but structurally vulnerable terminals may be particularly relevant for a smaller set of counterparties with limited alternatives. 
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{images/terminal_rank_two_factor_scatter.pdf}
     \caption{Two-dimensional representation of time-averaged
@@ -4450,7 +4458,7 @@ The Suez Canal, instead, provides a strategic connection between the Mediterrane
 The second dimension also provides additional insights into passages characterised by low factor scores under the baseline specification. The Mona Passage, the Strait of Magellan, the Windward Passage, the Torres Strait and the Sunda Strait retain negative scores along the first dimension but exhibit positive scores along the second. The Torres Strait represents a particularly notable example: despite exhibiting the most negative node-specific intercept under the random-intercept specification, it records the highest time-averaged score on the second latent factor. This suggests that passages with relatively limited overall importance within the LNG maritime network may nevertheless exhibit a profile in which topological relevance is more pronounced relative to traffic exposure. 
 Such differences would remain largely obscured under a unidimensional representation of chokepoint criticality.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{images/chokepoint_rank_two_factor_scatter.pdf}
     \caption{Two-dimensional representation of time-averaged
@@ -4969,78 +4977,6 @@ Values below one indicate that specification \(m\) achieves a lower cumulative R
 
 Finally, for the continuous responses, the empirical coverage and average width of the 95\% posterior predictive intervals are examined to complement the assessment of predictive uncertainty.
 
-\subsection{Chokepoint forecasting results}
-\label{subsec:forecasting_chokepoints}
-
-For the chokepoint network, all three specifications are evaluated on the same set of 223 out-of-sample node-month observations for each response. Table~\ref{tab:forecasting_chokepoints_rmse} reports the predictive performance over the entire evaluation period.
-
-\begin{table}[htbp]
-\centering
-\caption{Out-of-sample RMSE and relative predictive performance
-for the chokepoint network.}
-\label{tab:forecasting_chokepoints_rmse}
-\begin{tabular}{lrrr}
-\toprule
-& Baseline & Node-specific intercept & Rank-two \\
-Response & RMSE & Relative RMSE (\%) & Relative RMSE (\%) \\
-\midrule
-PageRank    & 0.003871 & \textbf{81.78} & 100.07 \\
-Betweenness & 0.009816 & \textbf{63.50} & 99.86 \\
-Flow share  & 0.010812 & \textbf{61.54} & 99.74 \\
-AP          & 0.418910 & 100.53 & \textbf{99.46} \\
-toAP        & 0.234157 & \textbf{99.32} & 101.92 \\
-\bottomrule
-\end{tabular}
-\begin{flushleft}
-\footnotesize
-\textit{Notes:} Bold values indicate the 
-best-performing specification for each response.
-\end{flushleft}
-\end{table}
-
-Introducing node-specific intercepts substantially improves the predictive accuracy of the continuous responses, with reductions in RMSE ranging from 17.5\% for PageRank to 34.2\% for flow share. These improvements suggest that persistent differences across chokepoints contain relevant predictive information beyond that captured by the observed covariates.
-
-In contrast, the rank-two specification performs similarly to the baseline across all responses, indicating that greater flexibility in representing the dependence structure among the indicators does not necessarily translate into more accurate marginal predictions. For the binary responses, neither extension provides a substantial predictive advantage.
-
-Figure~\ref{fig:chokepoint_cumulative_rmse_ratios} complements the overall comparison by illustrating the evolution of relative predictive performance throughout the evaluation period. For betweenness and flow share, the node-specific intercept specification maintains a considerable cumulative predictive advantage over the baseline throughout 2024, whereas for PageRank this advantage generally increases as the evaluation period advances. The ratios associated with the rank-two specification remain close to one for the continuous responses and AP. For toAP, both extended specifications initially perform worse than the baseline, but the differences gradually diminish over the evaluation period.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]
-    {images/chokepoint_cumulative_rmse_ratios.pdf}
-    \caption{Evolution of cumulative RMSE ratios relative to
-    the baseline model for the chokepoint network.
-    The horizontal dashed line at one represents the predictive
-    performance of the baseline specification.}
-    \label{fig:chokepoint_cumulative_rmse_ratios}
-\end{figure}
-
-The CRPS results reported in Table~\ref{tab:forecasting_chokepoints_crps} are consistent with those obtained using the RMSE. The node-specific intercept specification achieves the lowest CRPS for all three continuous responses, indicating that the improvements in point forecast accuracy are accompanied by better probabilistic predictive performance.
-
-\begin{table}[htbp]
-\centering
-\caption{Out-of-sample CRPS and relative probabilistic
-predictive performance for the chokepoint network.}
-\label{tab:forecasting_chokepoints_crps}
-\begin{tabular}{lrrr}
-\toprule
-& Baseline & Node-specific intercept & Rank-two \\
-Response & CRPS & Relative CRPS (\%) & Relative CRPS (\%) \\
-\midrule
-PageRank    & 0.003871 & \textbf{81.79} & 100.08 \\
-Betweenness & 0.009816 & \textbf{63.51} & 99.87 \\
-Flow share  & 0.010812 & \textbf{61.54} & 99.74 \\
-\bottomrule
-\end{tabular}
-\begin{flushleft}
-\footnotesize
-\textit{Notes:} Bold values indicate the 
-best-performing specification for each response.
-\end{flushleft}
-\end{table}
-
-Despite these improvements, the posterior predictive intervals obtained under the node-specific intercept specification are narrower than those of the baseline model and exhibit lower empirical coverage, particularly for betweenness (see Table~\ref{tab:chokepoint_predictive_intervals} in Appendix~\ref{app:forecasting_results}). Thus, the predictive gains associated with accounting for persistent node-specific heterogeneity are not accompanied by improvements in interval calibration.
-
 \subsection{Terminal forecasting results}
 \label{subsec:forecasting_terminals}
 
@@ -5071,13 +5007,14 @@ best-performing specification for each response.
 \end{flushleft}
 \end{table}
 
-As observed for the chokepoint network, introducing node-specific intercepts improves the predictive accuracy of several responses. The most pronounced improvements concern PageRank and counterparty concentration (HHI), for which the RMSE decreases by 39.4\% and 14.6\%, respectively, relative to the baseline. These results suggest that persistent terminal-specific heterogeneity is particularly informative for predicting the relative importance of terminals within the network and the concentration of their trading relationships.
-
-Unlike the results obtained for the continuous responses in the chokepoint network, however, the predictive gains are not equally pronounced across all continuous terminal indicators. In particular, the RMSE associated with role-specific dependence (DEP) remains virtually unchanged across the three specifications.
+Introducing node-specific intercepts improves the predictive accuracy of several responses. The most pronounced improvements concern PageRank and counterparty concentration (HHI), for which the RMSE decreases by 39.4\% and 14.6\%, respectively, relative to the baseline. 
+These results suggest that persistent terminal-specific heterogeneity is particularly informative for predicting the relative importance of terminals within the network and the concentration of their trading relationships. 
+From an economic perspective, this predictive advantage may reflect the persistence of commercial relationships shaped by long-term LNG supply contracts and established trading partnerships.
+However, the predictive gains are not equally pronounced across all continuous indicators. In particular, the RMSE associated with role-specific dependence (DEP) remains virtually unchanged across the three specifications.
 
 The rank-two specification yields modest improvements for most responses, with the largest reduction in RMSE observed for GB (2.9\%). For the binary responses more generally, the differences in predictive accuracy across the three specifications remain limited.
 
-Figure~\ref{fig:terminal_cumulative_rmse_ratios} illustrates the evolution of relative predictive performance throughout the evaluation period. The cumulative RMSE ratios associated with the node-specific intercept specification remain substantially below one for both PageRank and HHI throughout 2024. Although the magnitude of these improvements gradually decreases over the evaluation period, a considerable predictive advantage persists until December. For GB, both extended specifications maintain a modest cumulative advantage over the baseline, whereas the ratios for the remaining responses generally remain close to one.
+Figure~\ref{fig:terminal_cumulative_rmse_ratios} illustrates the evolution of relative predictive performance throughout the evaluation period. The cumulative RMSE ratios associated with the node-specific intercept specification remain substantially below one for both PageRank and HHI throughout 2024. Although the magnitude of these improvements gradually decreases over the evaluation period, a considerable predictive advantage persists until December. For GB, both extended specifications maintain a modest cumulative advantage over the baseline. For AP, the rank-two specification consistently outperforms the baseline, whereas the node-specific intercept specification performs slightly worse during most of the evaluation period. The ratios for DEP and toAP remain very close to one throughout 2024.
 
 \begin{figure}[htbp]
     \centering
@@ -5090,7 +5027,9 @@ Figure~\ref{fig:terminal_cumulative_rmse_ratios} illustrates the evolution of re
     \label{fig:terminal_cumulative_rmse_ratios}
 \end{figure}
 
-The CRPS results presented in Table~\ref{tab:forecasting_terminals_crps} further support the predictive advantages of introducing node-specific intercepts. This specification achieves the lowest CRPS for all three continuous responses, with particularly pronounced reductions for PageRank (31.2\%) and HHI (18.8\%). For DEP, the differences across specifications remain comparatively small.
+The CRPS results presented in Table~\ref{tab:forecasting_terminals_crps} further support the predictive advantages of introducing node-specific intercepts. 
+This specification achieves the lowest CRPS for all three continuous responses, with particularly pronounced reductions for PageRank (31.2\%) and HHI (18.8\%). 
+For DEP, the differences across specifications remain comparatively small.
 
 \begin{table}[htbp]
 \centering
@@ -5114,7 +5053,88 @@ best-performing specification for each response.
 \end{flushleft}
 \end{table}
 
-As in the chokepoint network, the node-specific intercept specification produces narrower posterior predictive intervals for all continuous responses relative to the baseline (see Table~\ref{tab:terminal_predictive_intervals} in Appendix~\ref{app:forecasting_results}). However, the implications for interval calibration differ across responses. While the empirical coverage decreases for PageRank, the coverage for HHI moves closer to the nominal 95\% level. For DEP, empirical coverage remains substantially above the nominal level under all three specifications.
+The node-specific intercept specification also produces narrower posterior predictive intervals for all continuous responses relative to the baseline (see Table~\ref{tab:terminal_predictive_intervals} in Appendix~\ref{app:forecasting_results}). 
+However, the implications for interval calibration differ across responses. 
+While the empirical coverage decreases for PageRank, the coverage for HHI moves closer to the nominal 95\% level. 
+For DEP, empirical coverage remains substantially above the nominal level under all three specifications.
+
+\subsection{Chokepoint forecasting results}
+\label{subsec:forecasting_chokepoints}
+
+For the chokepoint network, all three specifications are evaluated on the same set of 223 out-of-sample node-month observations for each response. Table~\ref{tab:forecasting_chokepoints_rmse} reports the predictive performance over the entire evaluation period.
+
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample RMSE and relative predictive performance
+for the chokepoint network.}
+\label{tab:forecasting_chokepoints_rmse}
+\begin{tabular}{lrrr}
+\toprule
+& Baseline & Node-specific intercept & Rank-two \\
+Response & RMSE & Relative RMSE (\%) & Relative RMSE (\%) \\
+\midrule
+PageRank    & 0.006928 & \textbf{82.52} & 100.02 \\
+Betweenness & 0.018494 & \textbf{71.03} & 99.83 \\
+Flow share  & 0.020744 & \textbf{65.80} & 100.29 \\
+AP          & 0.418910 & 100.53 & \textbf{99.46} \\
+toAP        & 0.234157 & \textbf{99.32} & 101.92 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Notes:} Bold values indicate the 
+best-performing specification for each response.
+\end{flushleft}
+\end{table}
+
+As observed for the terminal network, introducing node-specific intercepts improves the predictive accuracy of the continuous responses. 
+For chokepoints, however, substantial improvements are observed across all three continuous indicators, with reductions in RMSE ranging from 17.5\% for PageRank to 34.2\% for flow share. 
+These improvements suggest that persistent differences across chokepoints contain relevant predictive information beyond that captured by the observed covariates, such as enduring geographical constraints, the availability of alternative maritime routes and the location of chokepoints along major LNG trade corridors.
+
+In contrast, the rank-two specification performs similarly to the baseline across all responses, further indicating that greater flexibility in representing the dependence structure among the indicators does not necessarily translate into more accurate marginal predictions. 
+As for terminals, neither extension provides a substantial predictive advantage for the binary responses.
+
+Figure~\ref{fig:chokepoint_cumulative_rmse_ratios} complements the overall comparison by illustrating the evolution of relative predictive performance throughout the evaluation period. For betweenness and flow share, the node-specific intercept specification maintains a considerable cumulative predictive advantage over the baseline throughout 2024, whereas for PageRank this advantage generally increases as the evaluation period advances. The ratios associated with the rank-two specification remain close to one for the continuous responses and AP. For toAP, both extended specifications initially perform worse than the baseline, but the differences gradually diminish over the evaluation period.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {images/chokepoint_cumulative_rmse_ratios.pdf}
+    \caption{Evolution of cumulative RMSE ratios relative to
+    the baseline model for the chokepoint network.
+    The horizontal dashed line at one represents the predictive
+    performance of the baseline specification.}
+    \label{fig:chokepoint_cumulative_rmse_ratios}
+\end{figure}
+
+Consistent with the findings for the terminal network, the CRPS results reported in Table~\ref{tab:forecasting_chokepoints_crps} support the predictive advantages of introducing node-specific intercepts. 
+This specification achieves the lowest CRPS for all three continuous responses, indicating that the improvements in point forecast accuracy are accompanied by better probabilistic predictive performance.
+
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample CRPS and relative probabilistic
+predictive performance for the chokepoint network.}
+\label{tab:forecasting_chokepoints_crps}
+\begin{tabular}{lrrr}
+\toprule
+& Baseline & Node-specific intercept & Rank-two \\
+Response & CRPS & Relative CRPS (\%) & Relative CRPS (\%) \\
+\midrule
+PageRank    & 0.003871 & \textbf{81.78} & 100.07 \\
+Betweenness & 0.009816 & \textbf{63.50} & 99.86 \\
+Flow share  & 0.010812 & \textbf{61.54} & 99.74 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Notes:} Bold values indicate the 
+best-performing specification for each response.
+\end{flushleft}
+\end{table}
+
+As for terminals, the posterior predictive intervals obtained under the node-specific intercept specification are narrower than those of the baseline model. 
+For chokepoints, however, these narrower intervals are accompanied by lower empirical coverage, particularly for betweenness (see Table~\ref{tab:chokepoint_predictive_intervals} in Appendix~\ref{app:forecasting_results}). 
+Thus, the predictive gains associated with accounting for persistent node-specific heterogeneity are not accompanied by improvements in interval calibration.
 %
 %
 % CHAPTER 7: Conclusions and future work
@@ -5125,92 +5145,65 @@ As in the chokepoint network, the node-specific intercept specification produces
 \section{Discussion of the main findings}
 \label{sec:comparative_discussion}
 
-This thesis has examined the structural importance of terminals and maritime chokepoints within the global LNG maritime network between January 2020 and December 2024. The main objective was to investigate the extent to which multiple indicators of network criticality can be represented through a reduced-dimensional latent structure, while accounting for observable node characteristics, persistent heterogeneity across nodes and uncertainty in the estimated quantities.
+This thesis has examined the structural importance of terminals and maritime chokepoints within the global LNG maritime network between January 2020 and December 2024, with the aim of investigating the extent to which multiple indicators of network criticality can be represented through a reduced-dimensional latent structure, while accounting for observable node characteristics, persistent heterogeneity across nodes and uncertainty in the estimated quantities.
 
 A first contribution of this work lies in the construction of a dynamic representation of the global LNG maritime network that explicitly incorporates both terminals and maritime chokepoints. The integration of multiple data sources, the harmonisation of terminal information and the reconstruction of maritime routes made it possible to represent LNG trade not only in terms of its origin and destination terminals but also through the geographical passages connecting them. The resulting monthly networks provide the empirical basis for examining different aspects of node criticality and their evolution over time.
 
-From a methodological perspective, the Bayesian latent factor framework provides a means of jointly analysing multiple network indicators with different distributional characteristics. The three model specifications considered in this thesis offer complementary perspectives on node criticality. The baseline rank-one specification examines the extent to which the observed indicators can be summarised through a shared latent dimension, while the node-specific intercept and rank-two specifications address two distinct aspects of the underlying data structure: persistent heterogeneity across nodes and multidimensionality in the relationships among the observed indicators.
+From a methodological perspective, the Bayesian latent factor framework provides a means of jointly analysing multiple network indicators with different distributional characteristics, and the three model specifications considered in this thesis offer complementary perspectives on node criticality. 
+The baseline rank-one specification examines the extent to which the observed indicators can be summarised through a shared latent dimension, while the node-specific intercept and rank-two specifications address two distinct aspects of the underlying data structure: persistent heterogeneity across nodes and multidimensionality in the relationships among the observed indicators.
 
 The baseline results suggest that a shared latent dimension captures several relevant aspects of network position, although its interpretation differs between the two node types. For terminals, the latent factor is primarily associated with network centrality and counterparty diversification, whereas for chokepoints it reflects centrality, flow exposure and structural position. These differences highlight the importance of accounting for the distinct functions performed by terminals and chokepoints within the same maritime network.
-
 The factor regression results further indicate that observable node characteristics contribute to explaining variation in latent factor scores. For terminals, in particular, exporter status and infrastructure capacity emerge as relevant characteristics associated with network position. Nevertheless, the posterior estimates also reveal substantial differences across nodes that are not fully accounted for by the observed covariates.
 
-The introduction of node-specific intercepts provides a more explicit representation of this persistent heterogeneity. The estimated effects suggest that differences in network position cannot be attributed exclusively to the characteristics included in the factor regression. From an economic and geographical perspective, this heterogeneity may partly reflect differences in the contractual organisation of LNG trade for terminals and persistent geographical constraints for chokepoints. However, the model does not identify the particular mechanisms underlying these differences.
+The introduction of node-specific intercepts provides a more explicit representation of this persistent heterogeneity. The estimated effects suggest that differences in network position cannot be attributed exclusively to the characteristics included in the factor regression. 
+From an economic and geographical perspective, this heterogeneity may partly reflect differences in the contractual organisation of LNG trade for terminals and persistent geographical constraints for chokepoints. 
 
 The posterior predictive checks also reveal limitations in the ability of a single latent factor to reproduce the observed response distributions and dependence structures. For terminals, the main discrepancies concern role-specific distributions and associations between structural indicators, whereas for chokepoints they primarily involve the distribution of flow share and its relationships with other centrality measures.
 
 The rank-two specification addresses some of these limitations by allowing different aspects of node criticality to be represented through distinct latent dimensions. For terminals, the additional factor distinguishes a profile characterised by commercial concentration and topological vulnerability from the dimension associated with centrality and counterparty diversification. For chokepoints, the second factor captures a profile in which topological intermediation is more pronounced relative to flow exposure.
 These findings suggest that nodes with comparable levels of overall network importance may exhibit substantially different criticality profiles. Conversely, nodes occupying relatively less central positions may still be characterised by other forms of structural importance. The results therefore support a multidimensional interpretation of node criticality, although the introduction of additional latent dimensions also increases the complexity of model interpretation.
 
-The forecasting exercise provides a complementary perspective on the relative merits of the three specifications. For both node types, accounting for persistent node-specific heterogeneity improves the predictive performance of several continuous responses. The improvements are particularly pronounced for PageRank in both networks, betweenness and flow share for chokepoints, and counterparty concentration for terminals. However, the magnitude of the predictive gains varies across indicators, with comparatively limited improvements for the dependence indicator and the binary responses.
+The forecasting exercise compares the out-of-sample predictive performance of the three model specifications. 
+For both node types, accounting for persistent node-specific heterogeneity improves the predictive performance of several continuous responses. 
+The improvements are particularly pronounced for PageRank in both networks, betweenness and flow share for chokepoints, and counterparty concentration for terminals. 
+However, the magnitude of the predictive gains varies across indicators, with comparatively limited improvements for the dependence indicator and the binary responses.
+The rank-two specification generally yields more modest improvements in out-of-sample predictive accuracy. 
+This distinction suggests that greater flexibility in representing the dependence structure among the observed indicators does not necessarily translate into more accurate marginal predictions. 
+The relative merits of the two extensions therefore depend on the objective of the analysis: accounting for persistent node-specific heterogeneity appears particularly relevant for forecasting several individual indicators, whereas increasing the dimensionality of the latent space provides additional insight into the different aspects of node criticality.
 
-The rank-two specification generally yields more modest improvements in out-of-sample predictive accuracy. This distinction suggests that greater flexibility in representing the dependence structure among the observed indicators does not necessarily translate into more accurate marginal predictions. The relative merits of the two extensions therefore depend on the objective of the analysis: accounting for persistent node-specific heterogeneity appears particularly relevant for forecasting several individual indicators, whereas increasing the dimensionality of the latent space provides additional insight into the different aspects of node criticality.
+The assessment of the posterior predictive intervals further highlights the distinction between predictive accuracy, calibration and sharpness. 
+Although the node-specific intercept specification generally produces narrower predictive intervals, the implications for empirical coverage differ across responses. 
+Improvements in point and probabilistic forecast accuracy are accompanied by lower interval coverage for some indicators, while for terminal counterparty concentration the empirical coverage moves closer to the nominal level. 
+Consequently, no single specification consistently outperforms the others across all dimensions of predictive performance.
 
-The assessment of the posterior predictive intervals further highlights the distinction between predictive accuracy, calibration and sharpness. Although the node-specific intercept specification generally produces narrower predictive intervals, the implications for empirical coverage differ across responses. Improvements in point and probabilistic forecast accuracy are accompanied by lower interval coverage for some indicators, while for terminal counterparty concentration the empirical coverage moves closer to the nominal level. Consequently, no single specification consistently outperforms the others across all dimensions of predictive performance.
+The prior sensitivity analysis conducted for the basline rank-one models provides additional support for the robustness of the main regression results under the considered prior modifications, although some response-specific parameters exhibit greater sensitivity. 
+The persistence of several posterior predictive discrepancies under the alternative prior specification also suggests that these limitations cannot be readily addressed through modifications to the prior distributions alone.
 
-The prior sensitivity analysis conducted for the basline rank-one models provides additional support for the robustness of the main regression results under the considered prior modifications, although some response-specific parameters exhibit greater sensitivity. The persistence of several posterior predictive discrepancies under the alternative prior specification also suggests that these limitations cannot be readily addressed through modifications to the prior distributions alone.
+Taken together, the findings highlight the complementary contributions of the three specifications to the characterisation and prediction of node criticality. 
+Rather than identifying a universally preferable model, the comparison illustrates the trade-offs between interpretability, flexibility in representing the dependence structure, persistent node-specific heterogeneity and predictive performance.
 
-Taken together, the findings highlight the complementary contributions of the three specifications to the characterisation and prediction of node criticality. Rather than identifying a universally preferable model, the comparison illustrates the trade-offs between interpretability, flexibility in representing the dependence structure, persistent node-specific heterogeneity and predictive performance.
-
-\section{Limitations}
+\section{Limitations and future research directions}
 \label{sec:limits}
 
-Several limitations concerning the construction of the network, the modelling assumptions and the predictive evaluation should be acknowledged.
+Several limitations of the empirical and methodological framework adopted in this thesis should be acknowledged, providing directions for further research.
 
-First, the empirical analysis is subject to the data and network construction limitations discussed in Section~\ref{sec:data_limitations}. Uncertainty arising from incomplete voyage coverage, cargo volume estimation, maritime route reconstruction and chokepoint assignment may affect the resulting network structure and, consequently, the indicators used in the statistical analysis. This uncertainty is not explicitly propagated through the Bayesian modelling framework. The posterior uncertainty reported in this thesis should therefore be interpreted as conditional on the constructed network and the derived indicators.
+First, the empirical analysis is subject to the data and network construction limitations discussed in Section~\ref{sec:data_limitations}. Uncertainty arising from incomplete voyage coverage, cargo volume estimation, maritime route reconstruction and chokepoint assignment may affect the resulting network structure and, consequently, the indicators used in the statistical analysis. Since this uncertainty is not explicitly propagated through the Bayesian modelling framework, the posterior uncertainty reported in this thesis should be interpreted as conditional on the constructed network and the derived indicators. Future research could investigate how uncertainty arising from network construction can be incorporated into the statistical modelling framework.
 
-A further limitation concerns the interpretation of node criticality itself. The latent factors are inferred from a selected set of network indicators and therefore reflect the particular aspects of network position represented by those indicators. Structural importance within the observed network does not necessarily correspond to the economic consequences of a disruption at a given node. The estimated latent factors should consequently be interpreted as model-based summaries of selected aspects of network criticality rather than as direct measures of disruption risk or economic vulnerability.
+With regard to the modelling framework, although the rank-two specification provides greater flexibility in representing the different criticality profiles of importing and exporting terminals, the response-specific intercepts and factor loadings remain common across terminal roles. This assumption may be particularly restrictive for counterparty concentration. For importing terminals, a high HHI indicates reliance on a limited number of suppliers, potentially increasing exposure to supply disruptions. For exporting terminals, a high HHI instead reflects concentration across destination markets, potentially increasing exposure to demand-side disruptions or changes in commercial relationships. Allowing response-specific parameters to vary according to terminal role could therefore provide a more flexible representation of these differences.
 
-With regard to the modelling framework, the response-specific intercepts and factor loadings are assumed to be common across terminals, despite the different economic and structural functions performed by importers and exporters. This assumption may be particularly restrictive for counterparty concentration. 
-For importing terminals, a high HHI indicates reliance on a limited number of suppliers, potentially increasing exposure to supply disruptions. 
-For exporting terminals, a high HHI instead reflects concentration across destination markets, potentially increasing exposure to demand-side disruptions or changes in commercial relationships.
-A common relationship between HHI and the latent factors may therefore overlook differences in the economic interpretation of counterparty concentration across terminal roles.
+A natural methodological extension would also be to combine the rank-two latent structure with node-specific random effects, allowing persistent node-specific heterogeneity and multidimensionality to be accommodated simultaneously. Introducing an explicit temporal dependence structure, for instance through autoregressive residual components, could further account for persistence in node criticality beyond that explained by observed covariates and time-invariant node-specific effects. Additional information on terminal characteristics, commercial relationships and maritime transport conditions could also help explain some of the persistent heterogeneity identified in this thesis.
 
-The models also assume conditional independence among the responses given the latent factors and model parameters. Although the rank-two specification relaxes the dimensionality restriction imposed by the baseline, residual associations may remain that are not adequately represented by the latent structure. 
-Similarly, the remaining discrepancies observed for some bounded responses suggest that the adopted likelihood specifications and latent structures may not fully capture their distributional characteristics.
+Another limitation is that terminals and chokepoints are modelled separately despite belonging to the same maritime network. While this approach accommodates their different characteristics and response definitions, it does not explicitly represent dependencies between their respective latent factors. Developing a joint modelling framework could provide a more integrated representation of the network and support the investigation of how changes in terminal criticality are associated with changes in the criticality of maritime passages.
 
-Another limitation is that terminals and chokepoints are modelled separately despite belonging to the same maritime network. While this approach accommodates their different characteristics and response definitions, it does not explicitly represent dependencies between their respective latent factors. Consequently, the models do not directly capture how changes in the network position of terminals may be associated with changes in the criticality of the chokepoints connecting them.
+The estimation and forecasting samples impose additional restrictions on the scope of the analysis. The models are fitted only to node-month observations for which the node is active in both the current and preceding month and the required responses and covariates are available. Consequently, the estimated latent factors describe network criticality conditional on observed activity in consecutive months, without modelling the process determining whether a node is active. The forecasting exercise is similarly restricted to eligible observations associated with nodes already represented in the corresponding training sample. Jointly modelling network participation and criticality conditional on activity could provide a more comprehensive representation of network dynamics and extend the scope of the forecasting exercise.
 
-The estimation and forecasting samples impose additional restrictions on the scope of the analysis. The models are fitted only to node-month observations corresponding to consecutive active months. Consequently, the estimated latent factors describe network position conditional on sustained observed activity, without modelling the process determining whether a node is active. The forecasting exercise is similarly restricted to eligible observations associated with nodes already represented in the corresponding training sample. The predictive results should therefore not be interpreted as an assessment of the ability of the models to anticipate changes in network participation or the emergence of previously unobserved nodes.
+The forecasting assessment is restricted to a one-step-ahead horizon over the twelve months of 2024. Although the expanding-window strategy allows predictive performance to be evaluated under progressively updated information sets, further analyses over longer forecasting horizons and different evaluation periods would be required to determine whether the relative advantages of the specifications persist.
 
-The analysis is also subject to computational limitations. Difficulties in posterior exploration emerge in some of the more complex specifications, both in the full-sample estimations and during the monthly re-estimations conducted for the forecasting exercise. In particular, the node-specific intercept model for chokepoints exhibits elevated $\widehat{R}$ values and low effective sample sizes, while divergent transitions are observed in several estimations involving the extended specifications. Although the severity of these issues varies across models and estimation periods, they limit the reliability of the corresponding posterior approximations and warrant caution when interpreting both the posterior summaries and the relative predictive performance of the affected specifications.
+The analysis is also subject to computational limitations. Difficulties in posterior exploration arise in some of the more complex specifications, both in the full-sample estimations and during the monthly re-estimations conducted for the forecasting exercise, as indicated by divergent transitions and, in some cases, low effective sample sizes. Although the severity of these issues varies across models and estimation periods, they warrant caution when interpreting the corresponding posterior summaries and comparisons of predictive performance. Alternative model parameterisations and sampling strategies could help address these computational challenges, particularly when considering more complex latent structures.
 
-Finally, the forecasting assessment is restricted to a one-step-ahead horizon over the twelve months of 2024. Although the expanding-window strategy allows predictive performance to be evaluated under progressively updated information sets, the results do not establish whether the relative advantages of the specifications would persist over longer forecasting horizons or different evaluation periods.
+Finally, a limitation concerns the interpretation of node criticality itself. Since the latent factors are inferred from a selected set of network indicators, they capture the aspects of structural importance represented by those indicators. However, structural importance within the observed network does not necessarily correspond to the economic consequences of a disruption at a given node. As disruption scenarios are not explicitly modelled, the estimated latent factors should be interpreted as measures of structural criticality rather than as direct measures of disruption risk or economic vulnerability. Complementing the latent factor analysis with disruption scenarios, alternative routing possibilities and information on infrastructure constraints could help investigate the relationship between structural importance and the potential economic consequences of disruptions in global LNG trade.
 
-\section{Future research directions}
-\label{sec:future_work}
-
-The findings and limitations discussed above suggest several directions for further research, concerning both the statistical modelling framework and the empirical representation of the LNG maritime network.
-
-A natural extension would be to combine the rank-two latent structure with node-specific random effects. 
-The two extensions considered separately in this thesis address different characteristics of the data, and their integration would make it possible to investigate whether persistent node-specific heterogeneity and multidimensionality can be accommodated simultaneously within a common framework. 
-Further model comparisons would be required to determine whether their respective advantages are retained under such a specification.
-
-A further methodological extension would be to introduce an 
-explicit temporal dependence structure into the latent factors. 
-For instance, autoregressive residual components could account 
-for persistence in node criticality beyond that explained by 
-observed covariates and time-invariant node-specific effects. 
-Such an extension could provide additional insight into the 
-temporal evolution of network importance and potentially improve 
-forecasting performance.
-
-For terminals, allowing response-specific intercepts or factor loadings to vary according to terminal role could provide a more flexible representation of the differences between importers and exporters. 
-This extension would be particularly relevant for indicators whose economic interpretation depends on the function performed by the terminal, such as counterparty concentration.
-
-Further methodological developments could also investigate alternative dependence structures and likelihood specifications. Relaxing the assumption of conditional independence among responses could help represent associations that remain unexplained by the latent factors, while more flexible distributions for bounded responses could improve the representation of their observed dispersion and distributional shape. These extensions are not mutually exclusive, and their adequacy would need to be assessed through posterior predictive checks and out-of-sample evaluation.
-
-Another direction would be to develop a joint modelling framework for terminals and chokepoints. Explicitly accounting for the relationships between the two node types could provide a more integrated representation of the LNG maritime network, while retaining response specifications appropriate to their different characteristics. Such a framework could support the investigation of how changes in the geographical organisation of LNG trade are associated with changes in the importance of the maritime passages through which these flows are transported.
-
-The inclusion of a component describing node activity would further broaden the scope of the analysis. Jointly modelling the probability of observing activity and the network position of active nodes would make it possible to distinguish changes in network participation from changes in criticality conditional on participation. This would also extend the forecasting exercise beyond the prediction of network indicators for already observed and active nodes.
-
-From an empirical perspective, future research could investigate the sensitivity of the estimated latent factors to alternative network construction procedures, additional indicators and a longer observation period. The integration of further information on terminal characteristics, commercial relationships and maritime transport conditions could also contribute to explaining some of the persistent heterogeneity identified in the present analysis.
-
-Extending the forecasting exercise to longer horizons and different evaluation periods would provide additional evidence on the predictive performance of the competing specifications. Alternative model parameterisations and sampling strategies could also be explored to address the computational difficulties encountered during the monthly estimations, particularly when considering more complex latent structures.
-
-Finally, a promising direction would be to complement the latent factor analysis with explicit assessments of the consequences of network disruptions. Combining the estimated measures of node criticality with disruption scenarios, alternative routing possibilities and information on infrastructure constraints could help investigate the relationship between structural importance and the potential economic consequences of disruptions in global LNG trade.
-
-Overall, this thesis provides an empirical and methodological foundation for investigating node criticality in the global LNG maritime network. By combining a dynamic network representation with Bayesian latent factor modelling, it offers a framework for examining multiple aspects of network position, their underlying heterogeneity and their predictive implications while explicitly accounting for statistical uncertainty. The proposed research directions could further develop this framework towards a more integrated understanding of the structure, dynamics and vulnerability of global LNG maritime trade.
+Overall, this thesis provides an empirical and methodological foundation for investigating the multidimensional nature of node criticality in the global LNG maritime network. The proposed research directions could further develop this framework towards a more integrated understanding of the structure, dynamics and vulnerability of global LNG maritime trade.
 
 %			Appendix
 % 
@@ -9254,7 +9247,7 @@ These results indicate that the posterior summaries of individual chokepoint eff
 
 \subsection{R-hat and effective sample sizes}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Selected global-parameter sampling diagnostics
 for the terminal random-intercept model.}
@@ -9313,7 +9306,7 @@ Node-effect standard deviation ($\sigma_\mu$)
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Sampling diagnostics for the 24 node-specific
 intercepts in the chokepoint random-intercept model.}
@@ -9774,7 +9767,6 @@ The lagged exporter coefficient on the second factor has a posterior mean close 
 \label{fig:chokepoint_rank_two_trace_08}
 \end{figure}
 
-\clearpage
 \subsection{Autocorrelation diagnostics}
 
 \begin{figure}[htbp]
@@ -9826,7 +9818,6 @@ The lagged exporter coefficient on the second factor has a posterior mean close 
 \label{fig:chokepoint_rank_two_acf_04}
 \end{figure}
 
-\clearpage
 \subsection{Divergence diagnostics}
 
 Divergences are infrequent but concentrated predominantly in the second chain for chokepoints. Their low frequency does not establish that posterior exploration is unaffected.
@@ -9852,50 +9843,15 @@ Chokepoint & 4 & 10,000 & 0 & 0.000 \\
 \end{tabular}
 \end{table}
 
+\clearpage
+
 \chapter{Additional forecasting results}
 \label{app:forecasting_results}
-
-\section{Chokepoints}
-\label{app:forecasting_chokepoints}
-
-Table~\ref{tab:chokepoint_predictive_intervals} reports the empirical coverage and average width of the 95\% posterior predictive intervals for the continuous responses across the three model specifications. These measures complement the RMSE and CRPS results presented in Section~\ref{subsec:forecasting_chokepoints} by providing additional information on the calibration and sharpness of the predictive intervals.
-
-\begin{table}[htbp]
-\centering
-\caption{Empirical coverage and average width of the 95\% posterior 
-predictive intervals for the continuous responses in the 
-chokepoint network.}
-\label{tab:chokepoint_predictive_intervals}
-\begin{tabular}{lrrrrrr}
-\toprule
-& \multicolumn{3}{c}{Empirical coverage (\%)} 
-& \multicolumn{3}{c}{Average interval width} \\
-\cmidrule(lr){2-4}
-\cmidrule(lr){5-7}
-Response & Baseline & Node-spec. & Rank-two
-         & Baseline & Node-spec. & Rank-two \\
-\midrule
-PageRank    & 95.52 & 92.38 & 94.62 & 0.02482 & 0.01972 & 0.02489 \\
-Betweenness & 88.79 & 82.06 & 89.24 & 0.05179 & 0.02678 & 0.05110 \\
-Flow share  & 95.07 & 94.62 & 97.76 & 0.06871 & 0.04456 & 0.08529 \\
-\bottomrule
-\end{tabular}
-\begin{flushleft}
-\footnotesize
-\textit{Notes:} Empirical coverage denotes the percentage of 
-observed values falling within the corresponding 95\% posterior 
-predictive intervals. Average interval width is computed as 
-the mean difference between the upper and lower interval bounds.
-Both measures are evaluated over 223 out-of-sample node-month 
-observations per response. Node-spec.\ denotes the node-specific 
-intercept specification.
-\end{flushleft}
-\end{table}
 
 \section{Terminals}
 \label{app:forecasting_terminals}
 
-Table~\ref{tab:terminal_predictive_intervals} reports the empirical coverage and average width of the 95\% posterior predictive intervals for the continuous responses in the terminal network, complementing the predictive performance results presented in Section~\ref{subsec:forecasting_terminals}.
+Table~\ref{tab:terminal_predictive_intervals} reports the empirical coverage and average width of the 95\% posterior predictive intervals for the continuous responses across the three model specifications. These measures complement the RMSE and CRPS results presented in Section~\ref{subsec:forecasting_terminals} by providing additional information on the calibration and sharpness of the predictive intervals.
 
 \begin{table}[htbp]
 \centering
@@ -9925,6 +9881,43 @@ predictive intervals. Average interval width is computed as
 the mean difference between the upper and lower interval bounds.
 Both measures are evaluated over 742 out-of-sample node-month
 observations per response. Node-spec.\ denotes the node-specific
+intercept specification.
+\end{flushleft}
+\end{table}
+
+\section{Chokepoints}
+\label{app:forecasting_chokepoints}
+
+Table~\ref{tab:chokepoint_predictive_intervals} reports the corresponding empirical coverage and average interval width for the continuous responses in the chokepoint network, complementing the predictive performance results presented in Section~\ref{subsec:forecasting_chokepoints}.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical coverage and average width of the 95\% posterior 
+predictive intervals for the continuous responses in the 
+chokepoint network.}
+\label{tab:chokepoint_predictive_intervals}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Empirical coverage (\%)} 
+& \multicolumn{3}{c}{Average interval width} \\
+\cmidrule(lr){2-4}
+\cmidrule(lr){5-7}
+Response & Baseline & Node-spec. & Rank-two
+         & Baseline & Node-spec. & Rank-two \\
+\midrule
+PageRank    & 95.52 & 92.38 & 94.62 & 0.02482 & 0.01972 & 0.02489 \\
+Betweenness & 88.79 & 82.06 & 89.24 & 0.05179 & 0.02678 & 0.05110 \\
+Flow share  & 95.07 & 94.62 & 97.76 & 0.06871 & 0.04456 & 0.08529 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Notes:} Empirical coverage denotes the percentage of 
+observed values falling within the corresponding 95\% posterior 
+predictive intervals. Average interval width is computed as 
+the mean difference between the upper and lower interval bounds.
+Both measures are evaluated over 223 out-of-sample node-month 
+observations per response. Node-spec.\ denotes the node-specific 
 intercept specification.
 \end{flushleft}
 \end{table}
