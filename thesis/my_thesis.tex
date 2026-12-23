@@ -213,18 +213,30 @@ The methodological component consists of a Bayesian latent-factor modelling fram
 
 The proposed latent-factor approach instead represents the relationships among network indicators through shared, unobserved dimensions, allowing their underlying dependence structure to be investigated within a unified statistical framework. This makes it possible to examine whether different measures reflect a common dimension of structural importance or whether additional latent factors are needed to capture distinct aspects of node behaviour. Furthermore, the model accommodates the heterogeneous distributional characteristics of the observed indicators, including bounded continuous and binary responses, through likelihood specifications appropriate to each variable. The latent structure is also related to observed node characteristics and temporal covariates, allowing associations between structural importance and geographical, operational, and network-related factors to be investigated.
 
-The Bayesian formulation additionally allows uncertainty in model parameters and latent node characteristics to be explicitly quantified through their posterior distributions, rather than relying exclusively on point estimates or deterministic rankings. Alternative specifications are considered to investigate the relevance of persistent node-specific heterogeneity and the potential need for multiple latent dimensions. Bayesian inference is conducted using Markov chain Monte Carlo (MCMC) methods, specifically the No-U-Turn Sampler (NUTS), an adaptive variant of Hamiltonian Monte Carlo.
+The Bayesian formulation additionally allows uncertainty in model parameters and latent node characteristics to be explicitly quantified through their posterior distributions, rather than relying exclusively on point estimates or deterministic rankings. 
+Alternative specifications are considered to investigate the relevance of persistent node-specific heterogeneity and the potential need for multiple latent dimensions. 
+Bayesian inference is conducted using Markov chain Monte Carlo (MCMC) methods, specifically the No-U-Turn Sampler (NUTS), an adaptive variant of Hamiltonian Monte Carlo.
+The out-of-sample predictive performance of the three model specifications is also compared through a one-step-ahead forecasting exercise based on an expanding-window strategy.
 
 The empirical findings reveal several aspects of structural importance in the global LNG maritime network. 
-For terminals, higher latent factor values are associated with greater centrality and more diversified trading relationships, while export activity and terminal capacity emerge as important positive predictors. 
-For chokepoints, the estimated factor captures a common dimension of centrality, flow exposure, and structural importance, with higher values associated with greater PageRank, betweenness, and shares of LNG flows. 
-Neighbouring node activity is also positively associated with the chokepoint factor. Across both types of infrastructure, the results reveal substantial persistent heterogeneity between nodes, suggesting that observed covariates alone do not fully explain differences in structural importance. 
-Furthermore, posterior predictive assessments highlight limitations of the rank-one specification in reproducing certain relationships among network indicators, particularly for terminals. 
-The introduction of a second latent factor improves the representation of some of these associations, although discrepancies remain. 
+For terminals, structural importance is closely associated with their integration into international trading relationships, with exporting terminals and those with greater processing capacity generally occupying more prominent positions within the network. 
+For maritime chokepoints, structural importance reflects both their exposure to LNG traffic and their geographical role in connecting different producing and consuming regions.
+Across both types of infrastructure, the introduction of node-specific intercepts reveals substantial persistent heterogeneity between nodes, suggesting that observed characteristics alone do not fully explain differences in structural importance. 
+Such heterogeneity may reflect the organisation of long-term commercial relationships for terminals and enduring geographical constraints for maritime chokepoints.
+
+Furthermore, posterior predictive assessments highlight limitations of the rank-one specification in representing the relationships among network indicators. 
+Introducing a second latent dimension not only improves the representation of these relationships but also reveals distinct profiles of node criticality. 
+For terminals, the additional dimension provides information on the concentration of trading relationships and structural vulnerability, while for chokepoints it helps distinguish the importance associated with accommodating substantial LNG flows from that associated with connecting different parts of the network. 
+These findings suggest that nodes with comparable overall structural importance may nevertheless perform substantially different roles within the global LNG transportation system.
+
+The forecasting results further highlight the relevance of persistent node-specific heterogeneity from a predictive perspective. 
+Accounting for these differences improves the predictive accuracy of several continuous indicators for both node types, although the magnitude of these improvements varies across indicators. 
+In contrast, the improved representation of the dependence structure achieved by the rank-two specification does not translate into comparable gains in marginal predictive accuracy. 
+For both node types, neither extension provides substantial predictive improvements for the binary responses.
 
 The remainder of this thesis is organised as follows. Chapter~\ref{chap:literature_review} reviews the relevant literature on global LNG trade, network-based approaches to assessing structural importance, and Bayesian approaches to network science.
 Chapter~\ref{chap:data_network} describes the data sources and the construction of the dynamic maritime LNG network, including the derivation of chokepoints geometries and their intersection with reconstructed maritime routes, while Chapter~\ref{chap:exploratory_analysis} presents the network derived measures and exploratory analysis.
-Chapter~\ref{chap:criticality_modelling} introduces the Bayesian latent-factor modelling frameworks and the posterior sampling algorithm. Chapter~\ref{chap:results} presents the empirical results, including posterior inference, model diagnostics, and the interpretation of the estimated latent structure.
+Chapter~\ref{chap:criticality_modelling} introduces the Bayesian latent-factor modelling frameworks and the posterior sampling algorithm. Chapter~\ref{chap:results} presents the empirical results, including posterior inference, model diagnostics, the interpretation of the estimated latent structure, and the comparison of out-of-sample predictive performance..
 Finally, Chapter~\ref{chap:conclusions} summarises the main findings, discusses the limitations of the analysis, and outlines possible directions for future research.
 % 
 %			CHAPTER 2: State of the Art
