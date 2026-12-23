@@ -7,6 +7,10 @@
 \documentclass[12pt,openright,a4paper,oneside]{book}
 \fi
 
+\newenvironment{keywords}
+  {\par\bigskip\noindent\small\textbf{Keywords:}\enspace\ignorespaces}
+  {\par}
+
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx}
 \usepackage{url}
@@ -140,16 +144,20 @@ ACKNOWLEDGMENTS
 \chapter*{Abstract}
 \label{chap:abstract}
 
-Liquefied natural gas (LNG) plays an increasingly important role in global energy trade, relying on a maritime network of terminals and strategic chokepoints. Understanding the structural importance of these nodes is particularly relevant given the exposure of maritime supply chains to geopolitical tensions, infrastructure constraints and trade disruptions. This thesis investigates node criticality from a multidimensional perspective within a Bayesian statistical framework.
+Liquefied natural gas (LNG) plays an increasingly important role in global energy trade, relying on a maritime network of terminals and strategic chokepoints exposed to geopolitical tensions, infrastructure constraints and trade disruptions. This thesis investigates node criticality from a multidimensional perspective within a Bayesian statistical framework.
 
-Monthly directed networks were reconstructed from January 2020 to December 2024 by integrating voyage-level data with geographical and infrastructure information, covering 159 LNG terminals and 24 maritime chokepoints. Multiple network indicators were derived to capture complementary aspects of node criticality. Bayesian latent factor models accommodating continuous and binary responses were specified separately for the two node categories. Three specifications were considered: a baseline rank-one model, an extension incorporating node-specific random intercepts, and a rank-two model. Posterior inference was performed using the No-U-Turn Sampler (NUTS), and predictive performance was evaluated through an expanding-window forecasting exercise.
+Monthly directed networks were reconstructed from January 2020 to December 2024 by integrating voyage-level, geographical and infrastructure data, covering 159 LNG terminals and 24 maritime chokepoints. Multiple network indicators were jointly analysed using Bayesian latent factor models accommodating bounded continuous and binary responses. Three specifications were considered separately for the two node types: a baseline rank-one model, an extension incorporating node-specific random intercepts, and a rank-two model. Posterior inference was performed using the No-U-Turn Sampler (NUTS), and predictive performance was assessed through an expanding-window forecasting exercise.
 
-The results revealed distinct patterns of node criticality, with the baseline latent factor primarily reflecting centrality and counterparty diversification for terminals, and centrality, flow exposure and structural position for chokepoints. The node-specific intercept specification highlighted persistent heterogeneity beyond observed covariates and improved the predictive accuracy of several continuous indicators. The rank-two specification provided additional flexibility in representing the dependence structure among indicators, particularly for terminals, although its improvements in marginal predictive accuracy were more limited.
+The baseline latent factor primarily reflects centrality and counterparty diversification for terminals, and centrality, flow exposure and structural position for chokepoints. The node-specific intercept specification reveals persistent heterogeneity beyond observed covariates and improves the predictive accuracy of several continuous indicators. The rank-two specification better captures dependence among indicators, identifying additional dimensions associated with commercial concentration and topological vulnerability for terminals, and topological intermediation relative to flow exposure for chokepoints. However, its improvements in marginal predictive accuracy are more limited.
 
-These findings highlight the complementary contributions of accounting for persistent node-specific heterogeneity and representing node criticality through multiple latent dimensions. The proposed framework provides a statistically interpretable approach to integrating heterogeneous network indicators, quantifying uncertainty and characterising different aspects of structural importance within the global LNG maritime network.
+These findings support a multidimensional interpretation of node criticality and highlight the complementary benefits of accounting for persistent heterogeneity and increasing latent dimensionality. The proposed framework integrates heterogeneous network indicators while quantifying statistical uncertainty, contributing to a better understanding of structural importance within the global LNG maritime network.
 
-\noindent\textbf{Keywords:} liquefied natural gas (LNG); maritime trade networks; node criticality; Bayesian latent factor models; network analysis; maritime chokepoints; LNG terminals.
-%
+\begin{keywords}
+Liquefied natural gas (LNG); maritime trade networks;
+node criticality; Bayesian latent factor models;
+maritime chokepoints; LNG terminals.
+\end{keywords}
+
 %			CHAPTER 1: Introduction
 \chapter{Introduction}
 \label{chap:introduction}
@@ -306,7 +314,7 @@ Furthermore, through simulated targeted attacks, they demonstrate that the conse
 The identification of structurally important nodes is also closely related to the study of maritime network vulnerability, particularly regarding the consequences of disruptions to major shipping routes and chokepoints.
 In this context, \textcite{pratson2023assessing} investigates the potential consequences of maritime chokepoint closures by combining geographical information on international shipping routes with bilateral trade data for 2019. 
 By simulating the closure of eleven major chokepoints, the author identifies substantial interdependencies between maritime passages, as disruptions to one route can redirect traffic towards others. 
-For example, a closure of the Malacca Strait would increase traffic through the Lombok-Makassar and Ombai Straits, while disruptions to the Suez Canal or Bab el Mandeb Strait could place additional pressure on the Panama Canal. 
+For example, the simulation of a closure of the Strait of Malacca indicates an increase in traffic through the Lombok--Makassar and Ombai Straits. 
 The analysis also highlights the importance of geographical accessibility and alternative routes: while some chokepoints can be bypassed at the cost of longer journeys, the closure of the Strait of Hormuz could severely restrict maritime access to the Persian Gulf.
 
 A more detailed network-based perspective is provided by \textcite{liang2025datadriven}, who investigate the importance of the Taiwan Strait using global AIS data. 
@@ -316,8 +324,7 @@ In the event of a disruption, the authors show that rerouting would increase tra
 
 Focusing specifically on LNG transportation, \textcite{meza2026implications} examine the implications of disruptions to maritime traffic through the Strait of Hormuz using an agent-based model of the global LNG market. 
 By simulating interruptions of different durations, the authors investigate how exporters and importers might adjust their trading relationships in response to reduced LNG shipments from the Persian Gulf. 
-Their results suggest that a one-month disruption could be partially accommodated through increased supplies from alternative exporters, particularly Australia and the United States, while a six-month interruption would require more substantial adjustments in global trade patterns. 
-Under a disruption lasting one year, however, alternative suppliers would struggle to compensate for the loss of Middle Eastern exports, leading to a reduction in global LNG trade. These findings highlight the strategic importance of the Strait of Hormuz in connecting major LNG exporting facilities with international consumption markets.
+Their findings suggest that the ability of alternative suppliers to compensate for disruptions decreases as the interruption becomes more prolonged, highlighting the strategic importance of the Strait of Hormuz for global LNG trade.
 
 Taken together, these studies demonstrate how network-based approaches and disruption simulations can provide complementary insights into the vulnerability of maritime transportation systems. 
 In particular, they highlight how the consequences of disruptions depend on the geographical organisation of trade, the availability of alternative routes and suppliers, and the interdependencies between different components of the transportation network. 
@@ -326,7 +333,6 @@ These transformations can reshape trading relationships and alter both the overa
 In this context, \textcite{liu2025geopolitics} investigate the evolution of the global LNG shipping network between January 2020 and June 2024, focusing on structural changes associated with the Russia--Ukraine conflict and the subsequent disruptions in the Red Sea region. 
 Using AIS data, the authors examine changes in network topology, community structure, vulnerability, and port criticality across different periods. 
 Their findings indicate that, although the network expanded over the period considered, its structural characteristics evolved differently in response to geopolitical developments. 
-In particular, the analysis reveals substantial changes in trading communities following the Russia--Ukraine conflict, reflecting the reorganisation of LNG supply relationships and the diversification of European import sources. The subsequent Red Sea disruptions were associated with further changes in network organisation and increased vulnerability under simulated targeted attacks.
 Furthermore, the authors investigate how the structural importance of individual ports changes over time by evaluating the effects of node removal on multiple network performance indicators and combining these measures through multicriteria assessment methods. 
 Their results reveal considerable variation in port criticality rankings across the periods examined, with ports such as Rotterdam, Lake Charles, and Sabine Pass occupying prominent positions at different stages. 
 These findings illustrate how changes in international trading relationships and maritime transportation patterns can be accompanied by shifts in the structural importance of individual infrastructures, highlighting the relevance of examining LNG networks from a dynamic perspective.
@@ -1102,7 +1108,7 @@ Both panels also include seasonal covariates represented through sine and cosine
 The estimation samples are subsequently obtained by restricting each panel according to the availability of the required responses and covariates. 
 A complete description of the variables included in the two model-ready panels, together with their transformations and availability, is provided in Appendix~\ref{app:model_ready_variables}.
 
-\section{Data and methodological limitations}
+\section{Data and network construction limitations}
 \label{sec:data_limitations}
 
 The construction of the LNG maritime network is subject to limitations arising
@@ -3406,11 +3412,11 @@ its 49 observations, averaging $-1.179$. Similar patterns are found across other
 13 exhibit residuals of the same sign in more than 85\% of their observed months. Descriptive summaries of these cases are provided in 
 Appendix~\ref{app:chokepoint_residuals}, Table~\ref{tab:chokepoint_residual_summary}.
 
-The five highest and five lowest time-averaged scores are highlighted  in Figure ~\ref{fig:chokepoint_factor_map} to illustrate the spatial persistent variations in the estimated latent dimension.
+The five highest and five lowest time-averaged scores are highlighted  in Figure ~\ref{fig:chokepoint_factor_map} to illustrate persistent geographical differences in the estimated latent dimension.
 The highest average factor scores are associated with Gibraltar Strait, Taiwan Strait, Suez Canal, Malacca Strait, and Bab el-Mandeb Strait, 
 all located along major maritime corridors connecting Europe, the Middle East, and Asia. 
-The geographical position of these passages helps contextualise their estimated network importance. 
-The Strait of Gibraltar connects the Atlantic Ocean with the Mediterranean Sea, while the Taiwan Strait lies along major shipping routes serving East Asian markets. 
+The prominence of passages in East and Southeast Asia is consistent with the findings of \textcite{yan2023ship}, who identify the Strait of Malacca and western Pacific routes among the principal maritime corridors supporting China's LNG imports. 
+The geographical position of these passages helps contextualise their estimated network importance: the Strait of Gibraltar connects the Atlantic Ocean with the Mediterranean Sea, while the Taiwan Strait lies along major shipping routes serving East Asian markets. 
 Their high factor scores illustrate the importance of passages connecting major maritime corridors and geographically dispersed LNG markets.
 
 Conversely, the lowest average scores are observed for Mona Passage and Windward Passage in the Caribbean, Magellan Strait at the 
@@ -3464,7 +3470,7 @@ PageRank--articulation & 0.287 & 0.204 & $[0.137,0.272]$ \\
 Sampling performance was evaluated using rank-normalised
 $\widehat{R}$, bulk and tail effective sample sizes (ESS),
 post-burn-in divergences, and the Geweke and Heidelberger--Welch diagnostics. 
-The Geweke and Heidelberger--Welch diagnostics were applied separately to each chain for every global parameter in both node-specific models, 
+The Geweke and Heidelberger--Welch diagnostics were applied separately to each chain for every global parameter in both baseline models, 
 using the retained posterior draws.
 Observation-level latent factors were excluded from these additional tests 
 to limit the computational burden associated with evaluating thousands of observation-specific 
@@ -3484,7 +3490,7 @@ betweenness precision parameter, indicating satisfactory convergence
 and sampling efficiency.
 
 Trace plots and within-chain autocorrelation functions are presented in
-Appendix~\ref{app:node_intercept_mcmc_diagnostics} and
+Appendix~\ref{app:mcmc_diagnostics} and
 provide additional visual evidence of sampling
 behaviour. In particular, the betweenness loading
 and precision parameters exhibit relatively
@@ -3701,8 +3707,7 @@ The probability of having an incident global bridge continues to decrease as the
 As in the baseline model, dependence exhibits opposing relationships between its interior and boundary components: the interior mean increases with the factor, whereas the probability of dependence equal to one decreases.
 One difference concerns connection to an articulation point: its loading remains positive and its 95\% HDI now excludes zero, whereas the corresponding interval included zero under the baseline specification.
 
-To illustrate persistent terminal-level heterogeneity, Figure~\ref{fig:node_terminal_effects} 
-illustrates the posterior distributions of the node-specific intercepts for the five terminals with the highest and the five with the lowest posterior mean effects, 
+To illustrate persistent terminal-level heterogeneity, Figure~\ref{fig:node_terminal_effects} presents the posterior distributions of the node-specific intercepts for the five terminals with the highest and the five with the lowest posterior mean effects, 
 restricting the selection to terminals with at least 20 observations in the estimation sample. 
 Findings are generally consistent with the persistent residual patterns identified under the baseline model: 
 the largest positive posterior mean effect is associated with Rasgas LNG Terminal 3, approximately 7.615,
@@ -3969,16 +3974,10 @@ Magellan Strait ($-3.73$), Mona Passage ($-3.17$), and Sunda Strait ($-2.25$). T
 lower latent factor values relative to the covariate-based predictions, a pattern which is broadly consistent with the lower factor 
 scores observed for several of these passages in the baseline specification.
 
-The particularly large positive effect estimated for 
-the Strait of Hormuz is consistent with its geographical 
-position and the concentration of LNG export infrastructure 
-within the Persian Gulf. In 2024, approximately 20\% of 
-global LNG trade passed through this strait, with limited 
-alternative routes available for supplying these volumes 
-to international markets \citep{eia2025hormuz,iea2026hormuz}. 
-Such persistent geographical constraints may contribute 
-to differences in chokepoint importance that are not 
-fully captured by the observed covariates.
+The particularly large positive effect estimated for the Strait of Hormuz is consistent with its geographical position and the concentration of LNG export infrastructure within the Persian Gulf. 
+In 2024, approximately 20\% of global LNG trade passed through this strait, with limited alternative routes available for supplying these volumes to international markets \citep{eia2025hormuz,iea2026hormuz}. 
+Such persistent geographical constraints may contribute to differences in chokepoint importance that are not fully captured by the observed covariates.
+The strategic relevance of this geographical constraint is further illustrated by \textcite{meza2026implications}, whose simulations suggest that prolonged disruptions to LNG transportation through the Strait of Hormuz could generate substantial adjustments in global trading relationships, with alternative suppliers potentially unable to fully compensate for the loss of Middle Eastern exports.
 
 \begin{figure}[htbp]
     \centering
@@ -4000,7 +3999,7 @@ The corresponding interpretations should therefore be treated with caution.
 \subsubsection{Posterior predictive assessment}
 
 To assess whether the random-intercept specification adequately captures the observed characteristics of the chokepoint network, 
-posterior predictive checks were conducted using 200 conditional in-sample replicates. As for the preceeding models, 
+posterior predictive checks were conducted using 200 conditional in-sample replicates. As for the previous models, 
 the assessment considers both the marginal distributions of individual responses and the associations between them.
 
 At the marginal level, the model closely reproduces the overall response means. 
@@ -4250,7 +4249,7 @@ The two latent dimensions therefore distinguish between centrality and trading d
 
 To examine how these two dimensions characterise individual terminals, Figure~\ref{fig:terminal_rank_two_scatter} illustrates their position in the two-dimensional latent space using time-averaged posterior mean factor scores. 
 While the first dimension largely reflects the distinction between importing and exporting terminals, the second reveals additional heterogeneity within these groups. 
-Selected terminals, including those highlighted in the preceding rank-one analyses in Chapters \ref{sec: rank-one model} and \ref{sec:node_specific_model}, are labelled to facilitate the comparison of their estimated criticality profiles across model specifications.
+Selected terminals, including those highlighted in the preceding rank-one analyses in Sections \ref{sec: rank-one model} and \ref{sec:node_specific_model}, are labelled to facilitate the comparison of their estimated criticality profiles across model specifications.
 
 Several patterns identified under the baseline specification are preserved along the first latent dimension. 
 Rasgas LNG Terminal 3, which exhibited both the highest average factor score under the baseline model and the largest node-specific intercept, remains clearly separated from the other terminals along the first dimension (4.97), while exhibiting a considerably more moderate score on the second (0.17). 
@@ -4439,6 +4438,7 @@ Gibraltar Strait, Taiwan Strait, the Suez Canal and Bab el-Mandeb Strait, which 
 The Strait of Malacca, despite similarly ranking among the most important passages under the baseline model, is instead characterised by a negative second-factor score. 
 This result is consistent with its geographical and economic role. As the shortest maritime route connecting Middle Eastern energy suppliers to East and Southeast Asian markets, the strait accommodates substantial LNG flows, which increased from 7.4 billion cubic feet per day in 2020 to 10.1 in 2024. 
 Nevertheless, alternative maritime routes exist through the Sunda and Lombok Straits \citep{eia2026chokepoints}. 
+The potential redistribution of maritime traffic following a closure of the Strait of Malacca is also examined by \textcite{pratson2023assessing}, who identifies increased traffic through alternative passages, including the Lombok--Makassar and Ombai Straits, under simulated disruption scenarios. 
 Its criticality may therefore be more strongly associated with its substantial exposure to LNG flows than with its relative role in topological intermediation.
 
 A particularly informative contrast emerges between the Strait of Hormuz and the Suez Canal. 
@@ -4495,7 +4495,7 @@ AP--toAP
 
 The clearest improvements concern associations involving flow share. 
 The replicated median correlation with PageRank increases from 0.531 under the baseline specification and 0.609 under the random-intercept model to 0.646 under the rank-two specification. 
-Similarly, the correlation with betweenness increases from 0.718 and 0.700, respectively, to 0.786. 
+Similarly, the correlation with betweenness increases from 0.718 and 0.701, respectively, to 0.786. 
 By contrast, the association between PageRank and betweenness is adequately reproduced but does not improve relative to the baseline specification.
 
 Overall, eight of the ten observed pairwise correlations lie within their corresponding 95\% replicated intervals. 
@@ -4544,7 +4544,7 @@ The maximum rank-normalised $\widehat{R}$ remains below
 the recommended threshold of 1.01, while the minimum 
 bulk and tail effective sample sizes exceed 400 in both specifications. 
 The Geweke and Heidelberger--Welch convergence diagnostics are also generally 
-satisfactory. The half-width criteria fails for a small number of terminal parameters with posterior means 
+satisfactory. The half-width criterion fails for a small number of terminal parameters with posterior means 
 close to zero, and for which the relative precision criterion 
 is particularly restrictive.
 
@@ -5135,19 +5135,20 @@ The baseline results suggest that a shared latent dimension captures several rel
 
 The factor regression results further indicate that observable node characteristics contribute to explaining variation in latent factor scores. For terminals, in particular, exporter status and infrastructure capacity emerge as relevant characteristics associated with network position. Nevertheless, the posterior estimates also reveal substantial differences across nodes that are not fully accounted for by the observed covariates.
 
-The introduction of node-specific intercepts provides a more explicit representation of this persistent heterogeneity. The estimated effects suggest that differences in network position cannot be attributed exclusively to the characteristics included in the factor regression. However, the model does not identify the particular economic, geographical or institutional mechanisms underlying these differences.
+The introduction of node-specific intercepts provides a more explicit representation of this persistent heterogeneity. The estimated effects suggest that differences in network position cannot be attributed exclusively to the characteristics included in the factor regression. From an economic and geographical perspective, this heterogeneity may partly reflect differences in the contractual organisation of LNG trade for terminals and persistent geographical constraints for chokepoints. However, the model does not identify the particular mechanisms underlying these differences.
 
 The posterior predictive checks also reveal limitations in the ability of a single latent factor to reproduce the observed response distributions and dependence structures. For terminals, the main discrepancies concern role-specific distributions and associations between structural indicators, whereas for chokepoints they primarily involve the distribution of flow share and its relationships with other centrality measures.
 
-The rank-two specification addresses some of these limitations by allowing different aspects of node criticality to be represented through distinct latent dimensions. This is particularly relevant for terminals, where the relationships among centrality, counterparty concentration and structural indicators are not fully characterised along a single dimension. The results therefore support a multidimensional interpretation of node criticality, although the introduction of additional latent dimensions also increases the complexity of model interpretation.
+The rank-two specification addresses some of these limitations by allowing different aspects of node criticality to be represented through distinct latent dimensions. For terminals, the additional factor distinguishes a profile characterised by commercial concentration and topological vulnerability from the dimension associated with centrality and counterparty diversification. For chokepoints, the second factor captures a profile in which topological intermediation is more pronounced relative to flow exposure.
+These findings suggest that nodes with comparable levels of overall network importance may exhibit substantially different criticality profiles. Conversely, nodes occupying relatively less central positions may still be characterised by other forms of structural importance. The results therefore support a multidimensional interpretation of node criticality, although the introduction of additional latent dimensions also increases the complexity of model interpretation.
 
-The forecasting exercise provides a complementary perspective on the relative merits of the three specifications. For both node types, accounting for persistent node-specific heterogeneity improves the predictive performance of several continuous responses. The improvements are particularly pronounced for PageRank in both networks, betweenness and flow share for chokepoints, and counterparty concentration for terminals. However, the magnitude of the predictive gains varies across indicators, with comparatively limited improvements for role-specific dependence and the binary responses.
+The forecasting exercise provides a complementary perspective on the relative merits of the three specifications. For both node types, accounting for persistent node-specific heterogeneity improves the predictive performance of several continuous responses. The improvements are particularly pronounced for PageRank in both networks, betweenness and flow share for chokepoints, and counterparty concentration for terminals. However, the magnitude of the predictive gains varies across indicators, with comparatively limited improvements for the dependence indicator and the binary responses.
 
 The rank-two specification generally yields more modest improvements in out-of-sample predictive accuracy. This distinction suggests that greater flexibility in representing the dependence structure among the observed indicators does not necessarily translate into more accurate marginal predictions. The relative merits of the two extensions therefore depend on the objective of the analysis: accounting for persistent node-specific heterogeneity appears particularly relevant for forecasting several individual indicators, whereas increasing the dimensionality of the latent space provides additional insight into the different aspects of node criticality.
 
 The assessment of the posterior predictive intervals further highlights the distinction between predictive accuracy, calibration and sharpness. Although the node-specific intercept specification generally produces narrower predictive intervals, the implications for empirical coverage differ across responses. Improvements in point and probabilistic forecast accuracy are accompanied by lower interval coverage for some indicators, while for terminal counterparty concentration the empirical coverage moves closer to the nominal level. Consequently, no single specification consistently outperforms the others across all dimensions of predictive performance.
 
-The prior sensitivity analysis provides additional support for the robustness of the main regression results under the considered prior modifications, although some response-specific parameters exhibit greater sensitivity. The persistence of several posterior predictive discrepancies under the alternative prior specification also suggests that these limitations cannot be readily addressed through modifications to the prior distributions alone.
+The prior sensitivity analysis conducted for the basline rank-one models provides additional support for the robustness of the main regression results under the considered prior modifications, although some response-specific parameters exhibit greater sensitivity. The persistence of several posterior predictive discrepancies under the alternative prior specification also suggests that these limitations cannot be readily addressed through modifications to the prior distributions alone.
 
 Taken together, the findings highlight the complementary contributions of the three specifications to the characterisation and prediction of node criticality. Rather than identifying a universally preferable model, the comparison illustrates the trade-offs between interpretability, flexibility in representing the dependence structure, persistent node-specific heterogeneity and predictive performance.
 
@@ -5156,19 +5157,23 @@ Taken together, the findings highlight the complementary contributions of the th
 
 Several limitations concerning the construction of the network, the modelling assumptions and the predictive evaluation should be acknowledged.
 
-First, the representation of the maritime network depends on the availability and quality of the underlying LNG trade and geographical data. Maritime routes are reconstructed rather than directly observed along their entire trajectories, and the assignment of chokepoints to individual voyages depends on the geographical representation of these passages and the adopted assignment criteria. Although alternative spatial tolerances were examined, some uncertainty remains regarding the correspondence between reconstructed and actual vessel trajectories. This uncertainty may affect the resulting network structure and, consequently, the network indicators used in the statistical analysis.
+First, the empirical analysis is subject to the data and network construction limitations discussed in Section~\ref{sec:data_limitations}. Uncertainty arising from incomplete voyage coverage, cargo volume estimation, maritime route reconstruction and chokepoint assignment may affect the resulting network structure and, consequently, the indicators used in the statistical analysis. This uncertainty is not explicitly propagated through the Bayesian modelling framework. The posterior uncertainty reported in this thesis should therefore be interpreted as conditional on the constructed network and the derived indicators.
 
 A further limitation concerns the interpretation of node criticality itself. The latent factors are inferred from a selected set of network indicators and therefore reflect the particular aspects of network position represented by those indicators. Structural importance within the observed network does not necessarily correspond to the economic consequences of a disruption at a given node. The estimated latent factors should consequently be interpreted as model-based summaries of selected aspects of network criticality rather than as direct measures of disruption risk or economic vulnerability.
 
-With regard to the modelling framework, the response-specific intercepts and factor loadings are assumed to be common across terminals, despite the different economic and structural functions performed by importers and exporters. This assumption may be particularly restrictive for counterparty concentration. For importing terminals, a high HHI indicates reliance on a limited number of suppliers, potentially increasing exposure to supply disruptions. For exporting terminals, a low HHI instead reflects a more diversified set of destinations, potentially indicating broader commercial reach within international LNG trade. A common relationship between HHI and the latent factors may therefore overlook differences in the economic interpretation of counterparty concentration across terminal roles.
+With regard to the modelling framework, the response-specific intercepts and factor loadings are assumed to be common across terminals, despite the different economic and structural functions performed by importers and exporters. This assumption may be particularly restrictive for counterparty concentration. 
+For importing terminals, a high HHI indicates reliance on a limited number of suppliers, potentially increasing exposure to supply disruptions. 
+For exporting terminals, a high HHI instead reflects concentration across destination markets, potentially increasing exposure to demand-side disruptions or changes in commercial relationships.
+A common relationship between HHI and the latent factors may therefore overlook differences in the economic interpretation of counterparty concentration across terminal roles.
 
-The models also assume conditional independence among the responses given the latent factors and model parameters. Although the rank-two specification relaxes the dimensionality restriction imposed by the baseline, residual associations may remain that are not adequately represented by the latent structure. Similarly, the discrepancies observed for some bounded responses, particularly chokepoint flow share, suggest that the adopted likelihood specifications may not fully capture their distributional characteristics.
+The models also assume conditional independence among the responses given the latent factors and model parameters. Although the rank-two specification relaxes the dimensionality restriction imposed by the baseline, residual associations may remain that are not adequately represented by the latent structure. 
+Similarly, the remaining discrepancies observed for some bounded responses suggest that the adopted likelihood specifications and latent structures may not fully capture their distributional characteristics.
 
 Another limitation is that terminals and chokepoints are modelled separately despite belonging to the same maritime network. While this approach accommodates their different characteristics and response definitions, it does not explicitly represent dependencies between their respective latent factors. Consequently, the models do not directly capture how changes in the network position of terminals may be associated with changes in the criticality of the chokepoints connecting them.
 
 The estimation and forecasting samples impose additional restrictions on the scope of the analysis. The models are fitted only to node-month observations corresponding to consecutive active months. Consequently, the estimated latent factors describe network position conditional on sustained observed activity, without modelling the process determining whether a node is active. The forecasting exercise is similarly restricted to eligible observations associated with nodes already represented in the corresponding training sample. The predictive results should therefore not be interpreted as an assessment of the ability of the models to anticipate changes in network participation or the emergence of previously unobserved nodes.
 
-The forecasting comparison is also subject to computational limitations. Some monthly estimations of the node-specific intercept specification for chokepoints exhibit elevated $\widehat{R}$ values and low effective sample sizes, indicating difficulties in posterior exploration. For terminals, divergent transitions are observed in the monthly estimations of the rank-two specification despite otherwise satisfactory values of $\widehat{R}$ and effective sample sizes. These issues limit the reliability of the corresponding posterior approximations and warrant caution when interpreting the relative predictive performance of the affected specifications.
+The analysis is also subject to computational limitations. Difficulties in posterior exploration emerge in some of the more complex specifications, both in the full-sample estimations and during the monthly re-estimations conducted for the forecasting exercise. In particular, the node-specific intercept model for chokepoints exhibits elevated $\widehat{R}$ values and low effective sample sizes, while divergent transitions are observed in several estimations involving the extended specifications. Although the severity of these issues varies across models and estimation periods, they limit the reliability of the corresponding posterior approximations and warrant caution when interpreting both the posterior summaries and the relative predictive performance of the affected specifications.
 
 Finally, the forecasting assessment is restricted to a one-step-ahead horizon over the twelve months of 2024. Although the expanding-window strategy allows predictive performance to be evaluated under progressively updated information sets, the results do not establish whether the relative advantages of the specifications would persist over longer forecasting horizons or different evaluation periods.
 
@@ -5177,9 +5182,21 @@ Finally, the forecasting assessment is restricted to a one-step-ahead horizon ov
 
 The findings and limitations discussed above suggest several directions for further research, concerning both the statistical modelling framework and the empirical representation of the LNG maritime network.
 
-A natural extension would be to combine the rank-two latent structure with node-specific random effects. The two extensions considered separately in this thesis address different characteristics of the data, and their integration would make it possible to investigate whether persistent node-specific heterogeneity and multidimensionality can be accommodated simultaneously within a common framework. Further model comparisons would be required to determine whether their respective advantages are retained under such a specification.
+A natural extension would be to combine the rank-two latent structure with node-specific random effects. 
+The two extensions considered separately in this thesis address different characteristics of the data, and their integration would make it possible to investigate whether persistent node-specific heterogeneity and multidimensionality can be accommodated simultaneously within a common framework. 
+Further model comparisons would be required to determine whether their respective advantages are retained under such a specification.
 
-For terminals, allowing response-specific intercepts or factor loadings to vary according to terminal role could provide a more flexible representation of the differences between importers and exporters. This extension would be particularly relevant for indicators whose economic interpretation depends on the function performed by the terminal, such as counterparty concentration.
+A further methodological extension would be to introduce an 
+explicit temporal dependence structure into the latent factors. 
+For instance, autoregressive residual components could account 
+for persistence in node criticality beyond that explained by 
+observed covariates and time-invariant node-specific effects. 
+Such an extension could provide additional insight into the 
+temporal evolution of network importance and potentially improve 
+forecasting performance.
+
+For terminals, allowing response-specific intercepts or factor loadings to vary according to terminal role could provide a more flexible representation of the differences between importers and exporters. 
+This extension would be particularly relevant for indicators whose economic interpretation depends on the function performed by the terminal, such as counterparty concentration.
 
 Further methodological developments could also investigate alternative dependence structures and likelihood specifications. Relaxing the assumption of conditional independence among responses could help represent associations that remain unexplained by the latent factors, while more flexible distributions for bounded responses could improve the representation of their observed dispersion and distributional shape. These extensions are not mutually exclusive, and their adequacy would need to be assessed through posterior predictive checks and out-of-sample evaluation.
 
